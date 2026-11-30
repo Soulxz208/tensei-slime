@@ -21,7 +21,7 @@
  *   4. View 'back' → vẽ SAU thân; 'front' → vẽ TRƯỚC thân rồi chép ô tay 4×4 đè lên chuôi
  *   5. flipX lật cả container (thân + vũ khí) quanh trục giữa khung
  *   - dual_hand (Diablo, Milim): thêm sprite trái ở tay trái (neutral.left)
- *   - magic_orbit (Thủy Nhận của Slime): không có tay → bay quanh thân
+ *   - magic_orbit (Thủy Nhận của Slime): Bước 18 — KHÔNG vẽ (dạng Slime không còn vũ khí bay lơ lửng)
  */
 (function () {
   'use strict';
@@ -91,11 +91,7 @@
       if (weapon && humanoid) {
         rightHand = R.getRightHand(o.modelId, view, state, frame);
         if (weapon.dual) leftHand = this._leftHand(o.modelId);
-      } else if (weapon && weapon.category === 'magic_orbit') {
-        orbit = true; // Slime: vũ khí phép bay quanh thân
-        const t = performance.now() / 1000;
-        rightHand = [w - 9 + Math.round(Math.cos(t * 2) * 2), h - 14 + Math.round(Math.sin(t * 3) * 2)];
-      }
+      } // Bước 18: dạng Slime KHÔNG còn vẽ vũ khí phép (vòng nước cong) bay lơ lửng quanh thân
       const drawW = (behind) => {
         if (!weapon || !rightHand) return;
         if (weapon.dual && leftHand) this._drawWeapon(ctx, weapon, ox, oy, leftHand, state, frame, info, behind, 'left', o.vfx);

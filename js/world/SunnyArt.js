@@ -57,7 +57,7 @@
   // =====================================================================
   const treeCache = new Map();
   const TREE_SIZES = [[48, 56], [40, 48], [52, 58], [34, 30, 'crown'], [28, 24, 'crown']];
-  function makeTree(w, h, seed, withTrunk, bias = 0) {
+  function makeTree(w, h, seed, withTrunk, bias = 0, Q = C) {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     const g = c.getContext('2d');
@@ -72,14 +72,14 @@
         const flare = y >= h - 3 ? (y - (h - 4)) : 0; // rễ loe ra ở chân
         for (let x = x0 - flare; x < x0 + tw + flare; x++) {
           const lx = x - x0;
-          let col = lx < 2 ? C.trunkL : lx >= tw - 2 ? C.trunkD : C.trunk;
-          if (lx < 0 || lx >= tw) col = y === h - 1 ? C.trunkD : C.trunk;
-          if (lx >= 0 && lx < tw && (y + lx * 3) % 7 === 0) col = C.trunkD; // thớ vỏ cây
+          let col = lx < 2 ? Q.trunkL : lx >= tw - 2 ? Q.trunkD : Q.trunk;
+          if (lx < 0 || lx >= tw) col = y === h - 1 ? Q.trunkD : Q.trunk;
+          if (lx >= 0 && lx < tw && (y + lx * 3) % 7 === 0) col = Q.trunkD; // thớ vỏ cây
           put(x, y, col);
         }
       }
       // rễ nhỏ toả 2 bên
-      for (const s of [-1, 1]) { put(Math.round(cx + s * 7), h - 1, C.trunkD); put(Math.round(cx + s * 8), h - 1, C.trunkD); put(Math.round(cx + s * 6), h - 2, C.trunk); }
+      for (const s of [-1, 1]) { put(Math.round(cx + s * 7), h - 1, Q.trunkD); put(Math.round(cx + s * 8), h - 1, Q.trunkD); put(Math.round(cx + s * 6), h - 2, Q.trunk); }
     }
     // --- Tán: nhiều cụm lá tròn, cụm thấp (gần người xem) vẽ sau ---
     const R = Math.min(w * 0.44, bottom * 0.52);
@@ -116,16 +116,16 @@
       if (o < 0) continue;
       const out = (xx, yy) => xx < 0 || yy < 0 || xx >= w || yy >= h || own[yy * w + xx] < 0;
       let col;
-      if (out(x - 1, y) || out(x + 1, y) || out(x, y - 1) || out(x, y + 1)) col = C.deep; // viền tím than
+      if (out(x - 1, y) || out(x + 1, y) || out(x, y - 1) || out(x, y + 1)) col = Q.deep; // viền tím than
       else {
         // khe sâu giữa 2 cụm: phần cụm phía sau ngay trên mép cụm phía trước
         const below = own[(y + 1) * w + x];
-        if (below > o && y + 1 < h) col = lum[i] > 0.45 ? C.leafUnder : C.deep;
+        if (below > o && y + 1 < h) col = lum[i] > 0.45 ? Q.leafUnder : Q.deep;
         else {
           const tq = lum[i] + (hash(x >> 1, y >> 1, seed + 9) - 0.5) * 0.22; // chấm lá (cụm 2px)
-          col = tq > 0.6 ? C.leafTop : tq > 0.02 ? C.leaf : tq > -0.42 ? C.leafUnder : C.deep;
-          if (col === C.leaf && hash(x, y, seed + 11) < 0.05) col = C.leafTop;
-          if (col === C.leafUnder && hash(x, y, seed + 12) < 0.06) col = C.deep;
+          col = tq > 0.6 ? Q.leafTop : tq > 0.02 ? Q.leaf : tq > -0.42 ? Q.leafUnder : Q.deep;
+          if (col === Q.leaf && hash(x, y, seed + 11) < 0.05) col = Q.leafTop;
+          if (col === Q.leafUnder && hash(x, y, seed + 12) < 0.06) col = Q.deep;
         }
       }
       put(x, y, col);
@@ -133,10 +133,17 @@
     g.putImageData(img, 0, 0);
     return c;
   }
-  function tree(variant = 0) {
+  /** pal: 'sunny' (mặc định) | 'fire' (Rừng Cháy: tán vàng → cam → đỏ gạch → tím than, thân cháy sém). */
+  function tree(variant = 0, pal = 'sunny') {
     const v = ((variant % TREE_SIZES.length) + TREE_SIZES.length) % TREE_SIZES.length;
-    if (!treeCache.has(v)) { const [w, h, kind] = TREE_SIZES[v]; treeCache.set(v, makeTree(w, h, 101 + v * 17, kind !== 'crown', kind === 'crown' ? -0.18 : 0)); }
-    return treeCache.get(v);
+    const key = pal + ':' + v;
+    if (!treeCache.has(key)) {
+      const [w, h, kind] = TREE_SIZES[v];
+      const F = pal === 'fire' && T.DungeonArt ? T.DungeonArt.PAL.burning : null;
+      const Q = F ? { leafTop: F.leafTop, leaf: F.leaf, leafUnder: F.leafUnder, deep: F.leafDeep, trunk: F.trunk, trunkL: F.trunkL, trunkD: F.trunkD } : C;
+      treeCache.set(key, makeTree(w, h, 101 + v * 17 + (F ? 5 : 0), kind !== 'crown', kind === 'crown' ? -0.18 : F ? -0.14 : 0, Q));
+    }
+    return treeCache.get(key);
   }
 
   // ---------------- Bộ đệm pixel ----------------

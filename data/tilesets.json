@@ -61,7 +61,7 @@
       "wallFront": "cave_wall_cliff_front",
       "water": "cave_floor_water",
       "void": "#07070d",
-      "ambientDark": 0.62,
+      "ambientDark": 0.38,
       "props": {
         "destructible": [
           "cave_prop_magisteel_cyan",
@@ -101,7 +101,7 @@
       "wallFront": "jura_wall_hedge_front",
       "water": null,
       "void": "#1a0c06",
-      "ambientDark": 0.3,
+      "ambientDark": 0.12,
       "props": {
         "destructible": [
           "jura_prop_crate",
@@ -137,7 +137,7 @@
       "wallFront": "cave_wall_cliff_front",
       "water": "cave_floor_water",
       "void": "#07070d",
-      "ambientDark": 0.5,
+      "ambientDark": 0.3,
       "props": {
         "destructible": [
           "cave_prop_magisteel_cyan",

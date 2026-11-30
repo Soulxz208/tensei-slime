@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 17)
+# Tempest Chronicles — Tensura Action-RPG (Bước 18)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,19 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 18 — Map ải mới, điều khiển cảm ứng, khoá ngang, Cảm Nhận Ma Lực
+
+- **Map ải** (`js/world/DungeonArt.js`, vẽ sẵn offscreen): Hang Veldora (đá lam–tím, rêu ngọc, vũng sáng, tinh thể Ma Tố),
+  Hầm Mỏ Dwargon (sa thạch ấm, ván gỗ, đường ray, cột chống + đèn lồng), Bìa Rừng Rực Cháy (cỏ úa, tro, khe than hồng,
+  tường cây tán lửa, tro tàn bay), Walpurgis & Mê Cung (cẩm thạch tím sáng, chỉ vàng). Vách đá 2.5D có mặt đứng + mép sáng.
+  Giảm lớp tối môi trường (hang 0.38 · mỏ 0.3 · rừng cháy 0.12).
+- **Cảm ứng**: nút Đánh r58, kỹ năng r33, các nút phụ r27–28 (bố cục riêng không chồng nhau); joystick r70 **nổi** —
+  hiện ngay tại chỗ chạm ở nửa trái màn hình, nhả tay thì về vị trí gợi ý (mờ).
+- **Khoá ngang**: máy đang dọc → cả khung game xoay 90° (toạ độ chạm đổi theo); Android/ứng dụng: `screen.orientation.lock`.
+- **Cảm Nhận Ma Lực** (`js/systems/MagicSense.js`): chạm vùng trống → khung cảnh tối nhẹ ~1.8s, mọi model vẫn sáng
+  (quầng lam đồng minh / hồng quái), sóng cảm nhận lan từ Rimuru, Đại Hiền Giả nhắc (hồi 12s).
+- Dạng Slime không còn vũ khí nước bay lơ lửng. Quảng Trường Tượng Slime căn giữa lối đá (at 312,184).
 
 ## Bước 17 — Trùng tu Thị Trấn Tempest & Rừng Jura: 16-bit JRPG nắng ấm
 

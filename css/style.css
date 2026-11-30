@@ -180,3 +180,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   max-height: 40vh; overflow: auto; white-space: pre-wrap;
   background: #300; color: #fcc; border: 1px solid #f66; padding: 10px; font-size: 12px;
 }
+
+/* Bước 18: khoá ngang — máy dọc thì xoay khung game 90° (thanh debug ẩn) */
+body.rotated #stage { position: fixed; left: 50%; top: 50%; margin: 0 !important; transform: translate(-50%, -50%) rotate(90deg); }
+body.rotated #debug-bar { display: none; }

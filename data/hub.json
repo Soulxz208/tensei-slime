@@ -120,7 +120,7 @@
       "name": "Quảng Trường Tượng Slime",
       "sprite": "tempest_slime_plaza",
       "at": [
-        304,
+        312,
         184
       ],
       "action": "plaza",

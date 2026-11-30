@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-11-30T19:57:44.533Z",
+ "generatedAt": "2026-11-30T20:18:45.310Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -3260,7 +3260,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Quảng Trường Tượng Slime",
      "sprite": "tempest_slime_plaza",
      "at": [
-      304,
+      312,
       184
      ],
      "action": "plaza",
@@ -7317,7 +7317,7 @@ window.TENSURA_DATA_BUNDLE = {
      "wallFront": "cave_wall_cliff_front",
      "water": "cave_floor_water",
      "void": "#07070d",
-     "ambientDark": 0.62,
+     "ambientDark": 0.38,
      "props": {
       "destructible": [
        "cave_prop_magisteel_cyan",
@@ -7357,7 +7357,7 @@ window.TENSURA_DATA_BUNDLE = {
      "wallFront": "jura_wall_hedge_front",
      "water": null,
      "void": "#1a0c06",
-     "ambientDark": 0.3,
+     "ambientDark": 0.12,
      "props": {
       "destructible": [
        "jura_prop_crate",
@@ -7393,7 +7393,7 @@ window.TENSURA_DATA_BUNDLE = {
      "wallFront": "cave_wall_cliff_front",
      "water": "cave_floor_water",
      "void": "#07070d",
-     "ambientDark": 0.5,
+     "ambientDark": 0.3,
      "props": {
       "destructible": [
        "cave_prop_magisteel_cyan",

@@ -178,7 +178,7 @@
       }
 
       // L1-tĩnh: tường 2.5D — Bước 17: Làng / Rừng Jura dùng "bức tường rừng" cây tán tròn (SunnyArt)
-      const forest = this.groundStyle && T.SunnyArt && T.SunnyArt.paintWalls(g1, this);
+      const forest = this.groundStyle && ((T.SunnyArt && T.SunnyArt.paintWalls(g1, this)) || (T.DungeonArt && T.DungeonArt.paintWalls(g1, this)));
       if (!forest) for (let ty = 0; ty < this.h; ty++) for (let tx = 0; tx < this.w; tx++) {
         const kind = this.wallKind(tx, ty);
         if (!kind) continue;

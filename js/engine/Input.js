@@ -72,13 +72,18 @@
       window.addEventListener('keyup', (e) => this.down.delete(e.code));
       window.addEventListener('blur', () => { this.down.clear(); this._releaseAll(); });
 
-      const toLogical = (e) => {
+      const toLogical = (this.toLogical = (e) => {
         const r = canvas.getBoundingClientRect();
+        // Bước 18: khung xoay 90° (máy dọc) — trục ngang game = trục dọc màn hình
+        if (T.rotated) return {
+          x: ((e.clientY - r.top) / r.height) * T.Config.VIEW_W,
+          y: ((r.right - e.clientX) / r.width) * T.Config.VIEW_H,
+        };
         return {
           x: ((e.clientX - r.left) / r.width) * T.Config.VIEW_W,
           y: ((e.clientY - r.top) / r.height) * T.Config.VIEW_H,
         };
-      };
+      });
 
       canvas.addEventListener('pointerdown', (e) => {
         e.preventDefault();
@@ -99,6 +104,11 @@
         // 2) Joystick ảo
         const J = this.joyDef;
         if (J && !this.joy.active && p.x >= J.zone.x && p.x <= J.zone.x + J.zone.w && p.y >= J.zone.y && p.y <= J.zone.y + J.zone.h) {
+          // Bước 18: joystick nổi — tâm đặt ngay tại điểm chạm (giữ đế trong màn hình)
+          if (J.floating) {
+            J.cx = Math.max(J.radius + 6, Math.min(J.zone.x + J.zone.w, p.x));
+            J.cy = Math.max(J.zone.y + 10, Math.min(T.Config.VIEW_H - J.radius - 10, p.y));
+          }
           this.joy.active = true;
           this.joy.pid = e.pointerId;
           this.pointers.set(e.pointerId, { kind: 'joy' });
@@ -107,6 +117,7 @@
         }
         // 3) Click/tap tự do (Title, Panel, hộp thoại...)
         this.pointers.set(e.pointerId, { kind: 'free' });
+        T.events.emit('input:worldtap', { x: p.x, y: p.y, type: this.lastPointerType }); // Bước 18: Cảm Nhận Ma Lực
         this.mouse.x = p.x;
         this.mouse.y = p.y;
         this.mouse.down = true;

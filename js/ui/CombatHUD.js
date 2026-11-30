@@ -42,11 +42,31 @@
     mini: { w: 150, h: 100, right: 66, top: 10 },
   };
   // Bước 16: màn hình rộng (VIEW_W > 960) → cụm nút phải bám theo mép phải thật
+  // Bước 18: màn hình cảm ứng → bố cục NÚT TO (Đánh r58, kỹ năng r33, joystick r70) + joystick nổi (hiện ở chỗ chạm)
   const RIGHT_KEYS = ['atk', 'form', 'dash', 'unison', 'potion'];
-  const BASE_X = Object.fromEntries(RIGHT_KEYS.map((k) => [k, L[k].x]));
+  const DESK = {
+    ...Object.fromEntries(RIGHT_KEYS.map((k) => [k, { ...L[k] }])),
+    skillR: L.skillR, skillAngles: L.skillAngles.slice(), skill: L.skill,
+    joy: { cx: L.joy.cx, cy: L.joy.cy, radius: L.joy.radius, zone: { ...L.joy.zone } },
+  };
+  const TOUCH = {
+    atk: { x: 858, y: 446, r: 58 }, form: { x: 934, y: 292, r: 27 }, dash: { x: 770, y: 508, r: 28 },
+    unison: { x: 790, y: 248, r: 28 }, potion: { x: 662, y: 500, r: 28 },
+    skillR: 124, skillAngles: [180, 212, 244, 276], skill: 33,
+    joy: { cx: 126, cy: 402, radius: 70 },
+  };
+  const isTouch = () => T.Input.lastPointerType === 'touch' || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
   function relayout() {
-    const dx = W() - 960;
-    for (const k of RIGHT_KEYS) L[k].x = BASE_X[k] + dx;
+    const touch = isTouch(), src = touch ? TOUCH : DESK, dx = W() - 960;
+    for (const k of RIGHT_KEYS) Object.assign(L[k], src[k], { x: src[k].x + dx });
+    L.skillR = src.skillR; L.skillAngles = src.skillAngles; L.skill = src.skill;
+    const J = L.joy, I = T.Input;
+    J.radius = src.joy.radius;
+    J.homeX = src.joy.cx; J.homeY = src.joy.cy;
+    J.floating = touch;
+    // vùng chạm joystick: cảm ứng → cả nửa trái dưới thanh trạng thái (joystick hiện tại chỗ chạm)
+    J.zone = touch ? { x: 0, y: 130, w: Math.round(W() * 0.42), h: H() - 130 } : { ...DESK.joy.zone };
+    if (!I.joy.active) { J.cx = J.homeX; J.cy = J.homeY; }
   }
 
   const OBJ_GAP = 14; // khoảng cách tối thiểu giữa cụm vòng HP/MP (số "HP | MP") và khung Nhiệm vụ
@@ -573,6 +593,7 @@
       I.setJoystick(J);
       const active = I.joy.active;
       ctx.save();
+      if (J.floating && !active) ctx.globalAlpha *= 0.55; // Bước 18: joystick nổi — đang chờ chạm thì mờ ở vị trí gợi ý
       // Đế: 2 lớp viền ánh lam mờ + nền kính tối
       const bg = ctx.createRadialGradient(J.cx, J.cy, J.radius * 0.2, J.cx, J.cy, J.radius);
       bg.addColorStop(0, 'rgba(11,21,38,0.15)'); bg.addColorStop(1, 'rgba(11,21,38,0.5)');
@@ -594,7 +615,7 @@
       ctx.restore();
       // Núm: giọt Slime xanh ngọc 3D (co giãn nhẹ theo hướng kéo)
       const kx = J.cx + I.joy.kx, ky = J.cy + I.joy.ky;
-      const R = 22;
+      const R = Math.round(22 * J.radius / 58);
       const dist = Math.hypot(I.joy.kx, I.joy.ky), ang = Math.atan2(I.joy.ky, I.joy.kx);
       const stretch = Math.min(0.14, dist / J.radius * 0.14);
       ctx.save();
@@ -645,7 +666,7 @@
         ctx.save();
         ctx.globalAlpha *= devourMode ? 0.55 : 0.22;
         metalRing(ctx, A.x, A.y, A.r, { kind: devourMode ? 'violet' : 'royal', notches: true, t: 7 });
-        IC.draw(ctx, devourMode ? 'vortex' : 'lock', A.x, A.y - (devourMode ? 5 : 0), devourMode ? 46 : 34);
+        IC.draw(ctx, devourMode ? 'vortex' : 'lock', A.x, A.y - (devourMode ? 5 : 0), Math.round((devourMode ? 46 : 34) * A.r / 48));
         if (devourMode) text(ctx, 'THÔN PHỆ', A.x, A.y + 26, { size: 11, bold: true, align: 'center', color: '#FDE68A', outline: true });
         ctx.restore();
       } else this._attackBtn(ctx, o, inter, A, pulse, showKeys);
@@ -665,17 +686,17 @@
         circle(ctx, A.x, A.y, A.r + 7 + pulse * 4, 'rgba(192,132,252,0.55)');
         ctx.restore();
         metalRing(ctx, A.x, A.y, A.r, { kind: 'violet', notches: true, t: 7 });
-        IC.draw(ctx, 'vortex', A.x, A.y - 5, 50, { glow: '#C084FC', glowBlur: 14 });
+        IC.draw(ctx, 'vortex', A.x, A.y - 5, Math.round(50 * A.r / 48), { glow: '#C084FC', glowBlur: 14 });
         text(ctx, 'THÔN PHỆ', A.x, A.y + 26, { size: 11, bold: true, align: 'center', color: '#FDE68A', outline: true });
       } else if (inter) {
         ctx.save(); ctx.globalAlpha *= 0.3 + pulse * 0.35; ctx.shadowColor = '#FBBF24'; ctx.shadowBlur = 18;
         circle(ctx, A.x, A.y, A.r + 5 + pulse * 3, 'rgba(251,191,36,0.45)');
         ctx.restore();
         metalRing(ctx, A.x, A.y, A.r, { kind: 'gold', notches: true, t: 7 });
-        IC.draw(ctx, 'exclaim', A.x, A.y, 52, { glow: 'rgba(251,191,36,0.9)', glowBlur: 12 });
+        IC.draw(ctx, 'exclaim', A.x, A.y, Math.round(52 * A.r / 48), { glow: 'rgba(251,191,36,0.9)', glowBlur: 12 });
       } else {
         metalRing(ctx, A.x, A.y, A.r, { kind: 'royal', notches: true, t: 7 });
-        IC.draw(ctx, 'sword', A.x, A.y, 56, { glow: '#38BDF8', glowBlur: pressed ? 18 : 12 });
+        IC.draw(ctx, 'sword', A.x, A.y, Math.round(56 * A.r / 48), { glow: '#38BDF8', glowBlur: pressed ? 18 : 12 });
       }
       ctx.restore();
       if (showKeys) keyHint(ctx, inter ? 'E' : 'J', A.x + A.r - 8, A.y + A.r - 8);
@@ -709,11 +730,11 @@
         const tint = s.color || '#38BDF8';
         const fr = metalRing(ctx, x, y, r, { kind: 'azure', face: [IC.shade(tint, -0.55), '#050B16'] });
         const ic = IC.forSkill({ ...s, id });
-        IC.draw(ctx, ic.name, x, y - 1, 28, { tint: ic.tint, alpha: usable ? 1 : 0.4, glow: usable ? tint : null, glowBlur: 6 });
+        IC.draw(ctx, ic.name, x, y - 1, Math.round(28 * r / 27), { tint: ic.tint, alpha: usable ? 1 : 0.4, glow: usable ? tint : null, glowBlur: 6 });
         const cd = c ? c.cooldownOf(id) : { left: 0, total: 1 };
         if (cd.left > 0) {
           cooldownSweep(ctx, x, y, fr, cd.left, cd.total);
-          text(ctx, `${Math.ceil(cd.left)}`, x, y, { size: 16, bold: true, align: 'center', color: '#F0F9FF', outline: true });
+          text(ctx, `${Math.ceil(cd.left)}`, x, y, { size: Math.round(16 * r / 27), bold: true, align: 'center', color: '#F0F9FF', outline: true });
         }
         ctx.restore();
         // Chi phí MP (huy hiệu dưới) + phím
@@ -729,7 +750,7 @@
       ctx.save();
       if (I.isDown('form')) { ctx.translate(F.x, F.y); ctx.scale(0.92, 0.92); ctx.translate(-F.x, -F.y); }
       metalRing(ctx, F.x, F.y, F.r, { kind: 'azure' });
-      IC.draw(ctx, 'swap', F.x, F.y, 26);
+      IC.draw(ctx, 'swap', F.x, F.y, Math.round(26 * F.r / 23));
       ctx.restore();
       text(ctx, G.canUseHumanForm() ? 'Đổi dạng' : 'Đổi vũ khí', F.x, F.y + F.r + 9, { size: 9, bold: true, align: 'center', color: '#E0F2FE', outline: true });
       if (showKeys) keyHint(ctx, 'Q', F.x + F.r - 4, F.y - F.r + 4);
@@ -744,7 +765,7 @@
         ctx.save();
         if (I.isDown('dash')) { ctx.translate(D.x, D.y); ctx.scale(0.92, 0.92); ctx.translate(-D.x, -D.y); }
         const fr = metalRing(ctx, D.x, D.y, D.r, { kind: 'azure' });
-        IC.draw(ctx, 'dash', D.x, D.y - 3, 24, { alpha: dc.left > 0 ? 0.45 : 1 });
+        IC.draw(ctx, 'dash', D.x, D.y - 3, Math.round(24 * D.r / 24), { alpha: dc.left > 0 ? 0.45 : 1 });
         text(ctx, 'Dash', D.x, D.y + 12, { size: 8, bold: true, align: 'center', color: '#E0F2FE', outline: true });
         if (dc.left > 0) {
           cooldownSweep(ctx, D.x, D.y, fr, dc.left, dc.total);
@@ -770,7 +791,7 @@
         ctx.strokeStyle = full ? '#FDE68A' : '#F59E0B';
         ctx.beginPath(); ctx.arc(U.x, U.y, fr - 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (c.rage / 100)); ctx.stroke();
         ctx.restore();
-        IC.draw(ctx, 'bolt', U.x, U.y - 1, 24, { glow: full ? '#FBBF24' : null });
+        IC.draw(ctx, 'bolt', U.x, U.y - 1, Math.round(24 * U.r / 26), { glow: full ? '#FBBF24' : null });
         text(ctx, full ? 'HỢP KÍCH!' : `${Math.floor(c.rage)}%`, U.x, U.y + U.r + 9, { size: 10, bold: true, align: 'center', color: full ? '#FDE68A' : '#FCD34D', outline: true });
         if (showKeys) keyHint(ctx, 'R', U.x - U.r + 4, U.y - U.r + 4);
       }
@@ -784,7 +805,7 @@
       ctx.save();
       if (I.isDown('potion') && cnt > 0) { ctx.translate(P.x, P.y); ctx.scale(0.92, 0.92); ctx.translate(-P.x, -P.y); }
       const pfr = metalRing(ctx, P.x, P.y, P.r, { kind: 'azure', dim: cnt <= 0 });
-      IC.draw(ctx, 'potion', P.x, P.y - 1, 28, { alpha: cnt > 0 ? 1 : 0.4 });
+      IC.draw(ctx, 'potion', P.x, P.y - 1, Math.round(28 * P.r / 25), { alpha: cnt > 0 ? 1 : 0.4 });
       if (c && c.potionCd > 0) cooldownSweep(ctx, P.x, P.y, pfr, c.potionCd, 1.5);
       ctx.restore();
       // huy hiệu số lượng

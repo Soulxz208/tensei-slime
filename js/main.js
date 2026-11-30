@@ -36,8 +36,12 @@
     const cs = getComputedStyle(document.body);
     const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
     const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-    const availW = Math.max(200, window.innerWidth - padX);
-    const availH = Math.max(120, window.innerHeight - padY - top);
+    // Bước 18: KHOÁ NGANG — máy đang dọc (cảm ứng) → xoay cả khung game 90°, game luôn hiển thị nằm ngang
+    const portrait = window.innerHeight > window.innerWidth * 1.05 && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    T.rotated = portrait;
+    document.body.classList.toggle('rotated', portrait);
+    const availW = portrait ? Math.max(200, window.innerHeight - padY) : Math.max(200, window.innerWidth - padX);
+    const availH = portrait ? Math.max(120, window.innerWidth - padX) : Math.max(120, window.innerHeight - padY - top);
     const vw = Math.max(Config.BASE_W, Math.min(1280, Math.round((Config.VIEW_H * availW) / availH / 2) * 2));
     if (vw !== T._viewW) {
       T._viewW = vw;
@@ -48,8 +52,16 @@
     const s = Math.min(availW / Config.VIEW_W, availH / Config.VIEW_H);
     stage.style.width = Math.floor(Config.VIEW_W * s) + 'px';
     stage.style.height = Math.floor(Config.VIEW_H * s) + 'px';
-    stage.style.marginTop = top + 'px';
+    stage.style.marginTop = portrait ? '0px' : top + 'px';
   }
+  /** Bước 18: Android / ứng dụng toàn màn hình hỗ trợ khoá hướng thật → khoá ngang ở lần chạm đầu. */
+  function tryLockLandscape() {
+    try {
+      const o = screen.orientation;
+      if (o && o.lock) o.lock('landscape').catch(() => {});
+    } catch (e) { /* iOS không hỗ trợ — đã có xoay CSS */ }
+  }
+  window.addEventListener('pointerdown', tryLockLandscape, { once: true, capture: true });
 
   async function boot() {
     const canvas = document.getElementById('game');
@@ -76,7 +88,8 @@
     fitStage();
 
     T.StoryEngine.init(); // thông báo Đại Hiền Giả: học kỹ năng, lên cấp, mở chương...
-    T.AudioHooks.init(); // Bước 9: âm thanh — mở khoá AudioContext ở lần chạm/click đầu tiên
+    T.AudioHooks.init();
+    if (T.MagicSense) T.MagicSense.init(); // Bước 18 // Bước 9: âm thanh — mở khoá AudioContext ở lần chạm/click đầu tiên
 
     console.info(`[Tensura] v${Config.VERSION} · data: ${T.DataTables.source} · models: ${T.AssetRegistry.models.size}`);
     if (T.AssetRegistry.stats.warnings.length) console.warn('[AssetRegistry]', T.AssetRegistry.stats.warnings);

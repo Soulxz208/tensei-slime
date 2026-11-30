@@ -148,6 +148,8 @@
         else this.drawProp(ctx, cam, it.p, t);
       }
 
+      if (T.MagicSense) T.MagicSense.render(ctx, sc); // Bước 18: chạm màn hình → tối nhẹ, model vẫn sáng
+
       // ---------- L3 ----------
       for (const b of sc.buildings || []) B.drawGlow(ctx, cam, b, t); // L3_glow_fx
       for (const v of vfx) v.draw(ctx);

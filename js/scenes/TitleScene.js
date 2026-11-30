@@ -64,8 +64,7 @@
       const cv = document.getElementById('game');
       cv.addEventListener('pointerup', (e) => {
         if (T.SceneManager.current !== this || T.SceneManager.isTransitioning()) return;
-        const r = cv.getBoundingClientRect();
-        const m = { x: ((e.clientX - r.left) / r.width) * Config.VIEW_W, y: ((e.clientY - r.top) / r.height) * Config.VIEW_H };
+        const m = T.Input.toLogical(e);
         const b = this.buttons.find((bb) => bb.id === 'export' && this._hit(bb, m));
         if (b) { this._gestureExport = performance.now(); this._export(); }
       });

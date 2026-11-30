@@ -329,6 +329,7 @@
         const SA = T.SunnyArt; // Bước 17: Thị Trấn Tempest & Rừng Jura nắng ấm
         if (map.groundStyle === 'village') return SA ? SA.paintVillage(g, map) : paintVillage(g, map);
         if (map.groundStyle === 'jura' && SA) return SA.paintJura(g, map);
+        if (T.DungeonArt && T.DungeonArt.handles(map.groundStyle)) return T.DungeonArt.paint(g, map); // Bước 18
         return paintDungeon(g, map);
       } catch (e) {
         console.error('[GroundArt] lỗi vẽ nền → dùng nền ô cũ', e);
@@ -338,6 +339,8 @@
     /** Phong cách nền theo chương / chủ đề. */
     styleFor(chapter, theme) {
       if (theme === 'jura') return 'jura'; // Bước 17: Rừng Jura ngoài trời — phong cách 16-bit nắng ấm (1-4, 3-x, 4-x, 5-1)
+      if (theme === 'jura_burning') return 'burning'; // Bước 18: Bìa Rừng Rực Cháy
+      if (theme === 'dwarf_mine') return 'mine'; // Bước 18: Hầm Mỏ Dwargon
       if (chapter === 1) return 'cave';
       if (chapter === 2) return 'ember';
       if (chapter === 3) return 'swamp';
@@ -348,6 +351,7 @@
     /** Bước 17: L3 hạt nắng + lá bay (Làng & Rừng Jura). */
     drawAmbient(ctx, map, t) {
       if (T.SunnyArt && (map.groundStyle === 'village' || map.groundStyle === 'jura')) T.SunnyArt.drawAmbient(ctx, map, t);
+      if (T.DungeonArt) T.DungeonArt.drawAmbient(ctx, map, t);
     },
     /** Chi tiết động mỗi frame (chỉ các điểm trong khung nhìn). */
     drawDynamic(ctx, cam, map, t) {
