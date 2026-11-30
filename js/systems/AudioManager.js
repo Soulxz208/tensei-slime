@@ -190,7 +190,7 @@
     init() {
       try { Object.assign(this.settings, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* */ }
       const unlock = () => this.unlock();
-      for (const ev of ['pointerdown', 'keydown', 'touchstart', 'mousedown']) window.addEventListener(ev, unlock, { capture: true, passive: true });
+      for (const ev of ['pointerdown', 'pointerup', 'keydown', 'touchstart', 'touchend', 'mousedown']) window.addEventListener(ev, unlock, { capture: true, passive: true });
       this._unlockFn = unlock;
       setInterval(() => this._tick(), 50);
       document.addEventListener('visibilitychange', () => {
@@ -226,7 +226,7 @@
         c.resume().catch(() => {});
         this.unlocked = true;
       } catch (e) { console.warn('[Audio] không khởi tạo được', e); return; }
-      for (const ev of ['pointerdown', 'keydown', 'touchstart', 'mousedown']) window.removeEventListener(ev, this._unlockFn, { capture: true });
+      for (const ev of ['pointerdown', 'pointerup', 'keydown', 'touchstart', 'touchend', 'mousedown']) window.removeEventListener(ev, this._unlockFn, { capture: true });
       if (this.bgmId) { const id = this.bgmId; this.bgmId = null; this.playBgm(id); }
       if (T.Voice) T.Voice.onUnlock();
     },

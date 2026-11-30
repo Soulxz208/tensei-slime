@@ -54,17 +54,25 @@
 
   // ---------------- Bộ đệm ảnh ----------------
   const imageCache = new Map(); // url → { img, status: 'loading'|'ok'|'error', promise }
+  const failCount = new Map(); // url → số lần lỗi (Bước 16: mạng điện thoại chập chờn → thử lại, không Greybox vĩnh viễn)
+  const MAX_RETRY = 4;
 
   function loadImage(url) {
     let rec = imageCache.get(url);
     if (rec) return rec.promise;
     const img = new Image();
+    img.decoding = 'async';
     rec = { img, status: 'loading', promise: null };
     rec.promise = new Promise((resolve) => {
-      img.onload = () => { rec.status = 'ok'; resolve(true); };
+      img.onload = () => { rec.status = 'ok'; failCount.delete(url); resolve(true); };
       img.onerror = () => {
         rec.status = 'error';
-        console.warn('[AssetRegistry] Không tải được ảnh → dùng Greybox:', url);
+        const n = (failCount.get(url) || 0) + 1;
+        failCount.set(url, n);
+        if (n <= MAX_RETRY) {
+          // xoá khỏi bộ đệm sau 1.5s, 3s, 6s, 12s → lần vẽ kế tiếp tự tải lại
+          setTimeout(() => { if (imageCache.get(url) === rec) imageCache.delete(url); }, 1500 * Math.pow(2, n - 1));
+        } else console.warn('[AssetRegistry] Không tải được ảnh → dùng Greybox:', url);
         resolve(false);
       };
     });
@@ -603,8 +611,24 @@
       if (!a || !a.frames.length) return null;
       const url = a.frames[((index % a.frames.length) + a.frames.length) % a.frames.length];
       const img = readyImage(url);
-      if (!img && !imageCache.has(url)) loadImage(url);
-      return img;
+      if (img) return img;
+      if (!imageCache.has(url)) loadImage(url);
+      // Bước 16: frame này chưa tải xong → tải trước CẢ model, tạm vẽ frame gần nhất đã có
+      // (cùng động tác → đứng yên cùng hướng → đứng yên mặt trước) thay vì nháy Greybox.
+      this.warm(id);
+      for (const u of a.frames) { const im = readyImage(u); if (im) return im; }
+      for (const [v, st] of [[view, 'idle'], ['front', 'idle'], ['back', 'idle'], ['front', 'walk']]) {
+        const b = this.getAnim(id, v, st);
+        if (b) for (const u of b.frames) { const im = readyImage(u); if (im) return im; }
+      }
+      return null;
+    },
+    /** Tải nền mọi frame của 1 model (1 lần / model; ảnh lỗi tự thử lại qua loadImage). */
+    warm(id) {
+      if (!this._warmed) this._warmed = new Set();
+      if (this._warmed.has(id)) return;
+      this._warmed.add(id);
+      for (const u of this.urlsFor(id)) if (!imageCache.has(u)) loadImage(u);
     },
 
     /**

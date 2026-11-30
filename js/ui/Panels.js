@@ -128,13 +128,23 @@
       const I = T.Input;
       // Bảng có popup con (Túi đồ, Cổng Thám Hiểm): Esc đóng popup trước
       if (I.wasPressed('cancel')) { if (!(this.panel.onCancel && this.panel.onCancel())) this.close(); return true; }
-      if (this._closeR && I.mouse.clicked && hit(this._closeR, I.mouse)) { this.close(); return true; } // Bước 13: nút ✕ của khung
-      this.panel.update(dt, I);
-      return true;
+      return T.Wide.run(null, () => {
+        if (this._closeR && I.mouse.clicked && hit(this._closeR, I.mouse)) { this.close(); return true; } // Bước 13: nút ✕ của khung
+        this.panel.update(dt, I);
+        return true;
+      });
     },
     render(ctx) {
       this._closeR = null; // khung frame() vẽ trong lượt này sẽ đặt lại
-      if (this.panel) this.panel.render(ctx);
+      if (!this.panel) return;
+      // Bước 16: màn hình rộng → phủ tối 2 dải bên, bảng vẽ trong khung 960 ở giữa
+      const ox = T.Wide.ox();
+      if (ox > 0) {
+        ctx.fillStyle = 'rgba(2,6,18,0.62)';
+        ctx.fillRect(0, 0, ox, Config.VIEW_H);
+        ctx.fillRect(ox + 960, 0, Config.VIEW_W - ox - 960, Config.VIEW_H);
+      }
+      T.Wide.run(ctx, () => this.panel && this.panel.render(ctx));
     },
   };
 

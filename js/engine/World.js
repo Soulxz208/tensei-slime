@@ -256,15 +256,22 @@
     /** Đồng hành đi theo sau người chơi (Bước 2: chưa chiến đấu). */
     _follow(dt, map) {
       const tg = this.followTarget;
-      const d = Math.hypot(tg.x - this.x, tg.y - this.y);
-      if (d > 220) { this.x = tg.x - 12; this.y = tg.y + 4; return; }
-      if (d > 26) {
-        const dx = (tg.x - this.x) / d, dy = (tg.y - this.y) / d;
+      // Bước 16: đi tới ô của mình trong đội hình tam giác (CompanionAI.formationPoint), không dồn vào 1 chỗ
+      const [gx, gy] = T.CompanionAI ? T.CompanionAI.formationPoint(tg, this.slot || 0) : [tg.x - 12, tg.y + 4];
+      const d = Math.hypot(gx - this.x, gy - this.y);
+      if (d > 220) { this.x = gx; this.y = gy; return; }
+      const moving = this._fMoving ? d > 4 : d > 12; // trễ nhẹ: không giật đi/đứng liên tục
+      this._fMoving = moving;
+      if (moving) {
+        const dx = (gx - this.x) / d, dy = (gy - this.y) / d;
         this.anim.face(dx, dy);
-        const sp = this.speed * (d > 60 ? 1.4 : 1);
+        const sp = Math.min(d / dt, this.speed * (d > 60 ? 1.5 : d > 24 ? 1.15 : 0.9));
         if (!this.moveBy(dx * sp * dt, dy * sp * dt, map)) { this.x += dx * sp * dt; this.y += dy * sp * dt; }
         this.anim.play('walk');
-      } else this.anim.play('idle');
+      } else {
+        this.anim.play('idle');
+        if (tg.aim) this.anim.face(tg.aim.x, tg.aim.y);
+      }
     }
 
     /**

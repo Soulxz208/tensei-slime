@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-11-30T18:30:39.924Z",
+ "generatedAt": "2026-11-30T19:15:12.341Z",
  "tables": {
   "chapters": {
    "_schema": {

@@ -142,6 +142,12 @@
       canvas.addEventListener('pointercancel', end);
       canvas.addEventListener('lostpointercapture', end);
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+      // Bước 16 (iOS Safari): giữ lâu / chạm đúp KHÔNG được bật kính lúp, bôi xanh chọn chữ, menu Sao chép hay phóng to
+      canvas.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+      canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('selectstart', (e) => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) e.preventDefault(); });
+      document.addEventListener('gesturestart', (e) => e.preventDefault());
+      document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
       // Bước 8.2: lăn chuột (lưới Túi đồ cuộn mượt) — cộng dồn, bảng UI đọc rồi xoá
       canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.mouse.wheel += e.deltaY; }, { passive: false });
     },
@@ -181,6 +187,8 @@
       this.joyDef = null;
     },
     addButton(b) {
+      // Bước 16: nút của bảng UI / hộp thoại (vẽ trong khung 960 ở giữa) → đổi sang toạ độ canvas thật
+      if (this.uiOX) { const r = { ...b, x: b.x + this.uiOX }; this.buttons.push(r); return b; }
       this.buttons.push(b);
       return b;
     },

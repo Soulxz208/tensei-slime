@@ -17,7 +17,7 @@
   const T = window.Tensura;
   const { Config } = T;
 
-  const PRELOAD_TIMEOUT = 6000;
+  const PRELOAD_TIMEOUT = 12000; // Bước 16: mạng điện thoại chậm → đợi lâu hơn trước khi vào cảnh
 
   const SceneManager = {
     scenes: {},

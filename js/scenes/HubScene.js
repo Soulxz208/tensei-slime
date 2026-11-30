@@ -120,11 +120,14 @@
         st.actors.push(a);
       }
       // Đồng hành trong đội đi theo (chọn đội ở Khu Đồng Hành)
+      let slot = 0;
       for (const c of G.data.party.map((id) => ({ id }))) {
         const cd = T.DataTables.character(c.id);
         if (!cd || !cd.modelId) continue;
-        const a = new T.Actor({ kind: 'companion', refId: c.id, modelId: T.Naming.modelFor(c.id), name: T.Naming.displayName(c.id), x: p.x - 16, y: p.y + 6, speed: 80, ai: 'follow', showLabel: false });
+        const [fx, fy] = T.CompanionAI.formationPoint(p, slot); // Bước 16: đội hình tam giác, không đứng chồng
+        const a = new T.Actor({ kind: 'companion', refId: c.id, modelId: T.Naming.modelFor(c.id), name: T.Naming.displayName(c.id), x: fx, y: fy, speed: 80, ai: 'follow', showLabel: false });
         a.followTarget = p;
+        a.slot = slot++;
         st.actors.push(a);
       }
       st.combat = new T.CombatSystem(this);

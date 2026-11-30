@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 15)
+# Tempest Chronicles — Tensura Action-RPG (Bước 16)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,23 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 16 — Chơi trên điện thoại (toàn màn hình, PWA), đội hình tam giác, chống Greybox
+
+- **Khung hình tràn viền**: chiều cao logic luôn 540; chiều ngang logic co giãn theo tỉ lệ màn hình (960 → tối đa 1280).
+  Thế giới + HUD dùng toàn bộ bề ngang (cụm nút Đánh / Kỹ năng / Dash / Bình máu bám mép phải thật);
+  bảng UI và hộp thoại vẫn vẽ trong khung 960 ở giữa (`T.Wide.run`), hai dải bên được phủ tối.
+  Chừa vùng tai thỏ / thanh Home (`env(safe-area-inset-*)`), tự căn lại khi xoay máy.
+- **Không còn bôi xanh / menu Sao chép khi giữ lâu** (iOS): tắt chọn chữ, kính lúp, chạm đúp phóng to trên khung game.
+- **Thêm vào Màn hình chính = ứng dụng toàn màn hình**: `manifest.webmanifest` (display fullscreen, ngang),
+  `apple-mobile-web-app-capable`, icon Slime (`assets/icons/`), Service Worker `sw.js`
+  (code: mạng trước; ảnh/âm thanh: lấy từ bộ nhớ đệm + cập nhật ngầm → mở lại nhanh). Chạy bằng file:// không bị ảnh hưởng.
+- **Sao lưu / Khôi phục** (màn Title, góc trên-trái): iOS tách dữ liệu Safari và ứng dụng Màn hình chính →
+  "Sao lưu" sao chép mã `TENSURA1:…`, "Khôi phục" dán mã ở nơi kia.
+- **Đội hình tam giác**: `CompanionAI.formationPoint(p, slot)` — Rimuru ở đỉnh, đồng đội sau-trái / sau-phải theo hướng
+  di chuyển (Làng + Ải), Sói Linh Hồn tạm thời xếp hàng sau; không còn đứng chồng một chỗ.
+- **Chống Greybox khi model đang tải**: frame chưa tải xong → vẽ frame gần nhất đã có của chính model đó và tải nền
+  cả model; ảnh lỗi mạng tự thử lại tối đa 4 lần (1.5s → 12s); màn chờ tải cảnh đợi tối đa 12s (trước 6s).
 
 ## Bước 2: map phụ bản sinh ngẫu nhiên và Làng Hub
 

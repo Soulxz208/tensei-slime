@@ -96,7 +96,7 @@
       for (const c of st.companions.filter((x) => x.temp)) c.temp = 0.01; // thay đàn cũ
       for (let i = 0; i < 2; i++) {
         const w = T.CompanionAI.spawnTemp(host, 'ranga', {
-          x: p.x + (i ? 16 : -16), y: p.y + 6, life: B.life, slot: i ? 1 : 0, color: '#e0b040',
+          x: p.x + (i ? 16 : -16), y: p.y + 6, life: B.life, slot: i ? 4 : 3, color: '#e0b040',
           atk: Math.max(8, Math.round(dmg)), name: 'Sói Linh Hồn',
         });
         if (w) st.effects.puff(w.x, w.y, '#e0b040', 14);

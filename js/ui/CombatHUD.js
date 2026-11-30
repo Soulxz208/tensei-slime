@@ -41,6 +41,13 @@
     potion: { x: 690, y: 478, r: 25 },
     mini: { w: 150, h: 100, right: 66, top: 10 },
   };
+  // Bước 16: màn hình rộng (VIEW_W > 960) → cụm nút phải bám theo mép phải thật
+  const RIGHT_KEYS = ['atk', 'form', 'dash', 'unison', 'potion'];
+  const BASE_X = Object.fromEntries(RIGHT_KEYS.map((k) => [k, L[k].x]));
+  function relayout() {
+    const dx = W() - 960;
+    for (const k of RIGHT_KEYS) L[k].x = BASE_X[k] + dx;
+  }
 
   const OBJ_GAP = 14; // khoảng cách tối thiểu giữa cụm vòng HP/MP (số "HP | MP") và khung Nhiệm vụ
 
@@ -233,6 +240,7 @@
 
     render(ctx, o) {
       const I = T.Input;
+      relayout();
       // Bước 8.3: đang mở cửa sổ Modal (Túi đồ, Cổng Thám Hiểm, …) → ẩn HUD hoàn toàn (không đè chữ, không nhận bấm)
       if (T.UI && T.UI.panel) { I.setJoystick(null); this._hideK = 1; return; }
       ctx.save();

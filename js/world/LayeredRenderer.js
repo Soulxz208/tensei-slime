@@ -191,7 +191,7 @@
       const amb = sc.ambientDark || 0;
       const lights = sc.lights ? sc.lights() : [];
       if (amb > 0) {
-        if (!darkCanvas) {
+        if (!darkCanvas || darkCanvas.width !== Config.VIEW_W) {
           darkCanvas = document.createElement('canvas');
           darkCanvas.width = Config.VIEW_W;
           darkCanvas.height = Config.VIEW_H;

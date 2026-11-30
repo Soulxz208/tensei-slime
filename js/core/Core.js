@@ -13,9 +13,12 @@
   // ------------------------------------------------------------------
   // CONFIG — các hằng số chuẩn sprite của dự án
   // ------------------------------------------------------------------
+  // Bước 16: bề ngang logic co giãn theo tỉ lệ màn hình (960 → tối đa 1280, cao luôn 540) — điện thoại tràn viền
+  Tensura._viewW = 960;
   Tensura.Config = Object.freeze({
     VERSION: '0.1.0-step1',
-    VIEW_W: 960, // độ phân giải logic của canvas (16:9)
+    get VIEW_W() { return Tensura._viewW; }, // độ phân giải logic của canvas (16:9 → rộng hơn trên điện thoại)
+    BASE_W: 960, // bảng UI / hộp thoại luôn vẽ trong khung 960 ở giữa
     VIEW_H: 540,
     TILE: 16, // 1 ô bản đồ = 16 px ở 1x
     WORLD_SCALE: 3, // nhân vật 32×32 → 96 px trên màn hình (yêu cầu 3x–4x)
@@ -128,5 +131,33 @@
     layer.appendChild(el);
     setTimeout(() => el.classList.add('out'), ms);
     setTimeout(() => el.remove(), ms + 400);
+  };
+
+  // ------------------------------------------------------------------
+  // Wide — Bước 16: màn hình rộng. Thế giới + HUD dùng toàn bộ bề ngang VIEW_W;
+  // bảng UI / hộp thoại (thiết kế theo toạ độ 960×540) vẽ trong khung 960 ở GIỮA:
+  //   Wide.run(ctx, fn) → dịch ctx + chuột + nút ảo sang khung giữa, VIEW_W tạm = 960 trong lúc chạy fn
+  // ------------------------------------------------------------------
+  Tensura.Wide = {
+    depth: 0,
+    realW() { return this.depth ? this._realW : Tensura._viewW; },
+    ox() { return Math.round((this.realW() - 960) / 2); },
+    run(ctx, fn) {
+      const ox = this.ox();
+      if (!ox || this.depth) return fn();
+      const I = Tensura.Input;
+      this.depth++;
+      this._realW = Tensura._viewW;
+      Tensura._viewW = 960;
+      if (ctx) { ctx.save(); ctx.translate(ox, 0); }
+      const mx = I ? I.mouse.x : 0;
+      if (I) { I.mouse.x = mx - ox; I.uiOX = ox; }
+      try { return fn(); } finally {
+        if (I) { I.mouse.x = mx; I.uiOX = 0; }
+        if (ctx) ctx.restore();
+        Tensura._viewW = this._realW;
+        this.depth--;
+      }
+    },
   };
 })();

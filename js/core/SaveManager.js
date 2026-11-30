@@ -99,6 +99,26 @@
       }
     },
 
+    /**
+     * Bước 16: Sao lưu / Khôi phục bằng MÃ CHỮ — iOS tách bộ nhớ Safari và ứng dụng ngoài Màn hình chính,
+     * nên chuyển tiến trình qua lại bằng cách sao chép mã này. Mã = "TENSURA1:" + base64(UTF-8 JSON).
+     */
+    exportCode() {
+      let raw = null;
+      try { raw = localStorage.getItem(KEY); } catch (e) { /* bỏ qua */ }
+      if (!raw) return null;
+      return 'TENSURA1:' + btoa(unescape(encodeURIComponent(raw)));
+    },
+    importCode(code) {
+      const m = String(code || '').trim().match(/^TENSURA1:([A-Za-z0-9+/=\s]+)$/);
+      if (!m) return { ok: false, msg: 'Mã không hợp lệ (phải bắt đầu bằng TENSURA1:)' };
+      let data;
+      try { data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, ''))))); } catch (e) { return { ok: false, msg: 'Mã bị lỗi / thiếu ký tự' }; }
+      if (!data || typeof data !== 'object' || !data.player || !data.meta) return { ok: false, msg: 'Mã không phải dữ liệu game' };
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { return { ok: false, msg: 'Không ghi được bộ nhớ trình duyệt' }; }
+      return { ok: true, data };
+    },
+
     /** Xem nhanh save mà không nạp (dùng cho màn Title). */
     peek() {
       if (!this.hasSave()) return null;

@@ -106,9 +106,9 @@
       // Bước 10: chế độ "stand" — Standing Portrait nhô khỏi mép trên khung thoại, tan mềm ở đáy, nhịp thở
       el.classList.toggle('stand', !!opts.stand);
       el.classList.toggle('stand-right', opts.side === 'right');
-      const W = T.Config.VIEW_W, H = T.Config.VIEW_H;
+      const W = T.Wide.realW(), H = T.Config.VIEW_H, ox = T.Wide.ox(); // Bước 16: rect theo khung 960 ở giữa
       Object.assign(el.style, {
-        left: (rect.x / W) * 100 + '%', top: (rect.y / H) * 100 + '%',
+        left: ((rect.x + ox) / W) * 100 + '%', top: (rect.y / H) * 100 + '%',
         width: (rect.w / W) * 100 + '%', height: (rect.h / H) * 100 + '%',
       });
       const DT = T.DataTables;

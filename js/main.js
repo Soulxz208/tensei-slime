@@ -24,13 +24,28 @@
   window.addEventListener('error', (e) => showFatal(e.error || e.message));
   window.addEventListener('unhandledrejection', (e) => showFatal(e.reason));
 
+  /**
+   * Bước 16: khung game lấp đầy màn hình. Cao logic luôn 540; bề ngang logic = 540 × tỉ lệ màn hình
+   * (960…1280) → điện thoại 19.5:9 không còn viền đen 2 bên. Chừa vùng tai thỏ (safe-area) + thanh debug.
+   */
+  let ctxRef = null;
   function fitStage() {
     const stage = document.getElementById('stage');
-    // Chừa chỗ cho thanh debug phía trên để nó không đè lên HUD
     const dbg = document.getElementById('debug-bar');
     const top = dbg && !dbg.classList.contains('hidden') ? dbg.offsetHeight + 8 : 0;
-    const availH = window.innerHeight - top;
-    const s = Math.min(window.innerWidth / Config.VIEW_W, availH / Config.VIEW_H);
+    const cs = getComputedStyle(document.body);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(200, window.innerWidth - padX);
+    const availH = Math.max(120, window.innerHeight - padY - top);
+    const vw = Math.max(Config.BASE_W, Math.min(1280, Math.round((Config.VIEW_H * availW) / availH / 2) * 2));
+    if (vw !== T._viewW) {
+      T._viewW = vw;
+      const canvas = document.getElementById('game');
+      canvas.width = vw;
+      if (ctxRef) ctxRef.imageSmoothingEnabled = false;
+    }
+    const s = Math.min(availW / Config.VIEW_W, availH / Config.VIEW_H);
     stage.style.width = Math.floor(Config.VIEW_W * s) + 'px';
     stage.style.height = Math.floor(Config.VIEW_H * s) + 'px';
     stage.style.marginTop = top + 'px';
@@ -41,9 +56,12 @@
     canvas.width = Config.VIEW_W;
     canvas.height = Config.VIEW_H;
     const ctx = canvas.getContext('2d');
+    ctxRef = ctx;
     ctx.imageSmoothingEnabled = false; // pixel art sắc nét
     fitStage();
     window.addEventListener('resize', fitStage);
+    window.addEventListener('orientationchange', () => setTimeout(fitStage, 250));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
 
     T.Input.init(canvas);
     T.PortraitLayer.init();
@@ -64,6 +82,11 @@
     if (T.AssetRegistry.stats.warnings.length) console.warn('[AssetRegistry]', T.AssetRegistry.stats.warnings);
 
     T.SceneManager.change('TITLE', {}, { fade: 0.4 });
+
+    // Bước 16: Service Worker (chỉ http/https) — lưu đệm ảnh/âm thanh → mở lại nhanh, chơi được khi mạng chập chờn
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('sw.js').catch((e) => console.warn('[SW]', e));
+    }
 
     // ---------------- Vòng lặp ----------------
     let last = performance.now();

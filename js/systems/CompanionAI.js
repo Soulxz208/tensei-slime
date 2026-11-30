@@ -131,15 +131,26 @@
         return;
       }
 
-      // Đội hình: phía sau-trái / sau-phải theo hướng ngắm
+      // Đội hình TAM GIÁC: Rimuru ở đỉnh, đồng đội xếp phía sau theo hướng ngắm (Bước 16)
       const aim = p.aim || { x: 0, y: 1 };
-      const L = Math.hypot(aim.x, aim.y) || 1;
-      const ax = aim.x / L, ay = aim.y / L;
-      const side = a.slot ? 1 : -1;
-      const fx = p.x - ax * 18 + -ay * 16 * side, fy = p.y - ay * 14 + ax * 12 * side;
+      const [fx, fy] = this.formationPoint(p, a.slot || 0);
       const fd = Math.hypot(fx - a.x, fy - a.y);
       if (fd > 8) walk(fx, fy, fd > 50 ? 1.5 : 1);
       else { a.anim.play('idle'); a.anim.face(aim.x, aim.y); }
+    },
+
+    /**
+     * Bước 16: vị trí trong đội hình tam giác phía SAU người chơi (theo hướng ngắm p.aim).
+     *   slot 0 = sau-trái · 1 = sau-phải (cùng Rimuru tạo tam giác) · 2 = chính giữa hàng sau · 3/4 = 2 cánh hàng sau
+     */
+    formationPoint(p, slot) {
+      const SLOTS = [[-1, 1], [1, 1], [0, 2], [-2, 2], [2, 2]];
+      const [side, row] = SLOTS[slot % SLOTS.length];
+      const aim = p.aim || { x: 0, y: 1 };
+      const L = Math.hypot(aim.x, aim.y) || 1;
+      const ax = aim.x / L, ay = aim.y / L;
+      const BACK = 22, SPREAD = 24; // px thế giới (nhân vật rộng ~20px) → không chồng lên nhau
+      return [p.x - ax * BACK * row - ay * SPREAD * side, p.y - ay * BACK * 0.8 * row + ax * SPREAD * 0.8 * side];
     },
   };
 

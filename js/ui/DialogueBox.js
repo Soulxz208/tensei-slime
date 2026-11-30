@@ -150,6 +150,9 @@
      *   Standing Portrait (DOM) bên trái/phải nhô lên khỏi mép trên · [Bỏ qua] góc trên-phải · ▼ Tiếp tục nhấp nháy góc dưới-phải.
      */
     render(ctx) {
+      if (this.active) T.Wide.run(ctx, () => this._render(ctx)); // Bước 16: khung 960 ở giữa màn hình rộng
+    },
+    _render(ctx) {
       if (!this.active) return;
       const line = this.lines[this.index];
       if (!line) return;

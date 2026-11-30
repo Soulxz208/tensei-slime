@@ -10,13 +10,22 @@ html, body {
   margin: 0;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+  /* Bước 16: điện thoại — không chọn chữ / không menu Sao chép khi giữ lâu / không tự phóng chữ */
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  touch-action: none;
   height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: "Segoe UI", Tahoma, sans-serif;
   overflow: hidden;
 }
-body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  /* Bước 16: chừa tai thỏ / thanh Home (iPhone ngang, chế độ ứng dụng toàn màn hình) */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  height: 100vh; height: 100dvh; }
+#stage, #stage * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
 .hidden { display: none !important; }
 
 /* ---------- Khung game ---------- */
