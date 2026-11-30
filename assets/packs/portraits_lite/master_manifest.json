@@ -1,0 +1,173 @@
+{
+  "pack_name": "Tensura Standing Portraits — Lite Web/Game Pack v2 (5 Characters)",
+  "series": "Tensei shitara Slime Datta Ken",
+  "loop_duration_ms": 2400,
+  "background": "transparent_100pct",
+  "characters": [
+    {
+      "character_id": "rimuru_tempest",
+      "display_name": "Rimuru Tempest (v2 - Vươn Tay Tụ Ma Lực)",
+      "folder": "rimuru_tempest",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "rimuru_tempest/rimuru_breathing_2400ms.webp",
+        "width": 448,
+        "height": 600,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "rimuru_tempest/rimuru_static_clean.webp",
+        "width": 560,
+        "height": 750
+      },
+      "spritesheet_webp": {
+        "file": "rimuru_tempest/rimuru_breathing_sheet_24f.webp",
+        "frame_width": 224,
+        "frame_height": 300,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "rigurd",
+      "display_name": "Rigurd (Hobgoblin)",
+      "folder": "rigurd",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "rigurd/rigurd_breathing_2400ms.webp",
+        "width": 400,
+        "height": 596,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "rigurd/rigurd_static_clean.webp",
+        "width": 500,
+        "height": 745
+      },
+      "spritesheet_webp": {
+        "file": "rigurd/rigurd_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 298,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "gobta",
+      "display_name": "Gobta (Hobgoblin)",
+      "folder": "gobta",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "gobta/gobta_breathing_2400ms.webp",
+        "width": 400,
+        "height": 596,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "gobta/gobta_static_clean.webp",
+        "width": 500,
+        "height": 745
+      },
+      "spritesheet_webp": {
+        "file": "gobta/gobta_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 298,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "ranga",
+      "display_name": "Ranga (Tempest Star Wolf)",
+      "folder": "ranga",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "ranga/ranga_breathing_2400ms.webp",
+        "width": 440,
+        "height": 590,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "ranga/ranga_static_clean.webp",
+        "width": 550,
+        "height": 737
+      },
+      "spritesheet_webp": {
+        "file": "ranga/ranga_breathing_sheet_24f.webp",
+        "frame_width": 220,
+        "frame_height": 295,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "veldora_tempest",
+      "display_name": "Veldora Tempest (Storm Dragon)",
+      "folder": "veldora_tempest",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "veldora_tempest/veldora_breathing_2400ms.webp",
+        "width": 464,
+        "height": 576,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "veldora_tempest/veldora_static_clean.webp",
+        "width": 580,
+        "height": 720
+      },
+      "spritesheet_webp": {
+        "file": "veldora_tempest/veldora_breathing_sheet_24f.webp",
+        "frame_width": 232,
+        "frame_height": 288,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    }
+  ]
+}

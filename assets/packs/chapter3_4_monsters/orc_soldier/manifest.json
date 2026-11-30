@@ -1,0 +1,145 @@
+{
+  "id": "orc_soldier",
+  "name": "Lính Orc (Orc Soldier)",
+  "chapter": 3,
+  "tier": "mob",
+  "frame_size": "32x32",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 4,
+  "rows": 6,
+  "views": [
+    "front",
+    "back"
+  ],
+  "animations": [
+    "idle",
+    "walk",
+    "attack"
+  ],
+  "spritesheet_1x": "orc_soldier/orc_soldier_spritesheet_1x.png",
+  "spritesheet_4x": "orc_soldier/orc_soldier_spritesheet_4x.png",
+  "animation_map": {
+    "idle_front": {
+      "row": 0,
+      "view": "front",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_idle_front_0.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_front_1.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_front_2.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_front_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_idle_front_0.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_front_1.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_front_2.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_front_3.png"
+      ]
+    },
+    "walk_front": {
+      "row": 1,
+      "view": "front",
+      "state": "walk",
+      "frames": 4,
+      "fps": 9,
+      "loop": true,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_walk_front_0.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_front_1.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_front_2.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_front_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_walk_front_0.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_front_1.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_front_2.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_front_3.png"
+      ]
+    },
+    "attack_front": {
+      "row": 2,
+      "view": "front",
+      "state": "attack",
+      "frames": 4,
+      "fps": 11,
+      "loop": false,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_attack_front_0.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_front_1.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_front_2.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_front_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_attack_front_0.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_front_1.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_front_2.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_front_3.png"
+      ]
+    },
+    "idle_back": {
+      "row": 3,
+      "view": "back",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_idle_back_0.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_back_1.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_back_2.png",
+        "orc_soldier/frames_1x/orc_soldier_idle_back_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_idle_back_0.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_back_1.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_back_2.png",
+        "orc_soldier/frames_4x/orc_soldier_idle_back_3.png"
+      ]
+    },
+    "walk_back": {
+      "row": 4,
+      "view": "back",
+      "state": "walk",
+      "frames": 4,
+      "fps": 9,
+      "loop": true,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_walk_back_0.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_back_1.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_back_2.png",
+        "orc_soldier/frames_1x/orc_soldier_walk_back_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_walk_back_0.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_back_1.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_back_2.png",
+        "orc_soldier/frames_4x/orc_soldier_walk_back_3.png"
+      ]
+    },
+    "attack_back": {
+      "row": 5,
+      "view": "back",
+      "state": "attack",
+      "frames": 4,
+      "fps": 11,
+      "loop": false,
+      "files_1x": [
+        "orc_soldier/frames_1x/orc_soldier_attack_back_0.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_back_1.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_back_2.png",
+        "orc_soldier/frames_1x/orc_soldier_attack_back_3.png"
+      ],
+      "files_4x": [
+        "orc_soldier/frames_4x/orc_soldier_attack_back_0.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_back_1.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_back_2.png",
+        "orc_soldier/frames_4x/orc_soldier_attack_back_3.png"
+      ]
+    }
+  },
+  "base64_1x": "data:image/png;base64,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"
+}

@@ -1,0 +1,523 @@
+{
+  "_schema": {
+    "slots": "6 ô trang bị (Bước 5): Vũ khí · Áo choàng · Mặt nạ/Mũ · Giày · Nhẫn · Dây chuyền",
+    "weaponSprite": "ID vũ khí trong assets/packs/weapons_pack/weapons_manifest.json — gắn vào tay phải lúc vẽ (không vẽ sẵn trên nhân vật)",
+    "formRestriction": "human = chỉ dạng Người; slime = chỉ dạng Slime (vũ khí phép bay quanh thân)",
+    "entries": "Mẫu gốc (base) — mỗi món rơi ra là 1 BẢN THỂ riêng {uid, base, rarity, plus, sigils} trong GameState.data.gear. forgeOnly = chỉ rèn được",
+    "weaponType": "Bước 13: sword (Kiếm/Katana/Thái Đao) · staff (Trượng/Sách/Ấn phép) · heavy (Búa/Chùy/Cự Đao/Giáo) · dagger (Dao/Nhẫn Đao/Vuốt) · potion (Bình thuốc/Hỗ trợ) — khoá trang bị theo Định Hướng của Rimuru & vai trò đồng hành"
+  },
+  "version": 1,
+  "slots": {
+    "weapon": {
+      "name": "Vũ Khí",
+      "icon": "🗡"
+    },
+    "cloak": {
+      "name": "Áo Choàng",
+      "icon": "🧥"
+    },
+    "mask": {
+      "name": "Mặt Nạ / Mũ",
+      "icon": "🎭"
+    },
+    "boots": {
+      "name": "Giày",
+      "icon": "👢"
+    },
+    "ring": {
+      "name": "Nhẫn",
+      "icon": "💍"
+    },
+    "necklace": {
+      "name": "Dây Chuyền",
+      "icon": "📿"
+    }
+  },
+  "entries": {
+    "tempest_katana": {
+      "name": "Ma Cương Đao Tempest",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "weaponSprite": "rimuru_tempest_katana",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 14,
+        "attackSpeed": 0.1
+      },
+      "price": 800,
+      "weaponType": "sword"
+    },
+    "water_blade_crest": {
+      "name": "Thủy Nhận Ma Pháp",
+      "slot": "weapon",
+      "rarity": "epic",
+      "weaponSprite": "rimuru_water_blade",
+      "formRestriction": "slime",
+      "stats": {
+        "atk": 8,
+        "skillPower": 0.1
+      },
+      "price": 0,
+      "weaponType": "staff"
+    },
+    "gobta_club": {
+      "name": "Chùy Gỗ Quấn Băng",
+      "slot": "weapon",
+      "rarity": "common",
+      "weaponSprite": "gobta_wrapped_club",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 4
+      },
+      "price": 30,
+      "weaponType": "heavy"
+    },
+    "goblin_spear": {
+      "name": "Giáo Săn Đầu Đá",
+      "slot": "weapon",
+      "rarity": "common",
+      "weaponSprite": "goblin_npc_spear",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 5
+      },
+      "price": 45,
+      "weaponType": "heavy"
+    },
+    "goblin_dagger": {
+      "name": "Dao Găm Rừng Sâu",
+      "slot": "weapon",
+      "rarity": "common",
+      "weaponSprite": "goblin_npc_dagger",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 3,
+        "attackSpeed": 0.25,
+        "crit": 0.05
+      },
+      "price": 40,
+      "weaponType": "dagger"
+    },
+    "shuna_staff": {
+      "name": "Pháp Trượng Vu Nữ",
+      "slot": "weapon",
+      "rarity": "rare",
+      "weaponSprite": "shuna_miko_staff",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 3,
+        "skillPower": 0.2,
+        "mpMax": 20
+      },
+      "price": 420,
+      "weaponType": "staff"
+    },
+    "souei_ninjato": {
+      "name": "Ám Ảnh Nhẫn Đao",
+      "slot": "weapon",
+      "rarity": "rare",
+      "weaponSprite": "souei_shadow_ninjato",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 10,
+        "attackSpeed": 0.2,
+        "crit": 0.08
+      },
+      "price": 520,
+      "weaponType": "dagger"
+    },
+    "hakurou_katana": {
+      "name": "Kiếm Thánh Trúc Diệp",
+      "slot": "weapon",
+      "rarity": "rare",
+      "weaponSprite": "hakurou_master_katana",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 13,
+        "crit": 0.1
+      },
+      "price": 600,
+      "weaponType": "sword"
+    },
+    "benimaru_odachi": {
+      "name": "Hồng Liên Thái Đao",
+      "slot": "weapon",
+      "rarity": "epic",
+      "weaponSprite": "benimaru_guren_odachi",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 18
+      },
+      "price": 900,
+      "weaponType": "sword"
+    },
+    "gorikimaru": {
+      "name": "Cự Đao Gorikimaru",
+      "slot": "weapon",
+      "rarity": "epic",
+      "weaponSprite": "shion_gorikimaru",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 22,
+        "attackSpeed": -0.15
+      },
+      "price": 900,
+      "weaponType": "heavy"
+    },
+    "kurobe_hammer": {
+      "name": "Thần Chùy Rèn Đao",
+      "slot": "weapon",
+      "rarity": "uncommon",
+      "weaponSprite": "kurobe_forge_hammer",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 11,
+        "attackSpeed": -0.1
+      },
+      "price": 350,
+      "weaponType": "heavy"
+    },
+    "spider_silk_hood": {
+      "name": "Mũ Trùm Tơ Nhện",
+      "slot": "mask",
+      "rarity": "common",
+      "stats": {
+        "def": 2
+      },
+      "price": 40
+    },
+    "spider_silk_robe": {
+      "name": "Áo Choàng Tơ Nhện",
+      "slot": "cloak",
+      "rarity": "common",
+      "stats": {
+        "def": 4,
+        "hpMax": 10
+      },
+      "price": 80
+    },
+    "wolf_fur_boots": {
+      "name": "Giày Lông Sói",
+      "slot": "boots",
+      "rarity": "common",
+      "stats": {
+        "spd": 0.1
+      },
+      "price": 60
+    },
+    "magicule_ring": {
+      "name": "Nhẫn Tụ Ma Tố",
+      "slot": "ring",
+      "rarity": "uncommon",
+      "stats": {
+        "mpMax": 20,
+        "magiculeGain": 0.1
+      },
+      "price": 300
+    },
+    "storm_amulet": {
+      "name": "Dây Chuyền Bão Tố",
+      "slot": "necklace",
+      "rarity": "rare",
+      "stats": {
+        "hpMax": 30,
+        "def": 3
+      },
+      "price": 500
+    },
+    "goblin_war_mask": {
+      "name": "Mặt Nạ Chiến Goblin",
+      "slot": "mask",
+      "rarity": "common",
+      "stats": {
+        "def": 2,
+        "crit": 0.03
+      },
+      "price": 0
+    },
+    "oni_horn_mask": {
+      "name": "Mặt Nạ Sừng Quỷ",
+      "slot": "mask",
+      "rarity": "common",
+      "stats": {
+        "atk": 3,
+        "def": 1
+      },
+      "price": 0
+    },
+    "shadow_cloak": {
+      "name": "Áo Choàng Ảnh",
+      "slot": "cloak",
+      "rarity": "common",
+      "stats": {
+        "def": 3,
+        "spd": 0.06
+      },
+      "price": 0
+    },
+    "dwarf_iron_boots": {
+      "name": "Giày Sắt Người Lùn",
+      "slot": "boots",
+      "rarity": "common",
+      "stats": {
+        "def": 3,
+        "hpMax": 10
+      },
+      "price": 0
+    },
+    "ruby_ring": {
+      "name": "Nhẫn Hồng Ngọc",
+      "slot": "ring",
+      "rarity": "common",
+      "stats": {
+        "atk": 3,
+        "crit": 0.03
+      },
+      "price": 0
+    },
+    "sage_pendant": {
+      "name": "Dây Chuyền Hiền Giả",
+      "slot": "necklace",
+      "rarity": "common",
+      "stats": {
+        "mpMax": 25,
+        "skillPower": 0.08
+      },
+      "price": 0
+    },
+    "leader_fang_blade": {
+      "name": "Nanh Lang Vương",
+      "slot": "weapon",
+      "rarity": "legendary",
+      "weaponSprite": "souei_shadow_ninjato",
+      "formRestriction": "human",
+      "stats": {
+        "atk": 20,
+        "crit": 0.08,
+        "attackSpeed": 0.1
+      },
+      "price": 0,
+      "forgeOnly": true,
+      "weaponType": "dagger"
+    },
+    "leader_mane_cloak": {
+      "name": "Áo Choàng Bờm Lang Vương",
+      "slot": "cloak",
+      "rarity": "legendary",
+      "stats": {
+        "def": 6,
+        "hpMax": 30,
+        "spd": 0.08
+      },
+      "price": 0,
+      "forgeOnly": true
+    },
+    "storm_scale_necklace": {
+      "name": "Dây Chuyền Vảy Bão",
+      "slot": "necklace",
+      "rarity": "legendary",
+      "stats": {
+        "hpMax": 40,
+        "def": 4,
+        "mpMax": 20
+      },
+      "price": 0,
+      "forgeOnly": true
+    },
+    "serpent_eye_mask": {
+      "name": "Mặt Nạ Mắt Xà Bão",
+      "slot": "mask",
+      "rarity": "legendary",
+      "stats": {
+        "skillPower": 0.15,
+        "crit": 0.06
+      },
+      "price": 0,
+      "forgeOnly": true
+    },
+    "labyrinth_crown_ring": {
+      "name": "Nhẫn Vương Miện Mê Cung",
+      "slot": "ring",
+      "rarity": "mythic",
+      "stats": {
+        "atk": 10,
+        "skillPower": 0.2,
+        "crit": 0.08
+      },
+      "price": 0,
+      "forgeOnly": true
+    },
+    "anti_magic_mask": {
+      "name": "Mặt Nạ Kháng Ma",
+      "slot": "mask",
+      "rarity": "mythic",
+      "stats": {
+        "def": 6,
+        "mpMax": 30,
+        "skillPower": 0.12
+      },
+      "price": 0,
+      "forgeOnly": true,
+      "description": "Di vật của Shizue Izawa — phong ấn ma lực của Ifrit."
+    }
+  },
+  "items": {
+    "_note": "Vật phẩm không trang bị được (nguyên liệu / tiêu hao) — nằm trong GameState.inventory",
+    "healing_potion": {
+      "name": "Hồi Phục Dược",
+      "type": "consumable",
+      "effect": {
+        "hp": 50
+      },
+      "price": 25
+    },
+    "magic_potion": {
+      "name": "Ma Lực Dược",
+      "type": "consumable",
+      "effect": {
+        "mp": 30
+      },
+      "price": 30
+    },
+    "spider_silk": {
+      "name": "Tơ Nhện Đen",
+      "type": "material",
+      "price": 5
+    },
+    "serpent_fang": {
+      "name": "Nanh Rắn Độc",
+      "type": "material",
+      "price": 8
+    },
+    "centipede_shell": {
+      "name": "Vỏ Rết",
+      "type": "material",
+      "price": 9
+    },
+    "ant_carapace": {
+      "name": "Giáp Kiến",
+      "type": "material",
+      "price": 10
+    },
+    "magic_crystal_shard": {
+      "name": "Mảnh Ma Thạch",
+      "type": "material",
+      "price": 15
+    },
+    "fire_essence": {
+      "name": "Tinh Chất Lửa",
+      "type": "material",
+      "price": 18
+    },
+    "wolf_fang": {
+      "name": "Nanh Sói",
+      "type": "material",
+      "price": 10
+    },
+    "storm_scale": {
+      "name": "Vảy Bão Tố",
+      "type": "material",
+      "price": 120
+    },
+    "leader_mane": {
+      "name": "Bờm Thủ Lĩnh",
+      "type": "material",
+      "price": 150
+    },
+    "hipokute_herb": {
+      "name": "Cỏ Hipokute",
+      "type": "material",
+      "effect": {
+        "hp": 15
+      },
+      "price": 12
+    },
+    "soul_black_spider": {
+      "name": "Mảnh Hồn Nhện Đen",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_black_serpent": {
+      "name": "Mảnh Hồn Rắn Độc Đen",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_evil_centipede": {
+      "name": "Mảnh Hồn Rết Khổng Lồ",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_giant_ant": {
+      "name": "Mảnh Hồn Kiến Khổng Lồ",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_magic_bat": {
+      "name": "Mảnh Hồn Dơi Ma Tố",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_lesser_fire_spirit": {
+      "name": "Mảnh Hồn Tinh Linh Lửa Nhỏ",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_direwolf": {
+      "name": "Mảnh Hồn Sói Nha Lang",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 12
+    },
+    "soul_tempest_serpent": {
+      "name": "Mảnh Hồn Rắn Bão Tố",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 40
+    },
+    "soul_direwolf_leader": {
+      "name": "Mảnh Hồn Thủ Lĩnh Sói Nha Lang",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 40
+    },
+    "soul_labyrinth_guardian": {
+      "name": "Mảnh Hồn Hộ Vệ Mê Cung",
+      "type": "material",
+      "description": "Chỉ rơi khi Thôn Phệ. [HOOK BƯỚC 5+] dùng để tiến hoá / ghép kỹ năng.",
+      "price": 40
+    },
+    "magicule_stone": {
+      "name": "Đá Tinh Luyện",
+      "type": "material",
+      "description": "Dùng tại Xưởng Rèn để tẩy lại dòng Khế Ước phụ.",
+      "price": 50
+    },
+    "full_potion": {
+      "name": "Full Potion",
+      "type": "consumable",
+      "effect": {
+        "hp": 9999
+      },
+      "price": 300,
+      "description": "Hồi đầy HP (công thức của Vesta). Bình máu tự dùng khi HP < 35%."
+    },
+    "demon_lord_soul": {
+      "name": "Mảnh Hồn Ma Vương",
+      "type": "material",
+      "price": 0,
+      "description": "Rơi từ Đột Kích Bát Tinh. Dùng nâng cấp Ultimate Skill."
+    },
+    "labyrinth_core": {
+      "name": "Lõi Mê Cung",
+      "type": "material",
+      "price": 0,
+      "description": "Rơi từ Thủ Hộ Mê Cung. Dùng nâng cấp Ultimate Skill."
+    }
+  }
+}

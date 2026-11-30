@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Tensura Standing Portraits — 5 Nhân Vật v2 (Lite Previewer)</title>
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#0d111d; color:#eef4ff; padding:20px; }
+  body.light { background:#f1f5f9; color:#0f172a; }
+  .bar { display:flex; gap:10px; align-items:center; margin-bottom:16px; }
+  button { padding:8px 14px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; cursor:pointer; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .card { border:1px solid rgba(148,163,184,0.25); border-radius:14px; padding:14px; text-align:center; background:rgba(15,23,42,0.45); }
+  body.light .card { background:#fff; }
+  .card img { height:320px; width:auto; max-width:100%; object-fit:contain; object-position:center bottom; }
+  .name { margin-top:8px; font-weight:700; font-size:14px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <strong>Tensura Standing Portraits — 5 Nhân Vật v2 (Lite Pack)</strong>
+    <button onclick="document.body.classList.toggle('light')">Đổi nền Tối / Sáng</button>
+  </div>
+  <div class="grid">
+    <div class="card"><img src="./rimuru_tempest/rimuru_breathing_2400ms.webp" alt="Rimuru"/><div class="name">Rimuru Tempest (v2)</div></div>
+    <div class="card"><img src="./rigurd/rigurd_breathing_2400ms.webp" alt="Rigurd"/><div class="name">Rigurd (Hobgoblin)</div></div>
+    <div class="card"><img src="./gobta/gobta_breathing_2400ms.webp" alt="Gobta"/><div class="name">Gobta</div></div>
+    <div class="card"><img src="./ranga/ranga_breathing_2400ms.webp" alt="Ranga"/><div class="name">Ranga</div></div>
+    <div class="card"><img src="./veldora_tempest/veldora_breathing_2400ms.webp" alt="Veldora"/><div class="name">Veldora Tempest (Storm Dragon)</div></div>
+  </div>
+</body>
+</html>

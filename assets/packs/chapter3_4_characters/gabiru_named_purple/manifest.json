@@ -1,0 +1,549 @@
+{
+  "character": "gabiru_named_purple",
+  "display_name": "Gabiru (Đã đặt tên — Tím Dragonewt)",
+  "canvas_size_1x": [
+    32,
+    32
+  ],
+  "canvas_size_4x": [
+    128,
+    128
+  ],
+  "hand_size": [
+    4,
+    4
+  ],
+  "weapon_baked": false,
+  "animations": {
+    "front_idle": {
+      "view": "front",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 0,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/front/idle/gabiru_named_purple_front_idle_00.png",
+          "file_4x": "gabiru_named_purple/4x/front/idle/gabiru_named_purple_front_idle_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/front/idle/gabiru_named_purple_front_idle_01.png",
+          "file_4x": "gabiru_named_purple/4x/front/idle/gabiru_named_purple_front_idle_01.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/front/idle/gabiru_named_purple_front_idle_02.png",
+          "file_4x": "gabiru_named_purple/4x/front/idle/gabiru_named_purple_front_idle_02.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/front/idle/gabiru_named_purple_front_idle_03.png",
+          "file_4x": "gabiru_named_purple/4x/front/idle/gabiru_named_purple_front_idle_03.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    "front_walk": {
+      "view": "front",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 1,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/front/walk/gabiru_named_purple_front_walk_00.png",
+          "file_4x": "gabiru_named_purple/4x/front/walk/gabiru_named_purple_front_walk_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/front/walk/gabiru_named_purple_front_walk_01.png",
+          "file_4x": "gabiru_named_purple/4x/front/walk/gabiru_named_purple_front_walk_01.png",
+          "left_hand": [
+            1,
+            18
+          ],
+          "right_hand": [
+            27,
+            20
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/front/walk/gabiru_named_purple_front_walk_02.png",
+          "file_4x": "gabiru_named_purple/4x/front/walk/gabiru_named_purple_front_walk_02.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/front/walk/gabiru_named_purple_front_walk_03.png",
+          "file_4x": "gabiru_named_purple/4x/front/walk/gabiru_named_purple_front_walk_03.png",
+          "left_hand": [
+            3,
+            20
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    "front_attack": {
+      "view": "front",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_00.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_01.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_01.png",
+          "left_hand": [
+            1,
+            18
+          ],
+          "right_hand": [
+            27,
+            16
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_02.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_02.png",
+          "left_hand": [
+            1,
+            20
+          ],
+          "right_hand": [
+            27,
+            14
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_03.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_03.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            26,
+            22
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_04.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_04.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            25,
+            21
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "gabiru_named_purple/1x/front/attack/gabiru_named_purple_front_attack_05.png",
+          "file_4x": "gabiru_named_purple/4x/front/attack/gabiru_named_purple_front_attack_05.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    "back_idle": {
+      "view": "back",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/back/idle/gabiru_named_purple_back_idle_00.png",
+          "file_4x": "gabiru_named_purple/4x/back/idle/gabiru_named_purple_back_idle_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/back/idle/gabiru_named_purple_back_idle_01.png",
+          "file_4x": "gabiru_named_purple/4x/back/idle/gabiru_named_purple_back_idle_01.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/back/idle/gabiru_named_purple_back_idle_02.png",
+          "file_4x": "gabiru_named_purple/4x/back/idle/gabiru_named_purple_back_idle_02.png",
+          "left_hand": [
+            2,
+            20
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/back/idle/gabiru_named_purple_back_idle_03.png",
+          "file_4x": "gabiru_named_purple/4x/back/idle/gabiru_named_purple_back_idle_03.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    "back_walk": {
+      "view": "back",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/back/walk/gabiru_named_purple_back_walk_00.png",
+          "file_4x": "gabiru_named_purple/4x/back/walk/gabiru_named_purple_back_walk_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/back/walk/gabiru_named_purple_back_walk_01.png",
+          "file_4x": "gabiru_named_purple/4x/back/walk/gabiru_named_purple_back_walk_01.png",
+          "left_hand": [
+            1,
+            18
+          ],
+          "right_hand": [
+            27,
+            20
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/back/walk/gabiru_named_purple_back_walk_02.png",
+          "file_4x": "gabiru_named_purple/4x/back/walk/gabiru_named_purple_back_walk_02.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/back/walk/gabiru_named_purple_back_walk_03.png",
+          "file_4x": "gabiru_named_purple/4x/back/walk/gabiru_named_purple_back_walk_03.png",
+          "left_hand": [
+            3,
+            20
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    "back_attack": {
+      "view": "back",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 5,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_00.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_00.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_01.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_01.png",
+          "left_hand": [
+            1,
+            16
+          ],
+          "right_hand": [
+            27,
+            18
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_02.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_02.png",
+          "left_hand": [
+            1,
+            14
+          ],
+          "right_hand": [
+            27,
+            20
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_03.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_03.png",
+          "left_hand": [
+            2,
+            22
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_04.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_04.png",
+          "left_hand": [
+            3,
+            21
+          ],
+          "right_hand": [
+            26,
+            20
+          ],
+          "body_offset": [
+            4,
+            8
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "gabiru_named_purple/1x/back/attack/gabiru_named_purple_back_attack_05.png",
+          "file_4x": "gabiru_named_purple/4x/back/attack/gabiru_named_purple_back_attack_05.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "character": "phobio",
+  "display_name": "Phobio",
+  "series": "Tensei shitara Slime Datta Ken",
+  "canvas_size_1x": [
+    32,
+    32
+  ],
+  "canvas_size_4x": [
+    128,
+    128
+  ],
+  "hand_size": [
+    4,
+    4
+  ],
+  "weapon_baked": false,
+  "views": [
+    "front",
+    "back"
+  ],
+  "animations": {
+    "front_idle": {
+      "view": "front",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 0,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/front/idle/phobio_front_idle_00.png",
+          "file_4x": "4x/front/idle/phobio_front_idle_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/front/idle/phobio_front_idle_01.png",
+          "file_4x": "4x/front/idle/phobio_front_idle_01.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/front/idle/phobio_front_idle_02.png",
+          "file_4x": "4x/front/idle/phobio_front_idle_02.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/front/idle/phobio_front_idle_03.png",
+          "file_4x": "4x/front/idle/phobio_front_idle_03.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    "front_walk": {
+      "view": "front",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 1,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/front/walk/phobio_front_walk_00.png",
+          "file_4x": "4x/front/walk/phobio_front_walk_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/front/walk/phobio_front_walk_01.png",
+          "file_4x": "4x/front/walk/phobio_front_walk_01.png",
+          "left_hand": [
+            1,
+            17
+          ],
+          "right_hand": [
+            27,
+            19
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/front/walk/phobio_front_walk_02.png",
+          "file_4x": "4x/front/walk/phobio_front_walk_02.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/front/walk/phobio_front_walk_03.png",
+          "file_4x": "4x/front/walk/phobio_front_walk_03.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            17
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    "front_attack": {
+      "view": "front",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/front/attack/phobio_front_attack_00.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/front/attack/phobio_front_attack_01.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_01.png",
+          "left_hand": [
+            1,
+            17
+          ],
+          "right_hand": [
+            27,
+            15
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/front/attack/phobio_front_attack_02.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_02.png",
+          "left_hand": [
+            1,
+            19
+          ],
+          "right_hand": [
+            27,
+            13
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/front/attack/phobio_front_attack_03.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_03.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            21
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "1x/front/attack/phobio_front_attack_04.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_04.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            25,
+            20
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "1x/front/attack/phobio_front_attack_05.png",
+          "file_4x": "4x/front/attack/phobio_front_attack_05.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    "back_idle": {
+      "view": "back",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/back/idle/phobio_back_idle_00.png",
+          "file_4x": "4x/back/idle/phobio_back_idle_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/back/idle/phobio_back_idle_01.png",
+          "file_4x": "4x/back/idle/phobio_back_idle_01.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/back/idle/phobio_back_idle_02.png",
+          "file_4x": "4x/back/idle/phobio_back_idle_02.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/back/idle/phobio_back_idle_03.png",
+          "file_4x": "4x/back/idle/phobio_back_idle_03.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    "back_walk": {
+      "view": "back",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/back/walk/phobio_back_walk_00.png",
+          "file_4x": "4x/back/walk/phobio_back_walk_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/back/walk/phobio_back_walk_01.png",
+          "file_4x": "4x/back/walk/phobio_back_walk_01.png",
+          "left_hand": [
+            1,
+            17
+          ],
+          "right_hand": [
+            27,
+            19
+          ],
+          "body_offset": [
+            4,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/back/walk/phobio_back_walk_02.png",
+          "file_4x": "4x/back/walk/phobio_back_walk_02.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/back/walk/phobio_back_walk_03.png",
+          "file_4x": "4x/back/walk/phobio_back_walk_03.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            17
+          ],
+          "body_offset": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    "back_attack": {
+      "view": "back",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 5,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "1x/back/attack/phobio_back_attack_00.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_00.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "1x/back/attack/phobio_back_attack_01.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_01.png",
+          "left_hand": [
+            1,
+            15
+          ],
+          "right_hand": [
+            27,
+            17
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "1x/back/attack/phobio_back_attack_02.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_02.png",
+          "left_hand": [
+            1,
+            13
+          ],
+          "right_hand": [
+            27,
+            19
+          ],
+          "body_offset": [
+            4,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "1x/back/attack/phobio_back_attack_03.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_03.png",
+          "left_hand": [
+            2,
+            21
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "1x/back/attack/phobio_back_attack_04.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_04.png",
+          "left_hand": [
+            3,
+            20
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            4,
+            7
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "1x/back/attack/phobio_back_attack_05.png",
+          "file_4x": "4x/back/attack/phobio_back_attack_05.png",
+          "left_hand": [
+            2,
+            18
+          ],
+          "right_hand": [
+            26,
+            18
+          ],
+          "body_offset": [
+            4,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

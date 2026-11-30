@@ -1,0 +1,1149 @@
+{
+  "project": "Tensura 2D Chibi RPG — Weapon Pack for 27 Finalized Models",
+  "version": "1.0.0",
+  "style": "Soul Knight Prequel Pixel Art (1px #15101f outline, 3-tone shading, RGBA transparent)",
+  "canvas_size_1x": [
+    24,
+    24
+  ],
+  "canvas_size_4x": [
+    96,
+    96
+  ],
+  "spritesheet": {
+    "cols": 6,
+    "rows": 5,
+    "path_1x": "tensura_weapons_spritesheet_1x.png",
+    "path_4x": "tensura_weapons_spritesheet_4x.png"
+  },
+  "trio_64x48_equip_mapping": {
+    "description": "Đội hình 3 Anh Em Người Lùn (64x48) dùng đồng thời 3 vũ khí riêng của Mildo, Garm và Dold",
+    "weapons": [
+      "mildo_architect_mallet",
+      "garm_armorsmith_axe",
+      "dold_jeweler_hammer"
+    ],
+    "member_offsets_front_1x": {
+      "mildo": [
+        16,
+        16
+      ],
+      "garm": [
+        0,
+        4
+      ],
+      "dold": [
+        32,
+        4
+      ]
+    },
+    "member_offsets_back_1x": {
+      "mildo": [
+        16,
+        4
+      ],
+      "garm": [
+        0,
+        16
+      ],
+      "dold": [
+        32,
+        16
+      ]
+    }
+  },
+  "weapons": [
+    {
+      "index": 0,
+      "id": "rimuru_water_blade",
+      "name_vi": "Thủy Nhận Ma Pháp",
+      "name_en": "Water Blade Crest",
+      "owner_id": "rimuru_slime",
+      "owner_name": "Rimuru (Slime)",
+      "group": "Tempest Core",
+      "category": "magic_orbit",
+      "rarity": "SSR",
+      "sprite_1x": "1x/rimuru_water_blade_1x.png",
+      "sprite_4x": "4x/rimuru_water_blade_4x.png",
+      "sheet_col": 0,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        11,
+        13
+      ],
+      "equip_offset_1x": [
+        5,
+        -5
+      ],
+      "attack_angles_deg": [
+        -15,
+        -45,
+        25,
+        65,
+        35,
+        0
+      ],
+      "slash_color": "#38bdf8",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 1,
+      "id": "rimuru_tempest_katana",
+      "name_vi": "Ma Cương Đao Tempest",
+      "name_en": "Tempest Drago-Katana",
+      "owner_id": "rimuru_human",
+      "owner_name": "Rimuru (Human)",
+      "group": "Tempest Core",
+      "category": "katana",
+      "rarity": "UR",
+      "sprite_1x": "1x/rimuru_tempest_katana_1x.png",
+      "sprite_4x": "4x/rimuru_tempest_katana_4x.png",
+      "sheet_col": 1,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -35,
+        -85,
+        -10,
+        58,
+        40,
+        8
+      ],
+      "slash_color": "#38bdf8",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 2,
+      "id": "rimuru_s1_katana",
+      "name_vi": "Trường Đao Khởi Nguyên",
+      "name_en": "S1 Tempest Katana",
+      "owner_id": "s1",
+      "owner_name": "Rimuru S1 (s1)",
+      "group": "Tempest Core",
+      "category": "katana",
+      "rarity": "SSR",
+      "sprite_1x": "1x/rimuru_s1_katana_1x.png",
+      "sprite_4x": "4x/rimuru_s1_katana_4x.png",
+      "sheet_col": 2,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -35,
+        -85,
+        -10,
+        58,
+        40,
+        8
+      ],
+      "slash_color": "#93c5fd",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 3,
+      "id": "shizue_flame_sword",
+      "name_vi": "Hỏa Kiếm Ifrit",
+      "name_en": "Ifrit Flame Sword",
+      "owner_id": "shizue",
+      "owner_name": "Shizue Izawa",
+      "group": "Tempest Core",
+      "category": "sword",
+      "rarity": "SSR",
+      "sprite_1x": "1x/shizue_flame_sword_1x.png",
+      "sprite_4x": "4x/shizue_flame_sword_4x.png",
+      "sheet_col": 3,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -30,
+        -82,
+        -12,
+        55,
+        38,
+        6
+      ],
+      "slash_color": "#f97316",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 4,
+      "id": "veldora_storm_gauntlet",
+      "name_vi": "Long Trảo Bão Tố",
+      "name_en": "Tempest Storm Gauntlet",
+      "owner_id": "veldora",
+      "owner_name": "Veldora Tempest",
+      "group": "Tempest Core",
+      "category": "gauntlet",
+      "rarity": "UR",
+      "sprite_1x": "1x/veldora_storm_gauntlet_1x.png",
+      "sprite_4x": "4x/veldora_storm_gauntlet_4x.png",
+      "sheet_col": 4,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        12,
+        13
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -20,
+        -45,
+        10,
+        25,
+        15,
+        0
+      ],
+      "slash_color": "#fde047",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 5,
+      "id": "milim_tenma_greatsword",
+      "name_vi": "Thần Kiếm Tenma",
+      "name_en": "Tenma Greatsword",
+      "owner_id": "milim",
+      "owner_name": "Milim Nava",
+      "group": "Tempest Core",
+      "category": "greatsword",
+      "rarity": "UR",
+      "sprite_1x": "1x/milim_tenma_greatsword_1x.png",
+      "sprite_4x": "4x/milim_tenma_greatsword_4x.png",
+      "sheet_col": 5,
+      "sheet_row": 0,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -42,
+        -92,
+        -18,
+        62,
+        46,
+        12
+      ],
+      "slash_color": "#ec4899",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 6,
+      "id": "diablo_demon_claws",
+      "name_vi": "Móng Vuốt Kéo Đen (2 Tay)",
+      "name_en": "Diablo's Black Scissor-Claws",
+      "owner_id": "diablo",
+      "owner_name": "Diablo",
+      "group": "Tempest Core",
+      "category": "claws",
+      "rarity": "UR",
+      "sprite_1x": "1x/diablo_demon_claws_1x.png",
+      "sprite_4x": "4x/diablo_demon_claws_4x.png",
+      "sheet_col": 0,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        5,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -25,
+        -62,
+        14,
+        52,
+        32,
+        6
+      ],
+      "slash_color": "#ef4444",
+      "dual_hand": true,
+      "flip_right_hand": false,
+      "sprite_left_1x": "1x/diablo_demon_claws_left_1x.png",
+      "sprite_right_1x": "1x/diablo_demon_claws_right_1x.png",
+      "sprite_left_4x": "4x/diablo_demon_claws_left_4x.png",
+      "sprite_right_4x": "4x/diablo_demon_claws_right_4x.png",
+      "grip_anchor_left_1x": [
+        5,
+        17
+      ],
+      "grip_anchor_right_1x": [
+        18,
+        17
+      ]
+    },
+    {
+      "index": 7,
+      "id": "benimaru_guren_odachi",
+      "name_vi": "Hồng Liên Thái Đao",
+      "name_en": "Guren Odachi",
+      "owner_id": "benimaru",
+      "owner_name": "Benimaru",
+      "group": "Kijin",
+      "category": "odachi",
+      "rarity": "UR",
+      "sprite_1x": "1x/benimaru_guren_odachi_1x.png",
+      "sprite_4x": "4x/benimaru_guren_odachi_4x.png",
+      "sheet_col": 1,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -38,
+        -88,
+        -14,
+        60,
+        42,
+        10
+      ],
+      "slash_color": "#ef4444",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 8,
+      "id": "shuna_miko_staff",
+      "name_vi": "Pháp Trượng Vu Nữ",
+      "name_en": "Sacred Miko Staff",
+      "owner_id": "shuna",
+      "owner_name": "Shuna",
+      "group": "Kijin",
+      "category": "staff",
+      "rarity": "SSR",
+      "sprite_1x": "1x/shuna_miko_staff_1x.png",
+      "sprite_4x": "4x/shuna_miko_staff_4x.png",
+      "sheet_col": 2,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        7,
+        16
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -15,
+        -40,
+        10,
+        32,
+        20,
+        4
+      ],
+      "slash_color": "#f472b6",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 9,
+      "id": "souei_shadow_ninjato",
+      "name_vi": "Ám Ảnh Nhẫn Đao",
+      "name_en": "Shadow Ninjato",
+      "owner_id": "souei",
+      "owner_name": "Souei",
+      "group": "Kijin",
+      "category": "ninjato",
+      "rarity": "SSR",
+      "sprite_1x": "1x/souei_shadow_ninjato_1x.png",
+      "sprite_4x": "4x/souei_shadow_ninjato_4x.png",
+      "sheet_col": 3,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -25,
+        -75,
+        5,
+        52,
+        32,
+        4
+      ],
+      "slash_color": "#60a5fa",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 10,
+      "id": "shion_gorikimaru",
+      "name_vi": "Cự Đao Gorikimaru",
+      "name_en": "Gorikimaru Odachi",
+      "owner_id": "shion",
+      "owner_name": "Shion",
+      "group": "Kijin",
+      "category": "greatsword",
+      "rarity": "SSR",
+      "sprite_1x": "1x/shion_gorikimaru_1x.png",
+      "sprite_4x": "4x/shion_gorikimaru_4x.png",
+      "sheet_col": 4,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -45,
+        -95,
+        -20,
+        68,
+        50,
+        14
+      ],
+      "slash_color": "#a855f7",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 11,
+      "id": "hakurou_master_katana",
+      "name_vi": "Kiếm Thánh Trúc Diệp",
+      "name_en": "Sword Saint Katana",
+      "owner_id": "hakurou",
+      "owner_name": "Hakurou",
+      "group": "Kijin",
+      "category": "katana",
+      "rarity": "SSR",
+      "sprite_1x": "1x/hakurou_master_katana_1x.png",
+      "sprite_4x": "4x/hakurou_master_katana_4x.png",
+      "sheet_col": 5,
+      "sheet_row": 1,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -35,
+        -88,
+        -8,
+        60,
+        38,
+        6
+      ],
+      "slash_color": "#f8fafc",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 12,
+      "id": "kurobe_forge_hammer",
+      "name_vi": "Thần Chùy Rèn Đao",
+      "name_en": "Master Forge Hammer",
+      "owner_id": "kurobe",
+      "owner_name": "Kurobe",
+      "group": "Kijin",
+      "category": "hammer",
+      "rarity": "SR",
+      "sprite_1x": "1x/kurobe_forge_hammer_1x.png",
+      "sprite_4x": "4x/kurobe_forge_hammer_4x.png",
+      "sheet_col": 0,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        7,
+        16
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -40,
+        -90,
+        -15,
+        65,
+        45,
+        12
+      ],
+      "slash_color": "#f97316",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 13,
+      "id": "gobta_wrapped_club",
+      "name_vi": "Chùy Gỗ Quấn Băng",
+      "name_en": "Wrapped Wooden Club",
+      "owner_id": "gobta",
+      "owner_name": "Gobta",
+      "group": "Goblin Village",
+      "category": "club",
+      "rarity": "SR",
+      "sprite_1x": "1x/gobta_wrapped_club_1x.png",
+      "sprite_4x": "4x/gobta_wrapped_club_4x.png",
+      "sheet_col": 1,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -35,
+        -85,
+        -10,
+        62,
+        42,
+        10
+      ],
+      "slash_color": "#d97706",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 14,
+      "id": "rigurd_elder_staff",
+      "name_vi": "Trượng Gỗ Trưởng Làng",
+      "name_en": "Elder's Wooden Staff",
+      "owner_id": "rigurd_elder_goblin",
+      "owner_name": "Rigurd (Goblin Già)",
+      "group": "Goblin Village",
+      "category": "staff",
+      "rarity": "R",
+      "sprite_1x": "1x/rigurd_elder_staff_1x.png",
+      "sprite_4x": "4x/rigurd_elder_staff_4x.png",
+      "sheet_col": 2,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        8,
+        15
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -15,
+        -35,
+        10,
+        35,
+        22,
+        5
+      ],
+      "slash_color": "#84cc16",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 15,
+      "id": "rigurd_guardian_axe",
+      "name_vi": "Chiến Phủ Hộ Vệ",
+      "name_en": "Tempest Guardian Axe",
+      "owner_id": "rigurd_hobgoblin",
+      "owner_name": "Rigurd (Hobgoblin)",
+      "group": "Goblin Village",
+      "category": "axe",
+      "rarity": "SR",
+      "sprite_1x": "1x/rigurd_guardian_axe_1x.png",
+      "sprite_4x": "4x/rigurd_guardian_axe_4x.png",
+      "sheet_col": 3,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -42,
+        -92,
+        -16,
+        65,
+        48,
+        12
+      ],
+      "slash_color": "#cbd5e1",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 16,
+      "id": "goblin_npc_spear",
+      "name_vi": "Giáo Săn Đầu Đá",
+      "name_en": "Goblin Hunting Spear",
+      "owner_id": "hair_01_spiky_brown",
+      "owner_name": "Goblin NPC #1 (Tóc dựng)",
+      "group": "Goblin Village",
+      "category": "spear",
+      "rarity": "N",
+      "sprite_1x": "1x/goblin_npc_spear_1x.png",
+      "sprite_4x": "4x/goblin_npc_spear_4x.png",
+      "sheet_col": 4,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        7,
+        16
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -15,
+        -25,
+        25,
+        35,
+        18,
+        0
+      ],
+      "slash_color": "#cbd5e1",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 17,
+      "id": "goblin_npc_dagger",
+      "name_vi": "Dao Găm Rừng Sâu",
+      "name_en": "Goblin Scout Dagger",
+      "owner_id": "hair_02_bob_black",
+      "owner_name": "Goblin NPC #2 (Tóc bob)",
+      "group": "Goblin Village",
+      "category": "dagger",
+      "rarity": "N",
+      "sprite_1x": "1x/goblin_npc_dagger_1x.png",
+      "sprite_4x": "4x/goblin_npc_dagger_4x.png",
+      "sheet_col": 5,
+      "sheet_row": 2,
+      "grip_anchor_1x": [
+        8,
+        15
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -20,
+        -55,
+        15,
+        45,
+        25,
+        0
+      ],
+      "slash_color": "#cbd5e1",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 18,
+      "id": "goblin_npc_shortbow",
+      "name_vi": "Cung Gỗ Thợ Săn",
+      "name_en": "Goblin Shortbow",
+      "owner_id": "hair_03_topknot_grey",
+      "owner_name": "Goblin NPC #3 (Búi cao)",
+      "group": "Goblin Village",
+      "category": "bow",
+      "rarity": "N",
+      "sprite_1x": "1x/goblin_npc_shortbow_1x.png",
+      "sprite_4x": "4x/goblin_npc_shortbow_4x.png",
+      "sheet_col": 0,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        13,
+        12
+      ],
+      "equip_offset_1x": [
+        2,
+        -1
+      ],
+      "attack_angles_deg": [
+        -10,
+        -20,
+        -5,
+        5,
+        0,
+        0
+      ],
+      "slash_color": "#fef08a",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 19,
+      "id": "goblin_npc_spiked_club",
+      "name_vi": "Chùy Gai Tuần Tra",
+      "name_en": "Goblin Spiked Club",
+      "owner_id": "hair_04_headband_red",
+      "owner_name": "Goblin NPC #4 (Băng đô)",
+      "group": "Goblin Village",
+      "category": "club",
+      "rarity": "N",
+      "sprite_1x": "1x/goblin_npc_spiked_club_1x.png",
+      "sprite_4x": "4x/goblin_npc_spiked_club_4x.png",
+      "sheet_col": 1,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -35,
+        -85,
+        -10,
+        60,
+        40,
+        8
+      ],
+      "slash_color": "#f87171",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 20,
+      "id": "kaijin_royal_hammer",
+      "name_vi": "Búa Rèn Hoàng Gia",
+      "name_en": "Dwargon Royal Hammer",
+      "owner_id": "kaijin",
+      "owner_name": "Kaijin",
+      "group": "Dwargon Kingdom",
+      "category": "hammer",
+      "rarity": "SSR",
+      "sprite_1x": "1x/kaijin_royal_hammer_1x.png",
+      "sprite_4x": "4x/kaijin_royal_hammer_4x.png",
+      "sheet_col": 2,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -42,
+        -92,
+        -16,
+        66,
+        48,
+        12
+      ],
+      "slash_color": "#fbbf24",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 21,
+      "id": "mildo_architect_mallet",
+      "name_vi": "Búa Đục Kiến Trúc",
+      "name_en": "Architect Mallet",
+      "owner_id": "mildo",
+      "owner_name": "Mildo",
+      "group": "Dwargon Kingdom",
+      "category": "hammer",
+      "rarity": "SR",
+      "sprite_1x": "1x/mildo_architect_mallet_1x.png",
+      "sprite_4x": "4x/mildo_architect_mallet_4x.png",
+      "sheet_col": 3,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -38,
+        -88,
+        -14,
+        62,
+        44,
+        10
+      ],
+      "slash_color": "#d97706",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 22,
+      "id": "garm_armorsmith_axe",
+      "name_vi": "Rìu Búa Giáp Sư",
+      "name_en": "Armorsmith Axe-Hammer",
+      "owner_id": "garm",
+      "owner_name": "Garm",
+      "group": "Dwargon Kingdom",
+      "category": "axe",
+      "rarity": "SR",
+      "sprite_1x": "1x/garm_armorsmith_axe_1x.png",
+      "sprite_4x": "4x/garm_armorsmith_axe_4x.png",
+      "sheet_col": 4,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -40,
+        -90,
+        -15,
+        64,
+        46,
+        12
+      ],
+      "slash_color": "#94a3b8",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 23,
+      "id": "dold_jeweler_hammer",
+      "name_vi": "Búa Kim Hoàn Đính Ngọc",
+      "name_en": "Jeweler's Gem Hammer",
+      "owner_id": "dold",
+      "owner_name": "Dold",
+      "group": "Dwargon Kingdom",
+      "category": "hammer",
+      "rarity": "SR",
+      "sprite_1x": "1x/dold_jeweler_hammer_1x.png",
+      "sprite_4x": "4x/dold_jeweler_hammer_4x.png",
+      "sheet_col": 5,
+      "sheet_row": 3,
+      "grip_anchor_1x": [
+        6,
+        17
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -34,
+        -82,
+        -10,
+        56,
+        38,
+        8
+      ],
+      "slash_color": "#60a5fa",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 24,
+      "id": "vesta_full_potion",
+      "name_vi": "Bình Dược Phẩm Full Potion",
+      "name_en": "Full Potion Flask",
+      "owner_id": "vesta",
+      "owner_name": "Vesta",
+      "group": "Dwargon Kingdom",
+      "category": "potion",
+      "rarity": "SR",
+      "sprite_1x": "1x/vesta_full_potion_1x.png",
+      "sprite_4x": "4x/vesta_full_potion_4x.png",
+      "sheet_col": 0,
+      "sheet_row": 4,
+      "grip_anchor_1x": [
+        11,
+        14
+      ],
+      "equip_offset_1x": [
+        1,
+        -2
+      ],
+      "attack_angles_deg": [
+        -10,
+        -28,
+        12,
+        24,
+        10,
+        0
+      ],
+      "slash_color": "#34d399",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 25,
+      "id": "gazel_hero_greatsword",
+      "name_vi": "Vương Kiếm Anh Hùng",
+      "name_en": "Hero King's Greatsword",
+      "owner_id": "gazel_dwargo",
+      "owner_name": "Gazel Dwargo",
+      "group": "Dwargon Kingdom",
+      "category": "greatsword",
+      "rarity": "UR",
+      "sprite_1x": "1x/gazel_hero_greatsword_1x.png",
+      "sprite_4x": "4x/gazel_hero_greatsword_4x.png",
+      "sheet_col": 1,
+      "sheet_row": 4,
+      "grip_anchor_1x": [
+        5,
+        18
+      ],
+      "equip_offset_1x": [
+        0,
+        0
+      ],
+      "attack_angles_deg": [
+        -40,
+        -90,
+        -14,
+        62,
+        44,
+        10
+      ],
+      "slash_color": "#fbbf24",
+      "dual_hand": false,
+      "flip_right_hand": false,
+      "sprite_left_1x": null,
+      "sprite_right_1x": null,
+      "sprite_left_4x": null,
+      "sprite_right_4x": null,
+      "grip_anchor_left_1x": null,
+      "grip_anchor_right_1x": null
+    },
+    {
+      "index": 26,
+      "id": "milim_dragon_knuckles",
+      "name_vi": "Găng Tay Vuốt Rồng (2 Tay)",
+      "name_en": "Milim's Pink Dragon Knuckles",
+      "owner_id": "milim",
+      "owner_name": "Milim Nava",
+      "group": "Tempest Core",
+      "category": "gauntlet",
+      "rarity": "UR",
+      "sprite_1x": "1x/milim_dragon_knuckles_1x.png",
+      "sprite_4x": "4x/milim_dragon_knuckles_4x.png",
+      "sheet_col": 2,
+      "sheet_row": 4,
+      "grip_anchor_1x": [
+        18,
+        9
+      ],
+      "equip_offset_1x": [
+        1,
+        1
+      ],
+      "attack_angles_deg": [
+        -15,
+        -36,
+        12,
+        32,
+        18,
+        0
+      ],
+      "slash_color": "#fb923c",
+      "dual_hand": true,
+      "flip_right_hand": true,
+      "sprite_left_1x": "1x/milim_dragon_knuckles_left_1x.png",
+      "sprite_right_1x": "1x/milim_dragon_knuckles_right_1x.png",
+      "sprite_left_4x": "4x/milim_dragon_knuckles_left_4x.png",
+      "sprite_right_4x": "4x/milim_dragon_knuckles_right_4x.png",
+      "grip_anchor_left_1x": [
+        18,
+        9
+      ],
+      "grip_anchor_right_1x": [
+        5,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1173 @@
+{
+  "_schema": {
+    "theme": "jura | cave — bộ tile trong tilesets.json",
+    "floors": "Số tầng của ải. Mỗi tầng = 1 map sinh ngẫu nhiên",
+    "rooms": "[min, max] tổng số phòng mỗi tầng (gồm phòng đầu, phòng chiến đấu, 1 phòng phụ có Rương Báu)",
+    "prologue": "true → phòng đầu tầng 1 là Phòng Phong Ấn (cave_prop_seal_rune + Veldora)",
+    "exitRequiresFlag": "Cổng chuyển tầng ở tầng 1 khoá đến khi có cờ này",
+    "boss": "Boss xuất hiện ở phòng cuối của tầng cuối",
+    "onClear": "setFlags · companion · unlockChapter · cutscene (chỉ lần đầu) · reward · grantSkills · announce (thông báo Đại Hiền Giả)",
+    "objectives": "Mục tiêu ải (HUD): devour_prop (Thôn Phệ vật thể) · flag · skill · event · chest · boss · waves · protect. optional=true → không chặn cổng thoát. Cổng 'Hoàn Thành Ải' mở khi mọi mục tiêu bắt buộc xong",
+    "mode": "defense = đấu trường 1 phòng, quái đến theo 'waves'; protect = đồng minh có HP cần bảo vệ (chết → thất bại)",
+    "monsterScale": "Hệ số máu/công của quái trong ải (độ khó theo Lv đề nghị)",
+    "ch3_6": "Bước 7: thêm allies (đồng minh chiến đấu, không gây thất bại), survive (giây sinh tồn), escape (mục tiêu tới cổng), requiresFlags (cờ cần có để mở ải), onClear.companions (thêm nhiều đồng hành), onClear.title"
+  },
+  "version": 1,
+  "chapters": {
+    "1": {
+      "title": "Chương 1 — Hang Động Phong Ấn & Làng Goblin",
+      "stages": [
+        {
+          "id": "1-0",
+          "name": "Tỉnh Giấc Trong Hang (Hướng Dẫn)",
+          "theme": "cave",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 1,
+          "monsterScale": 0.5,
+          "prologue": true,
+          "tutorial": true,
+          "devourProps": true,
+          "monsters": [
+            "black_spider"
+          ],
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Thông báo. Kỹ năng \"Cảm Thụ Ma Lực\" đã kích hoạt. Cá thể có thể cảm nhận cảnh vật xung quanh.》"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ồ! Mình... nhìn thấy được rồi! Đây là một hang động rộng thênh thang.",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Đề xuất: dùng \"Bạo Thực Giả\" Thôn Phệ thảo dược Hipokute và Đá Ma Thạch xung quanh để tích trữ vật liệu.》"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Lại gần rồi bấm [!] Thôn Phệ hả... Được, thử xem!",
+              "side": "left"
+            }
+          ],
+          "grantOnEnter": [
+            "magic_sense"
+          ],
+          "objectives": [
+            {
+              "id": "herbs",
+              "type": "devour_prop",
+              "text": "Thôn Phệ 3 bụi Thảo dược Hipokute",
+              "props": [
+                "cave_prop_hipokute"
+              ],
+              "count": 3
+            },
+            {
+              "id": "ore",
+              "type": "devour_prop",
+              "text": "Thôn Phệ 2 Đá Ma Thạch",
+              "props": [
+                "cave_prop_magisteel_cyan",
+                "cave_prop_magisteel_purple"
+              ],
+              "count": 2
+            },
+            {
+              "id": "veldora",
+              "type": "flag",
+              "text": "Gặp kẻ bị phong ấn trong Kết Giới Vô Hạn",
+              "flag": "veldoraAbsorbed"
+            }
+          ],
+          "veldoraGate": [
+            "herbs",
+            "ore"
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_1_0": true
+            },
+            "reward": {
+              "gold": 30,
+              "magicules": 20
+            }
+          }
+        },
+        {
+          "id": "1-1",
+          "name": "Lối Đi Hang Sâu",
+          "theme": "cave",
+          "floors": 2,
+          "rooms": [
+            3,
+            4
+          ],
+          "recommendedLevel": 2,
+          "monsterScale": 0.8,
+          "requires": "1-0",
+          "monsters": [
+            "black_serpent",
+            "black_spider"
+          ],
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Phát hiện ma vật: Rắn Độc Đen, Nhện Đen. Khi kẻ địch còn ≤20% HP, Thôn Phệ (E) để phân tích kỹ năng của chúng.》"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "poison",
+              "type": "skill",
+              "text": "Thôn Phệ Rắn Độc Đen → học Hơi Thở Độc",
+              "skill": "poison_breath",
+              "optional": true
+            },
+            {
+              "id": "steel",
+              "type": "skill",
+              "text": "Thôn Phệ Nhện Đen → học Tơ Thép",
+              "skill": "steel_thread",
+              "optional": true
+            },
+            {
+              "id": "clear",
+              "type": "clear",
+              "text": "Dọn sạch lối đi tới tầng sâu"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_1_1": true
+            },
+            "reward": {
+              "gold": 60,
+              "magicules": 30
+            }
+          }
+        },
+        {
+          "id": "1-2",
+          "name": "Hầm Mỏ Ma Tinh Thạch",
+          "theme": "cave",
+          "floors": 2,
+          "rooms": [
+            4,
+            4
+          ],
+          "recommendedLevel": 4,
+          "monsterScale": 1.0,
+          "requires": "1-1",
+          "lakeEvent": true,
+          "monsters": [
+            "evil_centipede",
+            "black_spider",
+            "black_serpent"
+          ],
+          "intro": [
+            {
+              "speaker": "rimuru",
+              "text": "Chỗ này toàn tinh thể ma lực phát sáng... đẹp ghê.",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Phát hiện nguồn nước ngầm phía trước. Đề xuất: điều tra.》"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "lake",
+              "type": "flag",
+              "text": "Điều tra hồ nước ngầm",
+              "flag": "waterBladeLearned"
+            },
+            {
+              "id": "chest",
+              "type": "chest",
+              "text": "Nhặt trang bị Khế Ước đầu tiên (Rương Báu)"
+            },
+            {
+              "id": "centi",
+              "type": "skill",
+              "text": "Thôn Phệ Rết Khổng Lồ → học Hơi Thở Tê Liệt",
+              "skill": "paralyzing_breath",
+              "optional": true
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_1_2": true
+            },
+            "reward": {
+              "gold": 90,
+              "magicules": 40
+            }
+          }
+        },
+        {
+          "id": "1-3",
+          "name": "Cửa Hang Phong Ấn",
+          "theme": "cave",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 6,
+          "monsterScale": 1.15,
+          "requires": "1-2",
+          "monsters": [
+            "evil_centipede",
+            "black_serpent"
+          ],
+          "boss": "armorsaurus_king",
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: phản ứng ma lực cỡ lớn ở cửa hang — Armorsaurus. Đòn Húc Thẳng và Đập Đất có vùng đỏ báo trước, hãy dùng Dash (Space) để né.》"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Hạ Armorsaurus Vương"
+            },
+            {
+              "id": "iron",
+              "type": "skill",
+              "text": "Thôn Phệ Armorsaurus → học Giáp Thép",
+              "skill": "iron_body",
+              "optional": true
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_1_3": true,
+              "leftCave": true
+            },
+            "cutscene": "village_arrival",
+            "reward": {
+              "gold": 150,
+              "magicules": 60
+            }
+          }
+        },
+        {
+          "id": "1-4",
+          "name": "Huyết Chiến Làng Goblin",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 8,
+          "monsterScale": 1.3,
+          "requires": "1-3",
+          "mode": "defense",
+          "monsters": [
+            "direwolf"
+          ],
+          "boss": "direwolf_leader",
+          "waves": [
+            {
+              "direwolf": 4
+            },
+            {
+              "direwolf": 6
+            },
+            {
+              "direwolf": 5,
+              "boss": "direwolf_leader"
+            }
+          ],
+          "villagers": [
+            "goblin_villager_1",
+            "goblin_villager_2",
+            "goblin_villager_3"
+          ],
+          "intro": [
+            {
+              "speaker": "rigurd",
+              "text": "Bầy Sói Nha Lang tới rồi! Rimuru-sama, xin hãy bảo vệ làng!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Mọi người lùi vào sau hàng rào! Để ta lo.",
+              "side": "left"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "waves",
+              "type": "waves",
+              "text": "Đẩy lùi 3 đợt Sói Nha Lang"
+            },
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Hạ Thủ Lĩnh Nha Lang"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_1_4": true,
+              "direwolvesDefeated": true,
+              "rangaRecruited": true,
+              "gobtaRecruited": true,
+              "chapter1Cleared": true
+            },
+            "companion": "ranga",
+            "unlockChapter": 2,
+            "chapterCleared": 1,
+            "cutscene": "naming_day",
+            "reward": {
+              "gold": 300,
+              "magicules": 150
+            }
+          }
+        }
+      ],
+      "levels": "Lv 1–10"
+    },
+    "2": {
+      "title": "Chương 2 — Vương Quốc Người Lùn & Ngọn Lửa Định Mệnh",
+      "stages": [
+        {
+          "id": "2-1",
+          "name": "Hầm Mỏ Dwargon",
+          "theme": "dwarf_mine",
+          "floors": 2,
+          "rooms": [
+            4,
+            4
+          ],
+          "recommendedLevel": 11,
+          "monsterScale": 2.0,
+          "monsters": [
+            "magic_bat",
+            "evil_centipede",
+            "black_spider"
+          ],
+          "intro": [
+            {
+              "speaker": "kaijin",
+              "text": "Ai đó? ...Một Slime biết nói? Hầm mỏ này đầy Dơi Ma Tố, cẩn thận đấy!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ta tìm thợ rèn giỏi để đưa về làng. Dọn quái giúp ông trước đã.",
+              "side": "left"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "clear",
+              "type": "clear",
+              "text": "Dọn sạch Hầm Mỏ Dwargon"
+            },
+            {
+              "id": "bat",
+              "type": "skill",
+              "text": "Thôn Phệ Dơi Ma Tố → học Sóng Siêu Âm",
+              "skill": "ultrasonic_wave",
+              "optional": true
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_2_1": true,
+              "visitedDwargon": true,
+              "dwarvesRecruited": true,
+              "vestaMet": true,
+              "forgeUnlocked": true
+            },
+            "cutscene": "dwargon_recruit",
+            "reward": {
+              "gold": 300,
+              "magicules": 120
+            }
+          }
+        },
+        {
+          "id": "2-2",
+          "name": "Bìa Rừng Rực Cháy",
+          "theme": "jura_burning",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 14,
+          "monsterScale": 2.4,
+          "requires": "2-1",
+          "mode": "defense",
+          "monsters": [
+            "giant_ant"
+          ],
+          "waves": [
+            {
+              "giant_ant": 5
+            },
+            {
+              "giant_ant": 7
+            },
+            {
+              "giant_ant": 8
+            }
+          ],
+          "protect": {
+            "character": "shizue",
+            "hp": 420,
+            "atk": 22
+          },
+          "intro": [
+            {
+              "speaker": "kabal",
+              "text": "Á á á! Kiến Khổng Lồ! Cả bầy luôn!",
+              "side": "right"
+            },
+            {
+              "speaker": "shizue",
+              "text": "Mọi người ở sau lưng tôi... Nhóc Slime kia, cậu giúp chúng tôi chứ?",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Đương nhiên! Chị cứ đứng giữa, để ta chặn bầy kiến.",
+              "side": "left"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "waves",
+              "type": "waves",
+              "text": "Đẩy lùi 3 đợt Kiến Khổng Lồ"
+            },
+            {
+              "id": "protect",
+              "type": "protect",
+              "text": "Bảo vệ Shizue Izawa (không để HP về 0)"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_2_2": true,
+              "shizueMet": true
+            },
+            "cutscene": "shizue_meet",
+            "reward": {
+              "gold": 350,
+              "magicules": 150
+            }
+          }
+        },
+        {
+          "id": "2-3",
+          "name": "Ngọn Lửa Mất Kiểm Soát",
+          "theme": "jura_burning",
+          "floors": 1,
+          "rooms": [
+            4,
+            4
+          ],
+          "recommendedLevel": 17,
+          "monsterScale": 2.8,
+          "requires": "2-2",
+          "monsters": [
+            "lesser_fire_spirit"
+          ],
+          "boss": "ifrit",
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: Tinh Linh Thượng Vị \"Ifrit\" đã thoát khỏi kiểm soát của Shizue. Giai đoạn 2 (≤50% HP) sẽ triệu hồi Phân Thân Hỏa Ngục.》"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Thứ lửa này... thân Slime toàn nước thì có lợi thế đấy!",
+              "side": "left"
+            }
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Quyết chiến Tinh Linh Lửa Ifrit"
+            },
+            {
+              "id": "ifritSkill",
+              "type": "skill",
+              "text": "Thôn Phệ Ifrit → học Thao Túng Hỏa Diễm",
+              "skill": "flame_manipulation",
+              "optional": true
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_2_3": true,
+              "humanFormUnlocked": true,
+              "chapter2Cleared": true,
+              "shizuWish": true
+            },
+            "grantSkills": [
+              "dark_flame"
+            ],
+            "grantGear": {
+              "base": "anti_magic_mask",
+              "rarity": "mythic",
+              "fixed": "sage_aegis"
+            },
+            "unlockChapter": 3,
+            "chapterCleared": 2,
+            "cutscene": "shizu_wish",
+            "reward": {
+              "gold": 600,
+              "magicules": 300
+            },
+            "announce": "Đã mở khoá Nhân Dạng Rimuru · Mặt Nạ Kháng Ma · Hắc Viêm!"
+          }
+        }
+      ],
+      "levels": "Lv 11–20"
+    },
+    "3": {
+      "title": "Chương 3 — Loạn Lạc Đại Ngàn",
+      "levels": "Lv 21–32",
+      "stages": [
+        {
+          "id": "3-1",
+          "name": "Đụng Độ Đại Quỷ",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            3,
+            4
+          ],
+          "recommendedLevel": 21,
+          "monsterScale": 3.2,
+          "boss": "ogre_prince",
+          "intro": [
+            {
+              "speaker": "benimaru",
+              "text": "Lũ Ma Nhân đã đốt làng ta... Ngươi! Ngươi mang mặt nạ của bọn chúng!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Khoan, hiểu lầm rồi! ...Không nghe à? Vậy đành đánh cho tỉnh vậy.",
+              "side": "left"
+            }
+          ],
+          "monsters": [
+            "direwolf",
+            "giant_ant"
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Khuất phục Thủ Lĩnh Đại Quỷ (Benimaru)"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_3_1": true,
+              "metOgres": true
+            },
+            "cutscene": "ogre_clash",
+            "reward": {
+              "gold": 500,
+              "magicules": 400
+            }
+          }
+        },
+        {
+          "id": "3-2",
+          "name": "Liên Minh Đầm Lầy",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 24,
+          "monsterScale": 3.5,
+          "requires": "3-1",
+          "requiresFlags": [
+            "contract_benimaru"
+          ],
+          "mode": "defense",
+          "waves": [
+            {
+              "orc_soldier": 6
+            },
+            {
+              "orc_soldier": 6,
+              "orc_shaman": 3
+            },
+            {
+              "orc_soldier": 5,
+              "high_orc": 3,
+              "orc_shaman": 2
+            }
+          ],
+          "allies": [
+            {
+              "character": "gabiru",
+              "hp": 900,
+              "atk": 40
+            },
+            {
+              "character": "treyni",
+              "hp": 700,
+              "atk": 34
+            }
+          ],
+          "intro": [
+            {
+              "speaker": "gabiru",
+              "text": "Ta, Gabiru vĩ đại, sẽ cho lũ Orc biết tay! ...Ngài Rimuru, yểm trợ ta nhé!",
+              "side": "right"
+            },
+            {
+              "speaker": "treyni",
+              "text": "Thụ Yêu Tinh của Rừng Jura xin kết minh với ngài, Rimuru-sama.",
+              "side": "right"
+            }
+          ],
+          "monsters": [
+            "orc_soldier",
+            "orc_shaman"
+          ],
+          "objectives": [
+            {
+              "id": "waves",
+              "type": "waves",
+              "text": "Cùng Gabiru & Treyni đẩy lùi 3 đợt quân Orc"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_3_2": true,
+              "lizardAlliance": true
+            },
+            "cutscene": "swamp_alliance",
+            "reward": {
+              "gold": 600,
+              "magicules": 300
+            }
+          },
+          "lockedText": "Đặt Tên Benimaru ở Khu Đồng Hành"
+        },
+        {
+          "id": "3-3",
+          "name": "Tiền Tuyến Orc",
+          "theme": "jura",
+          "floors": 2,
+          "rooms": [
+            3,
+            4
+          ],
+          "recommendedLevel": 27,
+          "monsterScale": 3.8,
+          "requires": "3-2",
+          "intro": [
+            {
+              "speaker": "souei",
+              "text": "Thuộc hạ đã trinh sát: đội quân Orc đông tới 200.000, đang tiến về đầm lầy.",
+              "side": "right"
+            }
+          ],
+          "monsters": [
+            "orc_soldier",
+            "high_orc",
+            "orc_shaman"
+          ],
+          "objectives": [
+            {
+              "id": "clear",
+              "type": "clear",
+              "text": "Đột phá tiền tuyến quân Orc"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_3_3": true
+            },
+            "reward": {
+              "gold": 700,
+              "magicules": 350
+            }
+          }
+        },
+        {
+          "id": "3-4",
+          "name": "Orc Disaster Geld",
+          "theme": "jura_burning",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 30,
+          "monsterScale": 4.2,
+          "requires": "3-3",
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: Orc Disaster có kỹ năng \"Bạo Thực\" — hút xác đồng loại để hồi phục. Đề xuất: hạ quân Orc tránh xa hắn.》"
+            }
+          ],
+          "monsters": [
+            "orc_soldier",
+            "high_orc"
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Hạ Orc Disaster Geld (đừng để hắn Hút Xác hồi máu)"
+            },
+            {
+              "id": "glut",
+              "type": "skill",
+              "text": "Thôn Phệ Geld → tiến hoá Bạo Thực",
+              "skill": "gluttony",
+              "optional": true
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_3_4": true,
+              "geldRecruited": true,
+              "chapter3Cleared": true,
+              "gabiruEvolved": true
+            },
+            "grantSkills": [
+              "gluttony"
+            ],
+            "unlockChapter": 4,
+            "chapterCleared": 3,
+            "cutscene": "geld_end",
+            "reward": {
+              "gold": 1200,
+              "magicules": 800
+            },
+            "announce": "Đã mở Bạo Thực · Đặt Tên Geld ở Khu Đồng Hành"
+          },
+          "boss": "orc_disaster_geld"
+        }
+      ]
+    },
+    "4": {
+      "title": "Chương 4 — Milim & Charybdis",
+      "levels": "Lv 33–42",
+      "stages": [
+        {
+          "id": "4-1",
+          "name": "Thử Thách Của Milim",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 33,
+          "monsterScale": 4.5,
+          "mode": "defense",
+          "survive": 60,
+          "waves": [
+            {
+              "boss": "milim_trial"
+            }
+          ],
+          "intro": [
+            {
+              "speaker": "milim",
+              "text": "Ta là Milim Nava, Ma Vương! Nghe nói ngươi mạnh lắm — thử đỡ đòn của ta xem nào! Wahaha!",
+              "side": "right"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: không thể đánh bại cá thể này. Đề xuất: né tránh và cầm cự 60 giây.》"
+            }
+          ],
+          "monsters": [],
+          "objectives": [
+            {
+              "id": "survive",
+              "type": "survive",
+              "text": "Sống sót trước Milim Nava (60 giây)"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_4_1": true,
+              "milimVisited": true,
+              "milimFriend": true
+            },
+            "cutscene": "milim_honey",
+            "reward": {
+              "gold": 800,
+              "magicules": 500
+            }
+          }
+        },
+        {
+          "id": "4-2",
+          "name": "Bạo Phong Charybdis",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 37,
+          "monsterScale": 4.9,
+          "requires": "4-1",
+          "intro": [
+            {
+              "speaker": "great_sage",
+              "text": "《Charybdis được bảo vệ bởi khiên phản phép — kỹ năng sẽ bị phản ngược. Phá huỷ các vệ tinh Megalodon trước.》"
+            }
+          ],
+          "monsters": [
+            "megalodon"
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Hạ Bạo Phong Charybdis (phá 4 Megalodon để tắt khiên phản phép)"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_4_2": true,
+              "charybdisDown": true,
+              "fullPotion": true,
+              "chapter4Cleared": true
+            },
+            "grantSkills": [
+              "black_lightning"
+            ],
+            "unlockChapter": 5,
+            "chapterCleared": 4,
+            "cutscene": "charybdis_end",
+            "reward": {
+              "gold": 1500,
+              "magicules": 1000
+            },
+            "announce": "Đã mở Hắc Lôi · Công thức Full Potion của Vesta"
+          },
+          "boss": "charybdis"
+        }
+      ]
+    },
+    "5": {
+      "title": "Chương 5 — Falmuth & Ma Vương Thức Tỉnh",
+      "levels": "Lv 43–54",
+      "stages": [
+        {
+          "id": "5-1",
+          "name": "Phục Kích Hinata",
+          "theme": "jura",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 43,
+          "monsterScale": 5.5,
+          "mode": "defense",
+          "escape": true,
+          "waves": [
+            {
+              "boss": "hinata"
+            }
+          ],
+          "grantOnEnter": [
+            "clone_decoy"
+          ],
+          "intro": [
+            {
+              "speaker": "hinata",
+              "text": "Rimuru Tempest. Ngươi là ma vật đã giết Shizu-sensei. Ta sẽ không để ngươi sống.",
+              "side": "right"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: Hinata có \"Disintegration\" — không thể thắng. Đề xuất: dùng kỹ năng Phân Thân (ô kỹ năng) đánh lạc hướng rồi thoát qua cổng.》"
+            }
+          ],
+          "monsters": [
+            "falmuth_soldier"
+          ],
+          "objectives": [
+            {
+              "id": "decoy",
+              "type": "flag",
+              "text": "Dùng Phân Thân đánh lạc hướng Hinata",
+              "flag": "hinataDecoyUsed"
+            },
+            {
+              "id": "escape",
+              "type": "escape",
+              "text": "Thoát khỏi vòng vây (tới cổng)"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_5_1": true,
+              "hinataEscaped": true
+            },
+            "cutscene": "hinata_escape",
+            "reward": {
+              "gold": 1000,
+              "magicules": 600
+            }
+          }
+        },
+        {
+          "id": "5-2",
+          "name": "Phản Công Falmuth",
+          "theme": "jura_burning",
+          "floors": 1,
+          "rooms": [
+            1,
+            1
+          ],
+          "recommendedLevel": 47,
+          "monsterScale": 6.0,
+          "requires": "5-1",
+          "mode": "defense",
+          "grantOnEnter": [
+            "megiddo"
+          ],
+          "waves": [
+            {
+              "falmuth_soldier": 8
+            },
+            {
+              "falmuth_soldier": 6,
+              "falmuth_knight": 4
+            },
+            {
+              "falmuth_knight": 5,
+              "falmuth_mage": 5
+            }
+          ],
+          "intro": [
+            {
+              "speaker": "rimuru",
+              "text": "Shion... Gobta... Họ đã giết người của ta. Đại Hiền Giả, tính toán cho ta.",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Đã tính toán. Kỹ năng \"Thần Chi Nộ (Megiddo)\": hội tụ ánh sáng qua giọt nước, xuyên thủng mọi mục tiêu.》"
+            }
+          ],
+          "monsters": [
+            "falmuth_soldier",
+            "falmuth_knight",
+            "falmuth_mage"
+          ],
+          "objectives": [
+            {
+              "id": "waves",
+              "type": "waves",
+              "text": "Dùng Thần Chi Nộ (Megiddo) quét sạch 3 đợt quân Falmuth"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_5_2": true
+            },
+            "reward": {
+              "gold": 2000,
+              "magicules": 1500
+            }
+          }
+        },
+        {
+          "id": "5-3",
+          "name": "Đại Pháp Sư Razen",
+          "theme": "jura_burning",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 51,
+          "monsterScale": 6.5,
+          "requires": "5-2",
+          "boss": "razen",
+          "monsters": [
+            "falmuth_knight",
+            "falmuth_mage"
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Hạ Đại Pháp Sư Razen"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_5_3": true,
+              "trueDemonLord": true,
+              "raphael": true,
+              "harvestFestival": true,
+              "veldoraFreed": true,
+              "contract_diablo": true,
+              "chapter5Cleared": true
+            },
+            "grantSkills": [
+              "raphael",
+              "beelzebuth"
+            ],
+            "companion": "diablo",
+            "companions": [
+              "veldora"
+            ],
+            "unlockChapter": 6,
+            "chapterCleared": 5,
+            "cutscene": "harvest_festival",
+            "reward": {
+              "gold": 3000,
+              "magicules": 3000
+            },
+            "announce": "Tiến hoá Chân Ma Vương! Raphael · Diablo · Veldora — mở Nhánh Thức Tỉnh thứ 6"
+          }
+        }
+      ]
+    },
+    "6": {
+      "title": "Chương 6 — Dạ Tiệc Walpurgis",
+      "levels": "Lv 55–60",
+      "stages": [
+        {
+          "id": "6-1",
+          "name": "Công Thành Clayman",
+          "theme": "cave",
+          "floors": 2,
+          "rooms": [
+            4,
+            4
+          ],
+          "recommendedLevel": 55,
+          "monsterScale": 7.0,
+          "intro": [
+            {
+              "speaker": "benimaru",
+              "text": "Quân ta đã bao vây thành của Clayman. Xin ngài ra lệnh, Rimuru-sama!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Tiến lên! Ta sẽ tới Walpurgis gặp hắn sau.",
+              "side": "left"
+            }
+          ],
+          "monsters": [
+            "clayman_puppet",
+            "demon_marionette"
+          ],
+          "objectives": [
+            {
+              "id": "clear",
+              "type": "clear",
+              "text": "Phá thành trì của Clayman"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_6_1": true
+            },
+            "reward": {
+              "gold": 3000,
+              "magicules": 2000
+            }
+          }
+        },
+        {
+          "id": "6-2",
+          "name": "Dạ Tiệc Walpurgis",
+          "theme": "cave",
+          "floors": 1,
+          "rooms": [
+            3,
+            3
+          ],
+          "recommendedLevel": 58,
+          "monsterScale": 8.0,
+          "requires": "6-1",
+          "boss": "clayman",
+          "intro": [
+            {
+              "speaker": "clayman",
+              "text": "Một con Slime hạ đẳng dám bước vào Walpurgis? Ta sẽ biến ngươi thành con rối!",
+              "side": "right"
+            },
+            {
+              "speaker": "milim",
+              "text": "...",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Clayman. Ngươi đã thao túng Milim và hại người của ta. Kết thúc ở đây thôi.",
+              "side": "left"
+            }
+          ],
+          "monsters": [
+            "clayman_puppet"
+          ],
+          "objectives": [
+            {
+              "id": "boss",
+              "type": "boss",
+              "text": "Đánh bại Clayman Thức Tỉnh tại Hội Nghị Walpurgis"
+            }
+          ],
+          "onClear": {
+            "setFlags": {
+              "stage_6_2": true,
+              "octagram": true,
+              "chapter6Cleared": true
+            },
+            "title": "Bát Tinh Ma Vương",
+            "unlockChapter": 7,
+            "chapterCleared": 6,
+            "cutscene": "walpurgis_end",
+            "reward": {
+              "gold": 6000,
+              "magicules": 5000
+            },
+            "announce": "Danh hiệu: Bát Tinh Ma Vương (Octagram) · Cổng Mê Cung Endgame đã mở!"
+          }
+        }
+      ]
+    },
+    "7": {
+      "title": "Chương 7 — Lễ Hội Tempest",
+      "stages": []
+    },
+    "8": {
+      "title": "Chương 8 — Mê Cung Ramiris",
+      "stages": []
+    }
+  }
+}

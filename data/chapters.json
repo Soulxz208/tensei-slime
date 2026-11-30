@@ -1,0 +1,647 @@
+{
+  "_schema": {
+    "cutscenes": "Kịch bản hội thoại. speaker = characterId trong characters.json, null = người dẫn truyện",
+    "line.side": "left | right — phía hiển thị portrait",
+    "onComplete": "Hành động khi kết thúc: setFlags, grantSkills, form, gotoScene + params",
+    "locations": "Bản đồ cố định (chỉ còn Mê Cung). Phụ bản dùng ProceduralDungeonGenerator (stages.json), Làng dùng hub.json"
+  },
+  "version": 1,
+  "chapters": {
+    "ch1": {
+      "title": "Chương 1 — Hang Động Phong Ấn & Làng Goblin",
+      "startCutscene": "prologue",
+      "cutscenes": {
+        "prologue": {
+          "title": "Chuyển Sinh Thành Slime",
+          "background": "#05060c",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Tokyo. Mikami Satoru, 37 tuổi, nhân viên công ty xây dựng — bị một tên cướp đâm khi che chắn cho đàn em."
+            },
+            {
+              "speaker": null,
+              "text": "Máu chảy... lạnh dần... Trong cơn mê, những dòng chữ vô cảm vang lên trong đầu anh."
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Xác nhận. Kháng Đâm Chém, Kháng Đau... đã được tạo. Kỹ năng Độc Nhất \"Đại Hiền Giả\" đã được tạo.》"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Kỹ năng Độc Nhất \"Bạo Thực Giả\" đã được tạo. Hoàn tất chuyển sinh.》"
+            },
+            {
+              "speaker": null,
+              "text": "Khi tỉnh lại, anh không còn mắt, tai hay tay chân... chỉ là một khối nhầy mềm mại giữa hang tối."
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Khoan... mình... thành SLIME rồi á?!",
+              "side": "left"
+            }
+          ],
+          "onComplete": {
+            "setFlags": {
+              "prologueDone": true
+            },
+            "grantSkills": [
+              "predator",
+              "great_sage"
+            ],
+            "gotoScene": "DUNGEON_RUN",
+            "params": {
+              "stageId": "1-0"
+            }
+          }
+        },
+        "meet_veldora": {
+          "title": "Bạo Phong Long Trong Kết Giới Vô Hạn",
+          "background": "#0b1020",
+          "lines": [
+            {
+              "speaker": "veldora",
+              "text": "NGHE THẤY TA KHÔNG, NHÓC NHỎ?",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ơ... một con rồng khổng lồ? Ngài... bị nhốt trong kết giới à?",
+              "side": "left"
+            },
+            {
+              "speaker": "veldora",
+              "text": "Ta là Bạo Phong Long Veldora, một trong bốn Long Chủng! Anh hùng phong ấn ta vào \"Kết Giới Vô Hạn\" đã 300 năm rồi.",
+              "side": "right"
+            },
+            {
+              "speaker": "veldora",
+              "text": "300 năm không ai trò chuyện... Kuhahaha! Ngươi là kẻ đầu tiên không bỏ chạy đấy.",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Vậy... làm bạn với tôi nhé? Kết bạn thì phải có cái tên chung — ta chọn họ \"Tempest\"!",
+              "side": "left"
+            },
+            {
+              "speaker": "veldora",
+              "text": "Tempest... Bão Tố! Tên hay lắm! Đổi lại, ta ban cho ngươi cái tên: RIMURU. Từ nay ngươi là Rimuru Tempest!",
+              "side": "right"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Đề xuất: Thôn Phệ Veldora cùng kết giới vào \"Dạ Dày\" của Bạo Thực Giả, phân tích từ bên trong để giải phong ấn.》"
+            },
+            {
+              "speaker": "veldora",
+              "text": "Ngươi định nuốt ta? Kuhahaha! Thú vị! Ta tin ngươi, Rimuru — hãy giải phóng ta khỏi đây!",
+              "side": "right"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Đề xuất: lại gần Kết Giới Vô Hạn và dùng Bạo Thực Giả (nút Thôn Phệ) để đưa Veldora vào Dạ Dày.》"
+            }
+          ],
+          "onComplete": {
+            "setFlags": {
+              "veldoraMet": true,
+              "namedRimuru": true
+            },
+            "gotoScene": "DUNGEON_RUN",
+            "params": {
+              "resume": true
+            }
+          }
+        },
+        "village_arrival": {
+          "title": "Ra Khỏi Hang — Gặp Rigurd",
+          "background": "#0d1a10",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Ánh nắng đầu tiên sau bao ngày trong hang. Rừng Jura rộng mênh mông trước mắt."
+            },
+            {
+              "speaker": "rigurd",
+              "text": "Hỡi cường giả... ngài là ai? Luồng ma lực này... không phải Slime bình thường!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ta là Rimuru, một Slime... hơi đặc biệt. Các ngươi là Goblin à?",
+              "side": "left"
+            },
+            {
+              "speaker": "rigurd",
+              "text": "Lão là trưởng làng Goblin. Bầy Sói Nha Lang sắp tấn công, thần hộ vệ của làng đã bỏ đi. Xin ngài cứu lấy chúng tôi!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Được thôi. Dẫn ta về làng — và chuẩn bị hàng rào đi!",
+              "side": "left"
+            }
+          ],
+          "onComplete": {
+            "setFlags": {
+              "arrivedGoblinVillage": true
+            },
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "naming_day": {
+          "title": "Ngày Đặt Tên",
+          "background": "#101a0c",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Thủ Lĩnh Nha Lang ngã xuống. Đứa con của nó cúi đầu trước Rimuru — cả bầy sói xin quy phục."
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Từ nay chúng ta là đồng đội. Để dễ gọi, ta sẽ đặt tên cho mọi người!",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Cảnh báo: Đặt Tên tiêu hao lượng lớn Ma Tố. Kẻ được đặt tên sẽ tiến hoá.》"
+            },
+            {
+              "speaker": "rigurd",
+              "text": "Được Rimuru-sama ban tên... thật là vinh dự vô ngần!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Hãy đến Khu Đồng Hành ở Làng để Đặt Tên cho Sói Nha Lang (Ranga) và Gobta — chi phí bằng Ma Tố."
+            }
+          ],
+          "onComplete": {
+            "setFlags": {
+              "namingDayIntro": true
+            },
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    },
+    "ch2": {
+      "title": "Chương 2 — Vương Quốc Người Lùn & Ngọn Lửa Định Mệnh",
+      "cutscenes": {
+        "dwargon_recruit": {
+          "title": "Những Người Thợ Rèn Dwargon",
+          "background": "#14100a",
+          "lines": [
+            {
+              "speaker": "kaijin",
+              "text": "Slime nhỏ, ngươi dọn sạch hầm mỏ thật à? Lũ Dơi Ma Tố làm bọn ta mất cả tháng!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Garm, Mildo và Dold — ba anh em thợ thủ công — ồ lên thán phục."
+            },
+            {
+              "speaker": "vesta",
+              "text": "...Ta từng hãm hại Kaijin vì ganh ghét. Bệ hạ Gazel đã cho ta cơ hội chuộc lỗi. Cho ta theo các người.",
+              "side": "right"
+            },
+            {
+              "speaker": "gazel",
+              "text": "Kaijin. Hãy đi cùng gã Slime đó. Ta sẽ dõi theo ngươi... và cả Tempest.",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Tuyệt! Về làng ta sẽ dựng Xưởng Rèn và Phòng Pha Chế cho mọi người.",
+              "side": "left"
+            },
+            {
+              "speaker": null,
+              "text": "Kaijin, ba anh em Người Lùn và Vesta gia nhập Làng Tempest. Đã mở Xưởng Rèn & Phòng Pha Chế!"
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "shizue_meet": {
+          "title": "Người Phụ Nữ Đeo Mặt Nạ",
+          "background": "#1a0c06",
+          "lines": [
+            {
+              "speaker": "eren",
+              "text": "Hú hồn... Cảm ơn cậu, Slime-san! Bầy kiến đó đáng sợ quá!",
+              "side": "right"
+            },
+            {
+              "speaker": "shizue",
+              "text": "Cậu tên Rimuru à? Cậu... cũng đến từ Nhật Bản, phải không?",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Sao chị biết?! ...Chị cũng là người chuyển sinh à?",
+              "side": "left"
+            },
+            {
+              "speaker": "shizue",
+              "text": "Tôi bị triệu hồi đến đây từ hồi chiến tranh... Bên trong tôi là Ifrit. Thời gian của tôi không còn nhiều nữa.",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Ngọn lửa trong Shizue bỗng bùng lên dữ dội. Chiếc Mặt Nạ Kháng Ma nứt vỡ..."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "shizu_wish": {
+          "title": "Tâm Nguyện Của Shizu",
+          "background": "#120a10",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Ifrit tan biến. Shizue nằm yếu ớt, ngọn lửa trong người đã lụi tàn."
+            },
+            {
+              "speaker": "shizue",
+              "text": "Rimuru... cảm ơn cậu. Tôi có một tâm nguyện... Hãy nuốt tôi vào trong cậu, để tôi không phải nằm lại thế giới này.",
+              "side": "right"
+            },
+            {
+              "speaker": "shizue",
+              "text": "Và nếu được... hãy giúp những đứa trẻ tôi chưa thể cứu. Mang theo chiếc mặt nạ này nhé.",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ta hứa. Chị hãy yên nghỉ, Shizu-san.",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Thôn Phệ hoàn tất. Đã có được hình dạng của Shizue Izawa. Mở khoá: Nhân Dạng. Kế thừa: Mặt Nạ Kháng Ma, Hắc Viêm.》"
+            },
+            {
+              "speaker": null,
+              "text": "Rimuru mang hình dạng người lần đầu tiên — mái tóc xanh bạc, đôi mắt vàng, và chiếc mặt nạ của Shizu."
+            }
+          ],
+          "onComplete": {
+            "setFlags": {
+              "shizuWishSeen": true
+            },
+            "form": "human",
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    },
+    "ch3": {
+      "title": "Chương 3 — Loạn Lạc Đại Ngàn",
+      "cutscenes": {
+        "ogre_clash": {
+          "title": "Sáu Đại Quỷ",
+          "background": "#1a0a0a",
+          "lines": [
+            {
+              "speaker": "benimaru",
+              "text": "...Ta thua rồi. Ngươi không phải đồng bọn của lũ đã thiêu làng ta.",
+              "side": "right"
+            },
+            {
+              "speaker": "shuna",
+              "text": "Anh trai, người này có Ma Tố trong lành... Ngài ấy không có ác ý.",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Làng các ngươi bị Orc tàn phá phải không? Về Tempest với ta đi. Ta sẽ đặt tên cho các ngươi.",
+              "side": "left"
+            },
+            {
+              "speaker": "hakurou",
+              "text": "Một Slime ban tên cho Ogre... Hohoho, thú vị thật.",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Hãy tới Khu Đồng Hành để Đặt Tên cho 6 Đại Quỷ: Benimaru, Shuna, Souei, Shion, Hakurou, Kurobe."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "swamp_alliance": {
+          "title": "Liên Minh Đầm Lầy",
+          "background": "#0a1a14",
+          "lines": [
+            {
+              "speaker": "gabiru",
+              "text": "Hahaha! Lũ Orc chạy rồi! Tất cả là nhờ sức mạnh của ta, Gabiru!",
+              "side": "right"
+            },
+            {
+              "speaker": "treyni",
+              "text": "Rimuru-sama, Thụ Yêu Tinh xin nhờ ngài: hãy hạ Orc Disaster đang dẫn đầu đội quân này.",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Được. Liên minh Tempest — Thằn Lằn — Thụ Yêu Tinh, tiến lên!",
+              "side": "left"
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "geld_end": {
+          "title": "Bạo Thực Của Geld",
+          "background": "#1a0e06",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Orc Disaster Geld ngã xuống, vẫn còn đói khát."
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Ta sẽ gánh lấy tội lỗi của ngươi và của tất cả đồng bào ngươi. Hãy yên nghỉ.",
+              "side": "left"
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Thôn Phệ hoàn tất. Bạo Thực Giả hợp nhất với \"Bạo Thực\" — tiến hoá thành công.》"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Các Orc còn sống... từ nay là người của Tempest. Người dẫn dắt các ngươi sẽ mang tên Geld.",
+              "side": "left"
+            },
+            {
+              "speaker": null,
+              "text": "Hãy tới Khu Đồng Hành để Đặt Tên cho Geld (Thủ Hộ Orc)."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    },
+    "ch4": {
+      "title": "Chương 4 — Milim & Charybdis",
+      "cutscenes": {
+        "milim_honey": {
+          "title": "Mật Ong Cho Ma Vương",
+          "background": "#1a0a14",
+          "lines": [
+            {
+              "speaker": "milim",
+              "text": "Hộc... ngươi đỡ được hết! Thú vị! Ngươi mạnh thật đấy, Rimuru!",
+              "side": "right"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "(Phải dùng chiêu cuối thôi...) Này Milim, ăn thử cái này đi — mật ong đấy.",
+              "side": "left"
+            },
+            {
+              "speaker": "milim",
+              "text": "NGỌT QUÁÁÁ! ...Được rồi! Từ hôm nay ta với ngươi là BẠN THÂN! Cấm nuốt lời đấy!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Milim Nava trở thành bạn thân của Rimuru. (Khế ước Liên Minh Milim đã mở điều kiện.)"
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "charybdis_end": {
+          "title": "Bão Tố Tan",
+          "background": "#0a1420",
+          "lines": [
+            {
+              "speaker": "milim",
+              "text": "Hừ, con cá to này dám đến gần bạn thân của ta?! DRAGO NOVA!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Phần thân còn lại của Charybdis tan thành bọt biển. Foobio — kẻ bị chiếm xác — được cứu sống."
+            },
+            {
+              "speaker": "vesta",
+              "text": "Trong lúc đó, ta đã hoàn thiện Full Potion! Phòng Pha Chế đã có công thức mới.",
+              "side": "right"
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    },
+    "ch5": {
+      "title": "Chương 5 — Falmuth & Ma Vương Thức Tỉnh",
+      "cutscenes": {
+        "hinata_escape": {
+          "title": "Thoát Khỏi Thánh Kỵ Sĩ",
+          "background": "#101018",
+          "lines": [
+            {
+              "speaker": null,
+              "text": "Phân thân của Rimuru tan biến dưới Disintegration. Bản thể đã kịp thoát qua cổng."
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Suýt chết... Nhưng có chuyện gì đó ở Tempest. Phải về ngay!",
+              "side": "left"
+            },
+            {
+              "speaker": null,
+              "text": "Khi về tới nơi, Tempest đã bị quân Falmuth tấn công. Shion, Gobta... đã ngã xuống."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        },
+        "harvest_festival": {
+          "title": "Lễ Thu Hoạch — Chân Ma Vương",
+          "background": "#140810",
+          "lines": [
+            {
+              "speaker": "great_sage",
+              "text": "《Điều kiện tiến hoá đã thoả mãn. Bắt đầu \"Lễ Thu Hoạch\".》"
+            },
+            {
+              "speaker": null,
+              "text": "Mười ngàn linh hồn quân Falmuth hội tụ. Rimuru tiến hoá thành Chân Ma Vương — Slime Ma Tố."
+            },
+            {
+              "speaker": "great_sage",
+              "text": "《Đại Hiền Giả tiến hoá thành Kỹ năng Tối Thượng \"Raphael — Trí Tuệ Chi Vương\". Bạo Thực tiến hoá thành \"Beelzebuth\".》"
+            },
+            {
+              "speaker": "rimuru",
+              "text": "Raphael... phân tích Kết Giới Vô Hạn. Đã đến lúc thả Veldora ra rồi.",
+              "side": "left"
+            },
+            {
+              "speaker": "veldora",
+              "text": "KUHAHAHA! TA ĐÃ TRỞ LẠI! Cảm ơn nhé, Rimuru!",
+              "side": "right"
+            },
+            {
+              "speaker": "diablo",
+              "text": "Kufufufu... Một Ma Vương mới ra đời. Xin cho thần phục vụ ngài — thần, Diablo.",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Mở khoá: Nhánh Thức Tỉnh \"Chân Ma Vương\" · đồng hành Diablo & Veldora."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    },
+    "ch6": {
+      "title": "Chương 6 — Dạ Tiệc Walpurgis",
+      "cutscenes": {
+        "walpurgis_end": {
+          "title": "Bát Tinh Ma Vương",
+          "background": "#140a18",
+          "lines": [
+            {
+              "speaker": "clayman",
+              "text": "Không thể nào... Ta... là Ma Vương... cơ mà...",
+              "side": "right"
+            },
+            {
+              "speaker": "milim",
+              "text": "Hồi nãy ta chỉ giả vờ bị điều khiển thôi! Wahaha, bạn thân thắng rồi!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Tám Ma Vương còn lại thành lập \"Bát Tinh Ma Vương\" (Octagram). Rimuru Tempest chính thức gia nhập."
+            },
+            {
+              "speaker": "ramiris",
+              "text": "Rimuru! Cho ta mở Mê Cung ở Tempest nhé? Đảm bảo vui lắm luôn!",
+              "side": "right"
+            },
+            {
+              "speaker": null,
+              "text": "Danh hiệu: Bát Tinh Ma Vương · Cổng Mê Cung Ramiris (Endgame) đã mở ở Làng."
+            }
+          ],
+          "onComplete": {
+            "gotoScene": "VILLAGE_HUB",
+            "params": {}
+          }
+        }
+      }
+    }
+  },
+  "locations": {
+    "labyrinth": {
+      "name": "Mê Cung Ramiris (Endgame)",
+      "scene": "LABYRINTH_ENDGAME",
+      "theme": "labyrinth",
+      "size": [
+        30,
+        20
+      ],
+      "playerSpawn": [
+        15,
+        15
+      ],
+      "spawns": [
+        {
+          "monster": "labyrinth_guardian",
+          "at": [
+            15,
+            9
+          ]
+        }
+      ],
+      "story": [],
+      "exit": {
+        "at": [
+          15,
+          18
+        ],
+        "gotoScene": "VILLAGE_HUB"
+      }
+    }
+  },
+  "dialogue": {
+    "_note": "Lời chào ngắn khi bấm [E] với NPC trong làng. [HOOK BƯỚC 2+] thay bằng cây hội thoại / shop / khế ước",
+    "rigurd": [
+      "Rimuru-sama! Làng ta hôm nay vẫn bình yên.",
+      "Khi Làng Tempest lên cấp, ta sẽ xây thêm công trình mới."
+    ],
+    "gobta": [
+      "Hehe, Rimuru-sama, đi săn không ạ?",
+      "Tôi đã luyện tập cưỡi sói rồi đó!"
+    ],
+    "ranga": [
+      "Chủ nhân! Ranga luôn sẵn sàng!"
+    ],
+    "kaijin": [
+      "Mang Mảnh Hồn Boss tới, ta rèn cho ngươi đồ bộ ra trò."
+    ],
+    "goblin_villager_1": [
+      "Chào Ngài Slime!"
+    ],
+    "goblin_villager_2": [
+      "Hôm nay trời đẹp quá."
+    ],
+    "goblin_villager_3": [
+      "Làng mình đang lớn dần đó."
+    ],
+    "goblin_villager_4": [
+      "Tôi đang đi tuần tra!"
+    ],
+    "kurobe": [
+      "Bước 2 mới dựng xưởng thôi, mang Ma Thạch tới là ta rèn được!"
+    ],
+    "vesta": [
+      "Full Potion... chỉ cần thêm Cỏ Hipokute là hoàn thiện!"
+    ],
+    "garm": [
+      "Giáp này dày gấp đôi đồ Dwargon đấy!"
+    ],
+    "mildo": [
+      "...(gật đầu, chỉ vào bản vẽ nhà mới)"
+    ],
+    "dold": [
+      "Đá quý trong hầm mỏ hợp làm nhẫn lắm!"
+    ]
+  }
+}

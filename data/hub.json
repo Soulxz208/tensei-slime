@@ -1,0 +1,319 @@
+{
+  "_schema": {
+    "layout": "Mỗi ký tự = 1 ô 16×16. Xem 'legend'. Công trình KHÔNG vẽ trong layout mà đặt bằng 'zones'/'decor' (chiếm ô đặc theo footprint)",
+    "zones.unlock": "chapter = progress.maxChapter ≥ N | chapterCleared = progress.chapterCleared ≥ N | flag = storyFlags[flag] = true",
+    "zones.action": "stage_select | quest_board | forge | alchemy | companions | labyrinth | plaza (hồi đầy HP/MP + lưu) | storage (mở Túi) | dummy (xem Lực chiến)",
+    "tiers": "Hình thái làng theo GameState.tempest.level: Làng Goblin → Thị Trấn Tempest",
+    "zones.sprite": "Bước 8.3: công trình 2.5D 4 lớp (assets/packs/tempest_town): at = [px, py] góc trên-trái (1x); hitbox = collision_box_1x; cửa = giữa mép dưới hitbox; sign:false = không biển tên",
+    "groundStyle": "Bước 8.3: nền GroundArt \"village\" (cỏ loang · đá lát so le · gờ vỉa hè · sông + cầu)"
+  },
+  "version": 1,
+  "tiers": [
+    {
+      "minLevel": 1,
+      "name": "Làng Goblin",
+      "hut": "village_hut_straw"
+    },
+    {
+      "minLevel": 3,
+      "name": "Thị Trấn Tempest",
+      "hut": "village_house_wood"
+    }
+  ],
+  "legend": {
+    "#": {
+      "tile": "village_wall_fence",
+      "solid": true
+    },
+    ".": {
+      "tile": "village_grass_0"
+    },
+    "=": {
+      "tile": "village_path"
+    },
+    "o": {
+      "tile": "village_plaza"
+    },
+    "~": {
+      "tile": "village_water",
+      "water": true
+    },
+    "b": {
+      "tile": "village_bridge"
+    },
+    "T": {
+      "tile": "village_grass_0",
+      "prop": "village_tree"
+    }
+  },
+  "layout": [
+    "############################################",
+    "#....T.......T.......................T.....#",
+    "#.T......T....................T..........T.#",
+    "#..............T...........................#",
+    "#..........................................#",
+    "#..T.......T.................T.............#",
+    "#..........................................#",
+    "#..........................................#",
+    "#............T...============..............#",
+    "#.T..............============....=======...#",
+    "#..................ooooooo.......=======...#",
+    "#.................ooooooooo......==........#",
+    "#.................ooooooooo......==........#",
+    "#....===.........ooooooooooo.....==........#",
+    "#...=============ooooooooooo=======........#",
+    "#...=============ooooooooooo=======........#",
+    "#.................ooooooooo......========..#",
+    "#.................ooooooooo......========..#",
+    "#.T.......T........ooooooo...T...==........#",
+    "#...............T....ooo.........==........#",
+    "#.....T..............===...T.....==........#",
+    "#.............T......===.........==........#",
+    "#....................===......T..==......T.#",
+    "#...T....T........T..===..T......==........#",
+    "#...........T........===.........========..#",
+    "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
+    "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
+    "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
+    "#..........................................#",
+    "############################################"
+  ],
+  "playerSpawn": [
+    22,
+    20
+  ],
+  "zones": [
+    {
+      "id": "companions",
+      "name": "Dinh Thự Rimuru — Đồng Hành & Đặt Tên",
+      "sprite": "tempest_hall",
+      "at": [
+        308,
+        40
+      ],
+      "action": "companions",
+      "unlock": {
+        "flag": "rangaRecruited"
+      },
+      "lockedText": "Mở sau Huyết Chiến Làng Goblin (ải 1-4)"
+    },
+    {
+      "id": "storage",
+      "name": "Rương Kho Đồ Hoàng Gia",
+      "sprite": "prop_storage_chest",
+      "at": [
+        420,
+        94
+      ],
+      "action": "storage",
+      "unlock": null,
+      "sign": false
+    },
+    {
+      "id": "plaza",
+      "name": "Quảng Trường Tượng Slime",
+      "sprite": "tempest_slime_plaza",
+      "at": [
+        308,
+        190
+      ],
+      "action": "plaza",
+      "unlock": null
+    },
+    {
+      "id": "forge",
+      "name": "Xưởng Rèn Kaijin & Kurobe",
+      "sprite": "tempest_smithy",
+      "at": [
+        52,
+        136
+      ],
+      "action": "forge",
+      "unlock": {
+        "flag": "forgeUnlocked"
+      },
+      "lockedText": "Mở sau khi chiêu mộ Kaijin (ải 2-1)"
+    },
+    {
+      "id": "dummy",
+      "name": "Hình Nhân Rơm Tập Đánh",
+      "sprite": "prop_training_dummy",
+      "at": [
+        154,
+        174
+      ],
+      "action": "dummy",
+      "unlock": null,
+      "sign": false
+    },
+    {
+      "id": "alchemy",
+      "name": "Phòng Pha Chế Vesta & Shuna",
+      "sprite": "tempest_alchemy",
+      "at": [
+        572,
+        56
+      ],
+      "action": "alchemy",
+      "unlock": {
+        "flag": "vestaMet"
+      },
+      "lockedText": "Mở sau khi gặp Vesta (ải 2-1)"
+    },
+    {
+      "id": "dungeon_gate",
+      "name": "Cổng Cổ Tự Thám Hiểm",
+      "sprite": "tempest_adventure_gate",
+      "at": [
+        592,
+        182
+      ],
+      "action": "stage_select",
+      "unlock": null
+    },
+    {
+      "id": "labyrinth",
+      "name": "Cổng Mê Cung Ramiris",
+      "sprite": "tempest_labyrinth_gate",
+      "at": [
+        592,
+        318
+      ],
+      "action": "labyrinth",
+      "unlock": {
+        "chapterCleared": 6
+      },
+      "lockedText": "Mở sau khi hoàn thành Chương 6"
+    },
+    {
+      "id": "quest_board",
+      "name": "Bảng Nhiệm Vụ",
+      "building": "hub_quest_board",
+      "at": [
+        14,
+        11
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "door": [
+        15,
+        12.6
+      ],
+      "action": "quest_board",
+      "unlock": null
+    }
+  ],
+  "decor": [],
+  "npcs": [
+    {
+      "character": "rigurd",
+      "at": [
+        17.5,
+        12.8
+      ]
+    },
+    {
+      "character": "gobta",
+      "at": [
+        25.5,
+        19.5
+      ],
+      "wander": true
+    },
+    {
+      "character": "goblin_villager_1",
+      "at": [
+        19.5,
+        20.5
+      ],
+      "wander": true
+    },
+    {
+      "character": "goblin_villager_2",
+      "at": [
+        26.5,
+        11.5
+      ],
+      "wander": true
+    },
+    {
+      "character": "goblin_villager_3",
+      "at": [
+        12.5,
+        16.6
+      ],
+      "wander": true
+    },
+    {
+      "character": "goblin_villager_4",
+      "at": [
+        30.5,
+        16.6
+      ],
+      "wander": true
+    },
+    {
+      "character": "kaijin",
+      "at": [
+        10.5,
+        15.2
+      ],
+      "requires": {
+        "flag": "dwarvesRecruited"
+      }
+    },
+    {
+      "character": "garm",
+      "at": [
+        4.5,
+        16.8
+      ],
+      "requires": {
+        "flag": "dwarvesRecruited"
+      }
+    },
+    {
+      "character": "mildo",
+      "at": [
+        8.5,
+        16.8
+      ],
+      "requires": {
+        "flag": "dwarvesRecruited"
+      }
+    },
+    {
+      "character": "dold",
+      "at": [
+        13.5,
+        15.2
+      ],
+      "requires": {
+        "flag": "dwarvesRecruited"
+      }
+    },
+    {
+      "character": "kurobe",
+      "at": [
+        11.5,
+        16.8
+      ],
+      "requires": {
+        "flag": "metOgres"
+      }
+    },
+    {
+      "character": "vesta",
+      "at": [
+        36.5,
+        11.2
+      ],
+      "requires": {
+        "flag": "vestaMet"
+      }
+    }
+  ],
+  "groundStyle": "village"
+}

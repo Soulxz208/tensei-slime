@@ -1,0 +1,1795 @@
+{
+  "project": "Tensura 2D Chibi RPG — All Finalized Character Models",
+  "total_packs": 19,
+  "total_models": 27,
+  "standard_specs": {
+    "default_canvas_1x": [
+      32,
+      32
+    ],
+    "default_canvas_4x": [
+      128,
+      128
+    ],
+    "trio_canvas_1x": [
+      64,
+      48
+    ],
+    "trio_canvas_4x": [
+      256,
+      192
+    ],
+    "detached_hand_size": [
+      4,
+      4
+    ],
+    "weapon_baked": false,
+    "views": [
+      "front",
+      "back"
+    ],
+    "default_fps": {
+      "idle": 6,
+      "walk": 8,
+      "attack": 11
+    }
+  },
+  "models": [
+    {
+      "id": "rimuru_slime",
+      "display_name": "Rimuru (Slime)",
+      "group": "Tempest Core",
+      "pack_folder": "models/rimuru",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_03.png",
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_04.png",
+            "models/rimuru/rimuru_slime/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_03.png",
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_04.png",
+            "models/rimuru/rimuru_slime/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rimuru/rimuru_slime/1x/front/idle/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/front/idle/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/front/idle/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_slime/1x/back/idle/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/back/idle/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/back/idle/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rimuru/rimuru_slime/1x/front/walk/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/front/walk/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/front/walk/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_slime/1x/back/walk/frame_00.png",
+            "models/rimuru/rimuru_slime/1x/back/walk/frame_01.png",
+            "models/rimuru/rimuru_slime/1x/back/walk/frame_02.png",
+            "models/rimuru/rimuru_slime/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rimuru_human",
+      "display_name": "Rimuru (Human)",
+      "group": "Tempest Core",
+      "pack_folder": "models/rimuru",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/rimuru/rimuru_human/1x/front/attack/frame_00.png",
+            "models/rimuru/rimuru_human/1x/front/attack/frame_01.png",
+            "models/rimuru/rimuru_human/1x/front/attack/frame_02.png",
+            "models/rimuru/rimuru_human/1x/front/attack/frame_03.png",
+            "models/rimuru/rimuru_human/1x/front/attack/frame_04.png",
+            "models/rimuru/rimuru_human/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_human/1x/back/attack/frame_00.png",
+            "models/rimuru/rimuru_human/1x/back/attack/frame_01.png",
+            "models/rimuru/rimuru_human/1x/back/attack/frame_02.png",
+            "models/rimuru/rimuru_human/1x/back/attack/frame_03.png",
+            "models/rimuru/rimuru_human/1x/back/attack/frame_04.png",
+            "models/rimuru/rimuru_human/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rimuru/rimuru_human/1x/front/idle/frame_00.png",
+            "models/rimuru/rimuru_human/1x/front/idle/frame_01.png",
+            "models/rimuru/rimuru_human/1x/front/idle/frame_02.png",
+            "models/rimuru/rimuru_human/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_human/1x/back/idle/frame_00.png",
+            "models/rimuru/rimuru_human/1x/back/idle/frame_01.png",
+            "models/rimuru/rimuru_human/1x/back/idle/frame_02.png",
+            "models/rimuru/rimuru_human/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rimuru/rimuru_human/1x/front/walk/frame_00.png",
+            "models/rimuru/rimuru_human/1x/front/walk/frame_01.png",
+            "models/rimuru/rimuru_human/1x/front/walk/frame_02.png",
+            "models/rimuru/rimuru_human/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rimuru/rimuru_human/1x/back/walk/frame_00.png",
+            "models/rimuru/rimuru_human/1x/back/walk/frame_01.png",
+            "models/rimuru/rimuru_human/1x/back/walk/frame_02.png",
+            "models/rimuru/rimuru_human/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "s1",
+      "display_name": "Rimuru S1 (s1)",
+      "group": "Tempest Core",
+      "pack_folder": "models/s1",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/s1/1x/front/attack/frame_00.png",
+            "models/s1/1x/front/attack/frame_01.png",
+            "models/s1/1x/front/attack/frame_02.png",
+            "models/s1/1x/front/attack/frame_03.png",
+            "models/s1/1x/front/attack/frame_04.png",
+            "models/s1/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/s1/1x/back/attack/frame_00.png",
+            "models/s1/1x/back/attack/frame_01.png",
+            "models/s1/1x/back/attack/frame_02.png",
+            "models/s1/1x/back/attack/frame_03.png",
+            "models/s1/1x/back/attack/frame_04.png",
+            "models/s1/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/s1/1x/front/idle/frame_00.png",
+            "models/s1/1x/front/idle/frame_01.png",
+            "models/s1/1x/front/idle/frame_02.png",
+            "models/s1/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/s1/1x/back/idle/frame_00.png",
+            "models/s1/1x/back/idle/frame_01.png",
+            "models/s1/1x/back/idle/frame_02.png",
+            "models/s1/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/s1/1x/front/walk/frame_00.png",
+            "models/s1/1x/front/walk/frame_01.png",
+            "models/s1/1x/front/walk/frame_02.png",
+            "models/s1/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/s1/1x/back/walk/frame_00.png",
+            "models/s1/1x/back/walk/frame_01.png",
+            "models/s1/1x/back/walk/frame_02.png",
+            "models/s1/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shizue",
+      "display_name": "Shizue Izawa",
+      "group": "Tempest Core",
+      "pack_folder": "models/shizue",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/shizue/1x/front/attack/frame_00.png",
+            "models/shizue/1x/front/attack/frame_01.png",
+            "models/shizue/1x/front/attack/frame_02.png",
+            "models/shizue/1x/front/attack/frame_03.png",
+            "models/shizue/1x/front/attack/frame_04.png",
+            "models/shizue/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/shizue/1x/back/attack/frame_00.png",
+            "models/shizue/1x/back/attack/frame_01.png",
+            "models/shizue/1x/back/attack/frame_02.png",
+            "models/shizue/1x/back/attack/frame_03.png",
+            "models/shizue/1x/back/attack/frame_04.png",
+            "models/shizue/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shizue/1x/front/idle/frame_00.png",
+            "models/shizue/1x/front/idle/frame_01.png",
+            "models/shizue/1x/front/idle/frame_02.png",
+            "models/shizue/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shizue/1x/back/idle/frame_00.png",
+            "models/shizue/1x/back/idle/frame_01.png",
+            "models/shizue/1x/back/idle/frame_02.png",
+            "models/shizue/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shizue/1x/front/walk/frame_00.png",
+            "models/shizue/1x/front/walk/frame_01.png",
+            "models/shizue/1x/front/walk/frame_02.png",
+            "models/shizue/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shizue/1x/back/walk/frame_00.png",
+            "models/shizue/1x/back/walk/frame_01.png",
+            "models/shizue/1x/back/walk/frame_02.png",
+            "models/shizue/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "veldora",
+      "display_name": "Veldora Tempest",
+      "group": "Tempest Core",
+      "pack_folder": "models/veldora",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/veldora/1x/front/attack/frame_00.png",
+            "models/veldora/1x/front/attack/frame_01.png",
+            "models/veldora/1x/front/attack/frame_02.png",
+            "models/veldora/1x/front/attack/frame_03.png",
+            "models/veldora/1x/front/attack/frame_04.png",
+            "models/veldora/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/veldora/1x/back/attack/frame_00.png",
+            "models/veldora/1x/back/attack/frame_01.png",
+            "models/veldora/1x/back/attack/frame_02.png",
+            "models/veldora/1x/back/attack/frame_03.png",
+            "models/veldora/1x/back/attack/frame_04.png",
+            "models/veldora/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/veldora/1x/front/idle/frame_00.png",
+            "models/veldora/1x/front/idle/frame_01.png",
+            "models/veldora/1x/front/idle/frame_02.png",
+            "models/veldora/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/veldora/1x/back/idle/frame_00.png",
+            "models/veldora/1x/back/idle/frame_01.png",
+            "models/veldora/1x/back/idle/frame_02.png",
+            "models/veldora/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/veldora/1x/front/walk/frame_00.png",
+            "models/veldora/1x/front/walk/frame_01.png",
+            "models/veldora/1x/front/walk/frame_02.png",
+            "models/veldora/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/veldora/1x/back/walk/frame_00.png",
+            "models/veldora/1x/back/walk/frame_01.png",
+            "models/veldora/1x/back/walk/frame_02.png",
+            "models/veldora/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "milim",
+      "display_name": "Milim Nava",
+      "group": "Tempest Core",
+      "pack_folder": "models/milim",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/milim/1x/front/attack/frame_00.png",
+            "models/milim/1x/front/attack/frame_01.png",
+            "models/milim/1x/front/attack/frame_02.png",
+            "models/milim/1x/front/attack/frame_03.png",
+            "models/milim/1x/front/attack/frame_04.png",
+            "models/milim/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/milim/1x/back/attack/frame_00.png",
+            "models/milim/1x/back/attack/frame_01.png",
+            "models/milim/1x/back/attack/frame_02.png",
+            "models/milim/1x/back/attack/frame_03.png",
+            "models/milim/1x/back/attack/frame_04.png",
+            "models/milim/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/milim/1x/front/idle/frame_00.png",
+            "models/milim/1x/front/idle/frame_01.png",
+            "models/milim/1x/front/idle/frame_02.png",
+            "models/milim/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/milim/1x/back/idle/frame_00.png",
+            "models/milim/1x/back/idle/frame_01.png",
+            "models/milim/1x/back/idle/frame_02.png",
+            "models/milim/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/milim/1x/front/walk/frame_00.png",
+            "models/milim/1x/front/walk/frame_01.png",
+            "models/milim/1x/front/walk/frame_02.png",
+            "models/milim/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/milim/1x/back/walk/frame_00.png",
+            "models/milim/1x/back/walk/frame_01.png",
+            "models/milim/1x/back/walk/frame_02.png",
+            "models/milim/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "diablo",
+      "display_name": "Diablo",
+      "group": "Tempest Core",
+      "pack_folder": "models/diablo",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/diablo/1x/front/attack/frame_00.png",
+            "models/diablo/1x/front/attack/frame_01.png",
+            "models/diablo/1x/front/attack/frame_02.png",
+            "models/diablo/1x/front/attack/frame_03.png",
+            "models/diablo/1x/front/attack/frame_04.png",
+            "models/diablo/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/diablo/1x/back/attack/frame_00.png",
+            "models/diablo/1x/back/attack/frame_01.png",
+            "models/diablo/1x/back/attack/frame_02.png",
+            "models/diablo/1x/back/attack/frame_03.png",
+            "models/diablo/1x/back/attack/frame_04.png",
+            "models/diablo/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/diablo/1x/front/idle/frame_00.png",
+            "models/diablo/1x/front/idle/frame_01.png",
+            "models/diablo/1x/front/idle/frame_02.png",
+            "models/diablo/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/diablo/1x/back/idle/frame_00.png",
+            "models/diablo/1x/back/idle/frame_01.png",
+            "models/diablo/1x/back/idle/frame_02.png",
+            "models/diablo/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/diablo/1x/front/walk/frame_00.png",
+            "models/diablo/1x/front/walk/frame_01.png",
+            "models/diablo/1x/front/walk/frame_02.png",
+            "models/diablo/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/diablo/1x/back/walk/frame_00.png",
+            "models/diablo/1x/back/walk/frame_01.png",
+            "models/diablo/1x/back/walk/frame_02.png",
+            "models/diablo/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "benimaru",
+      "display_name": "Benimaru",
+      "group": "Kijin",
+      "pack_folder": "models/benimaru",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/benimaru/1x/front/attack/frame_00.png",
+            "models/benimaru/1x/front/attack/frame_01.png",
+            "models/benimaru/1x/front/attack/frame_02.png",
+            "models/benimaru/1x/front/attack/frame_03.png",
+            "models/benimaru/1x/front/attack/frame_04.png",
+            "models/benimaru/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/benimaru/1x/back/attack/frame_00.png",
+            "models/benimaru/1x/back/attack/frame_01.png",
+            "models/benimaru/1x/back/attack/frame_02.png",
+            "models/benimaru/1x/back/attack/frame_03.png",
+            "models/benimaru/1x/back/attack/frame_04.png",
+            "models/benimaru/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/benimaru/1x/front/idle/frame_00.png",
+            "models/benimaru/1x/front/idle/frame_01.png",
+            "models/benimaru/1x/front/idle/frame_02.png",
+            "models/benimaru/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/benimaru/1x/back/idle/frame_00.png",
+            "models/benimaru/1x/back/idle/frame_01.png",
+            "models/benimaru/1x/back/idle/frame_02.png",
+            "models/benimaru/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/benimaru/1x/front/walk/frame_00.png",
+            "models/benimaru/1x/front/walk/frame_01.png",
+            "models/benimaru/1x/front/walk/frame_02.png",
+            "models/benimaru/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/benimaru/1x/back/walk/frame_00.png",
+            "models/benimaru/1x/back/walk/frame_01.png",
+            "models/benimaru/1x/back/walk/frame_02.png",
+            "models/benimaru/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shuna",
+      "display_name": "Shuna",
+      "group": "Kijin",
+      "pack_folder": "models/shuna",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/shuna/1x/front/attack/frame_00.png",
+            "models/shuna/1x/front/attack/frame_01.png",
+            "models/shuna/1x/front/attack/frame_02.png",
+            "models/shuna/1x/front/attack/frame_03.png",
+            "models/shuna/1x/front/attack/frame_04.png",
+            "models/shuna/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/shuna/1x/back/attack/frame_00.png",
+            "models/shuna/1x/back/attack/frame_01.png",
+            "models/shuna/1x/back/attack/frame_02.png",
+            "models/shuna/1x/back/attack/frame_03.png",
+            "models/shuna/1x/back/attack/frame_04.png",
+            "models/shuna/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shuna/1x/front/idle/frame_00.png",
+            "models/shuna/1x/front/idle/frame_01.png",
+            "models/shuna/1x/front/idle/frame_02.png",
+            "models/shuna/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shuna/1x/back/idle/frame_00.png",
+            "models/shuna/1x/back/idle/frame_01.png",
+            "models/shuna/1x/back/idle/frame_02.png",
+            "models/shuna/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shuna/1x/front/walk/frame_00.png",
+            "models/shuna/1x/front/walk/frame_01.png",
+            "models/shuna/1x/front/walk/frame_02.png",
+            "models/shuna/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shuna/1x/back/walk/frame_00.png",
+            "models/shuna/1x/back/walk/frame_01.png",
+            "models/shuna/1x/back/walk/frame_02.png",
+            "models/shuna/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "souei",
+      "display_name": "Souei",
+      "group": "Kijin",
+      "pack_folder": "models/souei",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/souei/1x/front/attack/frame_00.png",
+            "models/souei/1x/front/attack/frame_01.png",
+            "models/souei/1x/front/attack/frame_02.png",
+            "models/souei/1x/front/attack/frame_03.png",
+            "models/souei/1x/front/attack/frame_04.png",
+            "models/souei/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/souei/1x/back/attack/frame_00.png",
+            "models/souei/1x/back/attack/frame_01.png",
+            "models/souei/1x/back/attack/frame_02.png",
+            "models/souei/1x/back/attack/frame_03.png",
+            "models/souei/1x/back/attack/frame_04.png",
+            "models/souei/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/souei/1x/front/idle/frame_00.png",
+            "models/souei/1x/front/idle/frame_01.png",
+            "models/souei/1x/front/idle/frame_02.png",
+            "models/souei/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/souei/1x/back/idle/frame_00.png",
+            "models/souei/1x/back/idle/frame_01.png",
+            "models/souei/1x/back/idle/frame_02.png",
+            "models/souei/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/souei/1x/front/walk/frame_00.png",
+            "models/souei/1x/front/walk/frame_01.png",
+            "models/souei/1x/front/walk/frame_02.png",
+            "models/souei/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/souei/1x/back/walk/frame_00.png",
+            "models/souei/1x/back/walk/frame_01.png",
+            "models/souei/1x/back/walk/frame_02.png",
+            "models/souei/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shion",
+      "display_name": "Shion",
+      "group": "Kijin",
+      "pack_folder": "models/shion",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/shion/1x/front/attack/frame_00.png",
+            "models/shion/1x/front/attack/frame_01.png",
+            "models/shion/1x/front/attack/frame_02.png",
+            "models/shion/1x/front/attack/frame_03.png",
+            "models/shion/1x/front/attack/frame_04.png",
+            "models/shion/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/shion/1x/back/attack/frame_00.png",
+            "models/shion/1x/back/attack/frame_01.png",
+            "models/shion/1x/back/attack/frame_02.png",
+            "models/shion/1x/back/attack/frame_03.png",
+            "models/shion/1x/back/attack/frame_04.png",
+            "models/shion/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shion/1x/front/idle/frame_00.png",
+            "models/shion/1x/front/idle/frame_01.png",
+            "models/shion/1x/front/idle/frame_02.png",
+            "models/shion/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shion/1x/back/idle/frame_00.png",
+            "models/shion/1x/back/idle/frame_01.png",
+            "models/shion/1x/back/idle/frame_02.png",
+            "models/shion/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/shion/1x/front/walk/frame_00.png",
+            "models/shion/1x/front/walk/frame_01.png",
+            "models/shion/1x/front/walk/frame_02.png",
+            "models/shion/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/shion/1x/back/walk/frame_00.png",
+            "models/shion/1x/back/walk/frame_01.png",
+            "models/shion/1x/back/walk/frame_02.png",
+            "models/shion/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hakurou",
+      "display_name": "Hakurou",
+      "group": "Kijin",
+      "pack_folder": "models/hakurou",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/hakurou/1x/front/attack/frame_00.png",
+            "models/hakurou/1x/front/attack/frame_01.png",
+            "models/hakurou/1x/front/attack/frame_02.png",
+            "models/hakurou/1x/front/attack/frame_03.png",
+            "models/hakurou/1x/front/attack/frame_04.png",
+            "models/hakurou/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/hakurou/1x/back/attack/frame_00.png",
+            "models/hakurou/1x/back/attack/frame_01.png",
+            "models/hakurou/1x/back/attack/frame_02.png",
+            "models/hakurou/1x/back/attack/frame_03.png",
+            "models/hakurou/1x/back/attack/frame_04.png",
+            "models/hakurou/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/hakurou/1x/front/idle/frame_00.png",
+            "models/hakurou/1x/front/idle/frame_01.png",
+            "models/hakurou/1x/front/idle/frame_02.png",
+            "models/hakurou/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/hakurou/1x/back/idle/frame_00.png",
+            "models/hakurou/1x/back/idle/frame_01.png",
+            "models/hakurou/1x/back/idle/frame_02.png",
+            "models/hakurou/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/hakurou/1x/front/walk/frame_00.png",
+            "models/hakurou/1x/front/walk/frame_01.png",
+            "models/hakurou/1x/front/walk/frame_02.png",
+            "models/hakurou/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/hakurou/1x/back/walk/frame_00.png",
+            "models/hakurou/1x/back/walk/frame_01.png",
+            "models/hakurou/1x/back/walk/frame_02.png",
+            "models/hakurou/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kurobe",
+      "display_name": "Kurobe",
+      "group": "Kijin",
+      "pack_folder": "models/kurobe",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/kurobe/1x/front/attack/frame_00.png",
+            "models/kurobe/1x/front/attack/frame_01.png",
+            "models/kurobe/1x/front/attack/frame_02.png",
+            "models/kurobe/1x/front/attack/frame_03.png",
+            "models/kurobe/1x/front/attack/frame_04.png",
+            "models/kurobe/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/kurobe/1x/back/attack/frame_00.png",
+            "models/kurobe/1x/back/attack/frame_01.png",
+            "models/kurobe/1x/back/attack/frame_02.png",
+            "models/kurobe/1x/back/attack/frame_03.png",
+            "models/kurobe/1x/back/attack/frame_04.png",
+            "models/kurobe/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/kurobe/1x/front/idle/frame_00.png",
+            "models/kurobe/1x/front/idle/frame_01.png",
+            "models/kurobe/1x/front/idle/frame_02.png",
+            "models/kurobe/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/kurobe/1x/back/idle/frame_00.png",
+            "models/kurobe/1x/back/idle/frame_01.png",
+            "models/kurobe/1x/back/idle/frame_02.png",
+            "models/kurobe/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/kurobe/1x/front/walk/frame_00.png",
+            "models/kurobe/1x/front/walk/frame_01.png",
+            "models/kurobe/1x/front/walk/frame_02.png",
+            "models/kurobe/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/kurobe/1x/back/walk/frame_00.png",
+            "models/kurobe/1x/back/walk/frame_01.png",
+            "models/kurobe/1x/back/walk/frame_02.png",
+            "models/kurobe/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gobta",
+      "display_name": "Gobta",
+      "group": "Goblin Village",
+      "pack_folder": "models/gobta",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/gobta/1x/front/attack/frame_00.png",
+            "models/gobta/1x/front/attack/frame_01.png",
+            "models/gobta/1x/front/attack/frame_02.png",
+            "models/gobta/1x/front/attack/frame_03.png",
+            "models/gobta/1x/front/attack/frame_04.png",
+            "models/gobta/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/gobta/1x/back/attack/frame_00.png",
+            "models/gobta/1x/back/attack/frame_01.png",
+            "models/gobta/1x/back/attack/frame_02.png",
+            "models/gobta/1x/back/attack/frame_03.png",
+            "models/gobta/1x/back/attack/frame_04.png",
+            "models/gobta/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/gobta/1x/front/idle/frame_00.png",
+            "models/gobta/1x/front/idle/frame_01.png",
+            "models/gobta/1x/front/idle/frame_02.png",
+            "models/gobta/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/gobta/1x/back/idle/frame_00.png",
+            "models/gobta/1x/back/idle/frame_01.png",
+            "models/gobta/1x/back/idle/frame_02.png",
+            "models/gobta/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/gobta/1x/front/walk/frame_00.png",
+            "models/gobta/1x/front/walk/frame_01.png",
+            "models/gobta/1x/front/walk/frame_02.png",
+            "models/gobta/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/gobta/1x/back/walk/frame_00.png",
+            "models/gobta/1x/back/walk/frame_01.png",
+            "models/gobta/1x/back/walk/frame_02.png",
+            "models/gobta/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rigurd_elder_goblin",
+      "display_name": "Rigurd (Goblin Già)",
+      "group": "Goblin Village",
+      "pack_folder": "models/rigurd",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_03.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_04.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_03.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_04.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/front/idle/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/idle/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/idle/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/back/idle/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/idle/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/idle/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/front/walk/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/walk/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/walk/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_elder_goblin/1x/back/walk/frame_00.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/walk/frame_01.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/walk/frame_02.png",
+            "models/rigurd/rigurd_elder_goblin/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "rigurd_hobgoblin",
+      "display_name": "Rigurd (Hobgoblin)",
+      "group": "Goblin Village",
+      "pack_folder": "models/rigurd",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_03.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_04.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_03.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_04.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/front/idle/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/idle/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/idle/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/back/idle/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/idle/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/idle/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/front/walk/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/walk/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/walk/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/rigurd/rigurd_hobgoblin/1x/back/walk/frame_00.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/walk/frame_01.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/walk/frame_02.png",
+            "models/rigurd/rigurd_hobgoblin/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hair_01_spiky_brown",
+      "display_name": "Goblin NPC #1 (Tóc dựng)",
+      "group": "Goblin Village",
+      "pack_folder": "models/goblin_villager_npc",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_01_spiky_brown/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hair_02_bob_black",
+      "display_name": "Goblin NPC #2 (Tóc bob)",
+      "group": "Goblin Village",
+      "pack_folder": "models/goblin_villager_npc",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_02_bob_black/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hair_03_topknot_grey",
+      "display_name": "Goblin NPC #3 (Búi cao)",
+      "group": "Goblin Village",
+      "pack_folder": "models/goblin_villager_npc",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_03_topknot_grey/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hair_04_headband_red",
+      "display_name": "Goblin NPC #4 (Băng đô)",
+      "group": "Goblin Village",
+      "pack_folder": "models/goblin_villager_npc",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/idle/frame_00.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/idle/frame_01.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/idle/frame_02.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/walk/frame_00.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/walk/frame_01.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/walk/frame_02.png",
+            "models/goblin_villager_npc/hair_04_headband_red/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "kaijin",
+      "display_name": "Kaijin",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/kaijin",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/kaijin/1x/front/attack/frame_00.png",
+            "models/kaijin/1x/front/attack/frame_01.png",
+            "models/kaijin/1x/front/attack/frame_02.png",
+            "models/kaijin/1x/front/attack/frame_03.png",
+            "models/kaijin/1x/front/attack/frame_04.png",
+            "models/kaijin/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/kaijin/1x/back/attack/frame_00.png",
+            "models/kaijin/1x/back/attack/frame_01.png",
+            "models/kaijin/1x/back/attack/frame_02.png",
+            "models/kaijin/1x/back/attack/frame_03.png",
+            "models/kaijin/1x/back/attack/frame_04.png",
+            "models/kaijin/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/kaijin/1x/front/idle/frame_00.png",
+            "models/kaijin/1x/front/idle/frame_01.png",
+            "models/kaijin/1x/front/idle/frame_02.png",
+            "models/kaijin/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/kaijin/1x/back/idle/frame_00.png",
+            "models/kaijin/1x/back/idle/frame_01.png",
+            "models/kaijin/1x/back/idle/frame_02.png",
+            "models/kaijin/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/kaijin/1x/front/walk/frame_00.png",
+            "models/kaijin/1x/front/walk/frame_01.png",
+            "models/kaijin/1x/front/walk/frame_02.png",
+            "models/kaijin/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/kaijin/1x/back/walk/frame_00.png",
+            "models/kaijin/1x/back/walk/frame_01.png",
+            "models/kaijin/1x/back/walk/frame_02.png",
+            "models/kaijin/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "trio_64x48",
+      "display_name": "3 Anh Em Người Lùn (Tam giác)",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/dwarf_brothers_trio",
+      "canvas_size_1x": [
+        64,
+        48
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_03.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_04.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_03.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_04.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/idle/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/idle/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/idle/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/idle/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/idle/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/idle/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/walk/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/walk/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/walk/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/walk/frame_00.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/walk/frame_01.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/walk/frame_02.png",
+            "models/dwarf_brothers_trio/trio_64x48/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mildo",
+      "display_name": "Mildo",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/dwarf_brothers_trio",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/mildo/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "garm",
+      "display_name": "Garm",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/dwarf_brothers_trio",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/front/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/back/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/front/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/garm/1x/back/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/garm/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dold",
+      "display_name": "Dold",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/dwarf_brothers_trio",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/attack/frame_05.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_03.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_04.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/attack/frame_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/front/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/idle/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/back/idle/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/idle/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/idle/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/front/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/front/walk/frame_03.png"
+          ],
+          "back_1x": [
+            "models/dwarf_brothers_trio/individual/dold/1x/back/walk/frame_00.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/walk/frame_01.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/walk/frame_02.png",
+            "models/dwarf_brothers_trio/individual/dold/1x/back/walk/frame_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vesta",
+      "display_name": "Vesta",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/vesta",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/vesta/1x/front/attack/vesta_front_attack_00.png",
+            "models/vesta/1x/front/attack/vesta_front_attack_01.png",
+            "models/vesta/1x/front/attack/vesta_front_attack_02.png",
+            "models/vesta/1x/front/attack/vesta_front_attack_03.png",
+            "models/vesta/1x/front/attack/vesta_front_attack_04.png",
+            "models/vesta/1x/front/attack/vesta_front_attack_05.png"
+          ],
+          "back_1x": [
+            "models/vesta/1x/back/attack/vesta_back_attack_00.png",
+            "models/vesta/1x/back/attack/vesta_back_attack_01.png",
+            "models/vesta/1x/back/attack/vesta_back_attack_02.png",
+            "models/vesta/1x/back/attack/vesta_back_attack_03.png",
+            "models/vesta/1x/back/attack/vesta_back_attack_04.png",
+            "models/vesta/1x/back/attack/vesta_back_attack_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/vesta/1x/front/idle/vesta_front_idle_00.png",
+            "models/vesta/1x/front/idle/vesta_front_idle_01.png",
+            "models/vesta/1x/front/idle/vesta_front_idle_02.png",
+            "models/vesta/1x/front/idle/vesta_front_idle_03.png"
+          ],
+          "back_1x": [
+            "models/vesta/1x/back/idle/vesta_back_idle_00.png",
+            "models/vesta/1x/back/idle/vesta_back_idle_01.png",
+            "models/vesta/1x/back/idle/vesta_back_idle_02.png",
+            "models/vesta/1x/back/idle/vesta_back_idle_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/vesta/1x/front/walk/vesta_front_walk_00.png",
+            "models/vesta/1x/front/walk/vesta_front_walk_01.png",
+            "models/vesta/1x/front/walk/vesta_front_walk_02.png",
+            "models/vesta/1x/front/walk/vesta_front_walk_03.png"
+          ],
+          "back_1x": [
+            "models/vesta/1x/back/walk/vesta_back_walk_00.png",
+            "models/vesta/1x/back/walk/vesta_back_walk_01.png",
+            "models/vesta/1x/back/walk/vesta_back_walk_02.png",
+            "models/vesta/1x/back/walk/vesta_back_walk_03.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gazel_dwargo",
+      "display_name": "Gazel Dwargo",
+      "group": "Dwargon Kingdom",
+      "pack_folder": "models/gazel_dwargo",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "attack": {
+          "fps": 11,
+          "frame_count": 6,
+          "front_1x": [
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_00.png",
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_01.png",
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_02.png",
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_03.png",
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_04.png",
+            "models/gazel_dwargo/1x/front/attack/gazel_front_attack_05.png"
+          ],
+          "back_1x": [
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_00.png",
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_01.png",
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_02.png",
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_03.png",
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_04.png",
+            "models/gazel_dwargo/1x/back/attack/gazel_back_attack_05.png"
+          ]
+        },
+        "idle": {
+          "fps": 6,
+          "frame_count": 4,
+          "front_1x": [
+            "models/gazel_dwargo/1x/front/idle/gazel_front_idle_00.png",
+            "models/gazel_dwargo/1x/front/idle/gazel_front_idle_01.png",
+            "models/gazel_dwargo/1x/front/idle/gazel_front_idle_02.png",
+            "models/gazel_dwargo/1x/front/idle/gazel_front_idle_03.png"
+          ],
+          "back_1x": [
+            "models/gazel_dwargo/1x/back/idle/gazel_back_idle_00.png",
+            "models/gazel_dwargo/1x/back/idle/gazel_back_idle_01.png",
+            "models/gazel_dwargo/1x/back/idle/gazel_back_idle_02.png",
+            "models/gazel_dwargo/1x/back/idle/gazel_back_idle_03.png"
+          ]
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4,
+          "front_1x": [
+            "models/gazel_dwargo/1x/front/walk/gazel_front_walk_00.png",
+            "models/gazel_dwargo/1x/front/walk/gazel_front_walk_01.png",
+            "models/gazel_dwargo/1x/front/walk/gazel_front_walk_02.png",
+            "models/gazel_dwargo/1x/front/walk/gazel_front_walk_03.png"
+          ],
+          "back_1x": [
+            "models/gazel_dwargo/1x/back/walk/gazel_back_walk_00.png",
+            "models/gazel_dwargo/1x/back/walk/gazel_back_walk_01.png",
+            "models/gazel_dwargo/1x/back/walk/gazel_back_walk_02.png",
+            "models/gazel_dwargo/1x/back/walk/gazel_back_walk_03.png"
+          ]
+        }
+      }
+    }
+  ]
+}

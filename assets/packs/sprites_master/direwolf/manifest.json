@@ -1,0 +1,212 @@
+{
+  "character": "Direwolf (Sói Nha Lang thường - Buộc chân xanh)",
+  "series": "Tensei Shitara Slime Datta Ken",
+  "style": "chibi_pixel_art",
+  "variant": "standard_with_green_leg_wraps",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 4,
+  "rows": 9,
+  "spritesheets": {
+    "1x": {
+      "file": "direwolf_spritesheet_1x.png",
+      "width": 128,
+      "height": 288,
+      "frameSize": [
+        32,
+        32
+      ]
+    },
+    "4x": {
+      "file": "direwolf_spritesheet_4x.png",
+      "width": 512,
+      "height": 1152,
+      "frameSize": [
+        128,
+        128
+      ]
+    }
+  },
+  "animations": {
+    "idle_side": {
+      "row": 0,
+      "direction": "side",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_idle_side_0.png",
+        "frames_1x/direwolf_idle_side_1.png",
+        "frames_1x/direwolf_idle_side_2.png",
+        "frames_1x/direwolf_idle_side_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_idle_side_0.png",
+        "frames_4x/direwolf_idle_side_1.png",
+        "frames_4x/direwolf_idle_side_2.png",
+        "frames_4x/direwolf_idle_side_3.png"
+      ]
+    },
+    "walk_side": {
+      "row": 1,
+      "direction": "side",
+      "state": "walk",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_walk_side_0.png",
+        "frames_1x/direwolf_walk_side_1.png",
+        "frames_1x/direwolf_walk_side_2.png",
+        "frames_1x/direwolf_walk_side_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_walk_side_0.png",
+        "frames_4x/direwolf_walk_side_1.png",
+        "frames_4x/direwolf_walk_side_2.png",
+        "frames_4x/direwolf_walk_side_3.png"
+      ]
+    },
+    "attack_side": {
+      "row": 2,
+      "direction": "side",
+      "state": "attack",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files_1x": [
+        "frames_1x/direwolf_attack_side_0.png",
+        "frames_1x/direwolf_attack_side_1.png",
+        "frames_1x/direwolf_attack_side_2.png",
+        "frames_1x/direwolf_attack_side_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_attack_side_0.png",
+        "frames_4x/direwolf_attack_side_1.png",
+        "frames_4x/direwolf_attack_side_2.png",
+        "frames_4x/direwolf_attack_side_3.png"
+      ]
+    },
+    "idle_front": {
+      "row": 3,
+      "direction": "front",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_idle_front_0.png",
+        "frames_1x/direwolf_idle_front_1.png",
+        "frames_1x/direwolf_idle_front_2.png",
+        "frames_1x/direwolf_idle_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_idle_front_0.png",
+        "frames_4x/direwolf_idle_front_1.png",
+        "frames_4x/direwolf_idle_front_2.png",
+        "frames_4x/direwolf_idle_front_3.png"
+      ]
+    },
+    "walk_front": {
+      "row": 4,
+      "direction": "front",
+      "state": "walk",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_walk_front_0.png",
+        "frames_1x/direwolf_walk_front_1.png",
+        "frames_1x/direwolf_walk_front_2.png",
+        "frames_1x/direwolf_walk_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_walk_front_0.png",
+        "frames_4x/direwolf_walk_front_1.png",
+        "frames_4x/direwolf_walk_front_2.png",
+        "frames_4x/direwolf_walk_front_3.png"
+      ]
+    },
+    "attack_front": {
+      "row": 5,
+      "direction": "front",
+      "state": "attack",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files_1x": [
+        "frames_1x/direwolf_attack_front_0.png",
+        "frames_1x/direwolf_attack_front_1.png",
+        "frames_1x/direwolf_attack_front_2.png",
+        "frames_1x/direwolf_attack_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_attack_front_0.png",
+        "frames_4x/direwolf_attack_front_1.png",
+        "frames_4x/direwolf_attack_front_2.png",
+        "frames_4x/direwolf_attack_front_3.png"
+      ]
+    },
+    "idle_back": {
+      "row": 6,
+      "direction": "back",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_idle_back_0.png",
+        "frames_1x/direwolf_idle_back_1.png",
+        "frames_1x/direwolf_idle_back_2.png",
+        "frames_1x/direwolf_idle_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_idle_back_0.png",
+        "frames_4x/direwolf_idle_back_1.png",
+        "frames_4x/direwolf_idle_back_2.png",
+        "frames_4x/direwolf_idle_back_3.png"
+      ]
+    },
+    "walk_back": {
+      "row": 7,
+      "direction": "back",
+      "state": "walk",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/direwolf_walk_back_0.png",
+        "frames_1x/direwolf_walk_back_1.png",
+        "frames_1x/direwolf_walk_back_2.png",
+        "frames_1x/direwolf_walk_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_walk_back_0.png",
+        "frames_4x/direwolf_walk_back_1.png",
+        "frames_4x/direwolf_walk_back_2.png",
+        "frames_4x/direwolf_walk_back_3.png"
+      ]
+    },
+    "attack_back": {
+      "row": 8,
+      "direction": "back",
+      "state": "attack",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files_1x": [
+        "frames_1x/direwolf_attack_back_0.png",
+        "frames_1x/direwolf_attack_back_1.png",
+        "frames_1x/direwolf_attack_back_2.png",
+        "frames_1x/direwolf_attack_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/direwolf_attack_back_0.png",
+        "frames_4x/direwolf_attack_back_1.png",
+        "frames_4x/direwolf_attack_back_2.png",
+        "frames_4x/direwolf_attack_back_3.png"
+      ]
+    }
+  }
+}

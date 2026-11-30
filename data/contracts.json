@@ -1,0 +1,265 @@
+{
+  "_schema": {
+    "type": "naming (Đặt Tên) | alliance (Liên Minh) | hire (Thuê)",
+    "magiculeCost": "Ma Tố tiêu hao khi ký khế ước",
+    "requires": "flags (storyFlags phải = true), tempestLevel, level",
+    "grants": "companion = thêm vào GameState.companions; skills = mở kỹ năng; tempestXp = điểm phát triển làng",
+    "role": "[HOOK BƯỚC 2+] vai trò AI đồng hành: tank | dps | healer | support | mount",
+    "naming": "Bước 5: Đặt Tên tại Khu Đồng Hành → tốn Ma Tố, chớp sáng tiến hoá, đổi model, mở Standing Portrait, đồng hành mạnh hơn (namedBonus) + mở kỹ năng grants.skills"
+  },
+  "version": 1,
+  "entries": {
+    "ranga": {
+      "name": "Khế Ước Đặt Tên: Ranga",
+      "type": "naming",
+      "characterId": "ranga",
+      "magiculeCost": 80,
+      "requires": {
+        "flags": [
+          "rangaRecruited"
+        ],
+        "tempestLevel": 1,
+        "level": 1
+      },
+      "grants": {
+        "companion": "ranga",
+        "skills": [
+          "black_lightning"
+        ],
+        "tempestXp": 30
+      },
+      "role": "mount"
+    },
+    "rigurd": {
+      "name": "Khế Ước Đặt Tên: Rigurd",
+      "type": "naming",
+      "characterId": "rigurd",
+      "magiculeCost": 30,
+      "requires": {
+        "flags": [
+          "stage_1_4"
+        ],
+        "tempestLevel": 1,
+        "level": 1
+      },
+      "grants": {
+        "companion": null,
+        "tempestXp": 50,
+        "npcForm": {
+          "rigurd": "rigurd_hobgoblin"
+        }
+      },
+      "role": "support"
+    },
+    "gobta": {
+      "name": "Khế Ước Đặt Tên: Gobta",
+      "type": "naming",
+      "characterId": "gobta",
+      "magiculeCost": 20,
+      "requires": {
+        "flags": [
+          "gobtaRecruited"
+        ],
+        "tempestLevel": 1,
+        "level": 1
+      },
+      "grants": {
+        "companion": "gobta",
+        "tempestXp": 20
+      },
+      "role": "dps"
+    },
+    "benimaru": {
+      "name": "Khế Ước Đặt Tên: Benimaru",
+      "type": "naming",
+      "characterId": "benimaru",
+      "magiculeCost": 200,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "benimaru",
+        "tempestXp": 80,
+        "skills": [
+          "dark_flame"
+        ]
+      },
+      "role": "dps"
+    },
+    "shuna": {
+      "name": "Khế Ước Đặt Tên: Shuna",
+      "type": "naming",
+      "characterId": "shuna",
+      "magiculeCost": 180,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "shuna",
+        "tempestXp": 80
+      },
+      "role": "healer"
+    },
+    "shion": {
+      "name": "Khế Ước Đặt Tên: Shion",
+      "type": "naming",
+      "characterId": "shion",
+      "magiculeCost": 180,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "shion",
+        "tempestXp": 80
+      },
+      "role": "tank"
+    },
+    "souei": {
+      "name": "Khế Ước Đặt Tên: Souei",
+      "type": "naming",
+      "characterId": "souei",
+      "magiculeCost": 170,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "souei",
+        "tempestXp": 70
+      },
+      "role": "dps"
+    },
+    "hakurou": {
+      "name": "Khế Ước Đặt Tên: Hakurou",
+      "type": "naming",
+      "characterId": "hakurou",
+      "magiculeCost": 170,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "hakurou",
+        "tempestXp": 70
+      },
+      "role": "dps"
+    },
+    "kurobe": {
+      "name": "Khế Ước Đặt Tên: Kurobe",
+      "type": "naming",
+      "characterId": "kurobe",
+      "magiculeCost": 150,
+      "requires": {
+        "flags": [
+          "metOgres"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": null,
+        "tempestXp": 120,
+        "unlockShop": "kurobe_forge"
+      },
+      "role": "support"
+    },
+    "dwarf_craftsmen": {
+      "name": "Khế Ước Thuê: Kaijin & 3 Anh Em Người Lùn",
+      "type": "hire",
+      "characterId": "kaijin",
+      "magiculeCost": 0,
+      "goldCost": 500,
+      "requires": {
+        "flags": [
+          "visitedDwargon"
+        ],
+        "tempestLevel": 1,
+        "level": 5
+      },
+      "grants": {
+        "companion": null,
+        "tempestXp": 150,
+        "unlockShop": "dwarf_workshop"
+      },
+      "role": "support"
+    },
+    "diablo": {
+      "name": "Khế Ước Triệu Hồi: Diablo",
+      "type": "naming",
+      "characterId": "diablo",
+      "magiculeCost": 999,
+      "requires": {
+        "flags": [
+          "harvestFestival"
+        ],
+        "tempestLevel": 5,
+        "level": 30
+      },
+      "grants": {
+        "companion": "diablo",
+        "tempestXp": 300
+      },
+      "role": "dps"
+    },
+    "milim_friendship": {
+      "name": "Liên Minh Bạn Thân: Milim",
+      "type": "alliance",
+      "characterId": "milim",
+      "magiculeCost": 0,
+      "requires": {
+        "flags": [
+          "milimVisited"
+        ],
+        "tempestLevel": 3,
+        "level": 15
+      },
+      "grants": {
+        "companion": "milim",
+        "tempestXp": 200
+      },
+      "role": "dps"
+    },
+    "geld": {
+      "name": "Khế Ước Đặt Tên: Geld",
+      "type": "naming",
+      "characterId": "geld",
+      "magiculeCost": 300,
+      "requires": {
+        "flags": [
+          "geldRecruited"
+        ],
+        "tempestLevel": 2,
+        "level": 20
+      },
+      "grants": {
+        "companion": "geld",
+        "tempestXp": 150
+      },
+      "role": "tank"
+    }
+  },
+  "namedBonus": {
+    "atkMult": 1.6,
+    "cdMult": 0.8,
+    "passiveMult": 1.5,
+    "unisonMult": 1.5
+  }
+}

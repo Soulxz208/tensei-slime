@@ -1,0 +1,488 @@
+{
+  "_schema": {
+    "labyrinth": "Mê Cung 100 tầng. monsterScale(tầng) = scale.base + scale.perFloor × tầng; HP quái = stats.hp × monsterScale × band.hpMult; ATK = stats.atk × (1 + (monsterScale−1) × 0.6)",
+    "labyrinth.guardians": "Tầng chia hết cho 10 → phòng Boss có Thủ Hộ Mê Cung. Vượt tầng Thủ Hộ → mở điểm xuất phát (checkpoint) tầng kế tiếp",
+    "labyrinth.mythic": "Tầng > fromFloor: mỗi món rơi có chance + perFloor×(tầng−fromFloor) thành Thần Thoại mang bộ cố định \"set\"; Thủ Hộ tầng > fromFloor luôn rơi 1 món Thần Thoại",
+    "ultimates": "Mở khi kỷ lục Mê Cung ≥ ultimateUnlockFloor. Mỗi cấp tốn cost.magicules×cấp + cost.items×cấp. perLevel = hiệu ứng mỗi cấp",
+    "raid": "Đột Kích Bát Tinh: lần lượt từng Ma Vương trong 1 đấu trường. scale = base + perLevel×Lv + perRound×vòng. Điểm/vòng = base + max(0, time.max − time.perSec×giây) + noHit×(1 − sát thương nhận / HP tối đa)",
+    "resources": "Bước 8.2 — Ải Tài Nguyên (Cổng Thám Hiểm → tab Tài Nguyên): dailyRuns lượt/ngày; monsterScale = 1 + 0.12 × Lv; reward.* = [cơ bản, thêm mỗi cấp]"
+  },
+  "version": 1,
+  "labyrinth": {
+    "floors": 100,
+    "unlock": {
+      "chapterCleared": 6
+    },
+    "scale": {
+      "base": 5,
+      "perFloor": 0.11,
+      "atkFactor": 0.4
+    },
+    "rooms": {
+      "normal": [
+        2,
+        3
+      ],
+      "guardian": [
+        2,
+        2
+      ]
+    },
+    "healPerFloor": 0.2,
+    "bands": [
+      {
+        "to": 25,
+        "theme": "cave",
+        "name": "Tầng Hang Động",
+        "hpMult": 1.8,
+        "pool": [
+          "black_spider",
+          "black_serpent",
+          "evil_centipede",
+          "giant_ant",
+          "magic_bat",
+          "direwolf"
+        ]
+      },
+      {
+        "to": 50,
+        "theme": "jura_burning",
+        "name": "Tầng Rừng Hỏa Ngục",
+        "hpMult": 1.0,
+        "pool": [
+          "orc_soldier",
+          "high_orc",
+          "orc_shaman",
+          "lesser_fire_spirit",
+          "direwolf"
+        ]
+      },
+      {
+        "to": 75,
+        "theme": "dwarf_mine",
+        "name": "Tầng Mỏ Ma Thạch",
+        "hpMult": 0.9,
+        "pool": [
+          "falmuth_soldier",
+          "falmuth_knight",
+          "falmuth_mage",
+          "undead_knight",
+          "apito_bee"
+        ]
+      },
+      {
+        "to": 100,
+        "theme": "jura",
+        "name": "Tầng Thánh Vực Chân Long",
+        "hpMult": 0.9,
+        "pool": [
+          "clayman_puppet",
+          "demon_marionette",
+          "falmuth_knight",
+          "undead_knight",
+          "raid_vampire"
+        ]
+      }
+    ],
+    "guardians": {
+      "10": {
+        "monster": "kumara",
+        "intro": [
+          {
+            "speaker": "kumara",
+            "text": "Kẻ xâm nhập mê cung của Ramiris-sama... Cửu Vĩ ta sẽ tiếp đón ngươi!",
+            "side": "right"
+          }
+        ]
+      },
+      "20": {
+        "monster": "labyrinth_geld",
+        "intro": [
+          {
+            "speaker": "geld",
+            "text": "Rimuru-sama? ...Lệnh của Ramiris-sama là thử thách mọi kẻ đến đây. Xin thứ lỗi!",
+            "side": "right"
+          }
+        ]
+      },
+      "30": {
+        "monster": "gozuru",
+        "intro": [
+          {
+            "speaker": null,
+            "text": "Ngưu Đầu Gozuru gầm lên, giương đại phủ chắn lối."
+          }
+        ]
+      },
+      "40": {
+        "monster": "labyrinth_gabiru",
+        "intro": [
+          {
+            "speaker": "gabiru",
+            "text": "Hahaha! Tầng 40 do ta, Gabiru vĩ đại canh giữ! Rimuru-sama, xem ta tiến bộ đến đâu nhé!",
+            "side": "right"
+          }
+        ]
+      },
+      "50": {
+        "monster": "adalman",
+        "intro": [
+          {
+            "speaker": "adalman",
+            "text": "Thần Alice phù hộ... Hỡi kẻ thách đấu, hãy chứng minh ngươi xứng đáng vượt qua Tử Linh Thánh Điện.",
+            "side": "right"
+          }
+        ]
+      },
+      "60": {
+        "monster": "mezuru",
+        "intro": [
+          {
+            "speaker": null,
+            "text": "Mã Đầu Mezuru gõ thương xuống nền đá — trận chiến bắt đầu."
+          }
+        ]
+      },
+      "70": {
+        "monster": "apito",
+        "intro": [
+          {
+            "speaker": "apito",
+            "text": "Nữ Hoàng Ong Apito xin được thử tài ngài. Đàn ong của ta sẽ không nương tay.",
+            "side": "right"
+          }
+        ]
+      },
+      "80": {
+        "monster": "zegion",
+        "intro": [
+          {
+            "speaker": "zegion",
+            "text": "...Sư phụ Veldora dạy ta: kẻ mạnh không cần nhiều lời. Đến đây.",
+            "side": "right"
+          },
+          {
+            "speaker": "great_sage",
+            "text": "《Cảnh báo: Zegion là Thủ Hộ mạnh nhất Mê Cung. Đề xuất: giữ Dash cho Thứ Nguyên Trảm.》"
+          }
+        ]
+      },
+      "90": {
+        "monster": "beretta",
+        "intro": [
+          {
+            "speaker": "beretta",
+            "text": "Thánh Ma Song Thể Beretta — người hầu của Ramiris-sama. Mời ngài.",
+            "side": "right"
+          }
+        ]
+      },
+      "100": {
+        "monster": "veldora_tempest",
+        "intro": [
+          {
+            "speaker": "veldora",
+            "text": "KUHAHAHA! Ngươi đã đến tầng 100! Rimuru, để ta — Bạo Phong Long Veldora Tempest — thử sức ngươi!",
+            "side": "right"
+          },
+          {
+            "speaker": "ramiris",
+            "text": "Cố lên Rimuru! À mà... Sư phụ đừng phá hỏng mê cung của ta đấy nhé!!",
+            "side": "right"
+          }
+        ]
+      }
+    },
+    "rewards": {
+      "perFloor": {
+        "gold": [
+          40,
+          6
+        ],
+        "magicules": [
+          20,
+          4
+        ],
+        "exp": [
+          200,
+          30
+        ]
+      },
+      "guardian": {
+        "items": [
+          {
+            "id": "labyrinth_core",
+            "qty": 1
+          }
+        ],
+        "goldMult": 8,
+        "magiculeMult": 6
+      }
+    },
+    "mythic": {
+      "fromFloor": 50,
+      "chance": 0.04,
+      "perFloor": 0.004,
+      "set": "true_dragon_pressure",
+      "guardianGuaranteed": true
+    },
+    "ultimateUnlockFloor": 50,
+    "clearTitle": "Chúa Tể Mê Cung Ramiris"
+  },
+  "ultimates": {
+    "raphael": {
+      "name": "Raphael — Trí Tuệ Chi Vương",
+      "icon": "🧠",
+      "color": "#3a9ad0",
+      "maxLevel": 5,
+      "requiresSkill": "raphael",
+      "desc": "Hồi chiêu mọi kỹ năng −4% mỗi cấp",
+      "perLevel": {
+        "cdMult": -0.04
+      }
+    },
+    "beelzebuth": {
+      "name": "Beelzebuth — Bạo Thực Chi Vương",
+      "icon": "🌀",
+      "color": "#a03a7a",
+      "maxLevel": 5,
+      "requiresSkill": "beelzebuth",
+      "desc": "Ngưỡng Thôn Phệ +2% và hồi thêm 5% mỗi cấp",
+      "perLevel": {
+        "executeRatio": 0.02,
+        "devourHeal": 0.05
+      }
+    },
+    "uriel": {
+      "name": "Uriel — Thệ Ước Chi Vương",
+      "icon": "🛡",
+      "color": "#e0c060",
+      "maxLevel": 5,
+      "requiresSkill": null,
+      "grantSkill": "uriel",
+      "desc": "Tuyệt Đối Phòng Ngự: giảm 5% sát thương nhận mỗi cấp",
+      "perLevel": {
+        "damageTaken": -0.05
+      }
+    },
+    "megiddo_plus": {
+      "name": "Thần Chi Nộ — Megiddo Cực Hạn",
+      "icon": "☀",
+      "color": "#ffd040",
+      "maxLevel": 5,
+      "requiresSkill": "megiddo",
+      "desc": "Megiddo +15% sát thương mỗi cấp",
+      "perLevel": {
+        "megiddoMult": 0.15
+      }
+    }
+  },
+  "ultimateCost": {
+    "magicules": 2500,
+    "items": [
+      {
+        "id": "demon_lord_soul",
+        "qty": 2
+      },
+      {
+        "id": "labyrinth_core",
+        "qty": 1
+      }
+    ]
+  },
+  "raid": {
+    "unlock": {
+      "level": 50
+    },
+    "theme": "cave",
+    "bosses": [
+      "raid_milim",
+      "guy_crimson",
+      "luminous",
+      "leon",
+      "dagruel",
+      "dino"
+    ],
+    "intro": {
+      "raid_milim": [
+        {
+          "speaker": "milim",
+          "text": "Rimuru! Đánh với ta đi! Lần này không có mật ong cũng không tha đâu nhé! Wahaha!",
+          "side": "right"
+        }
+      ],
+      "guy_crimson": [
+        {
+          "speaker": "guy_crimson",
+          "text": "Ma Vương mới à... Thử xem ngươi chịu được bao lâu trước Ma Vương cổ xưa nhất.",
+          "side": "right"
+        }
+      ],
+      "luminous": [
+        {
+          "speaker": "luminous",
+          "text": "Ngươi dám bước vào lãnh địa của ta? Thật vô lễ.",
+          "side": "right"
+        }
+      ],
+      "leon": [
+        {
+          "speaker": "leon",
+          "text": "Ta không có thù với ngươi, nhưng một trận đấu là cần thiết.",
+          "side": "right"
+        }
+      ],
+      "dagruel": [
+        {
+          "speaker": "dagruel",
+          "text": "HAHAHA! Đã lâu rồi mới có kẻ đáng để ta vận động!",
+          "side": "right"
+        }
+      ],
+      "dino": [
+        {
+          "speaker": "dino",
+          "text": "Haizz... Ta chỉ muốn ngủ thôi mà. Thôi được, nhanh lên nào.",
+          "side": "right"
+        }
+      ]
+    },
+    "scale": {
+      "base": 3.5,
+      "perLevel": 0.08,
+      "perRound": 0.5
+    },
+    "healBetween": 0.35,
+    "score": {
+      "base": 1000,
+      "time": {
+        "max": 1500,
+        "perSec": 15
+      },
+      "noHit": 800,
+      "clearBonus": 3000
+    },
+    "ranks": [
+      {
+        "id": "S",
+        "min": 14000,
+        "color": "#ffd84a",
+        "shards": 5
+      },
+      {
+        "id": "A",
+        "min": 10000,
+        "color": "#ff9a2a",
+        "shards": 3
+      },
+      {
+        "id": "B",
+        "min": 6000,
+        "color": "#b070ff",
+        "shards": 2
+      },
+      {
+        "id": "C",
+        "min": 0,
+        "color": "#c8d0f0",
+        "shards": 1
+      }
+    ],
+    "shardPerBoss": 1,
+    "leaderboardSize": 10
+  },
+  "resources": [
+    {
+      "id": "res_magicule",
+      "name": "Hầm Ma Tố",
+      "desc": "Hút Ma Tố tinh khiết trong hang Veldora",
+      "emblem": "crystal",
+      "color": "#5ae0ff",
+      "theme": "cave",
+      "rooms": [
+        2,
+        3
+      ],
+      "monsters": [
+        "magic_bat",
+        "black_spider",
+        "lesser_fire_spirit"
+      ],
+      "unlock": {
+        "flag": "stage_1_4"
+      },
+      "lockText": "Hoàn thành ải 1-4 mở khóa",
+      "dailyRuns": 3,
+      "reward": {
+        "magicules": [
+          200,
+          20
+        ]
+      }
+    },
+    {
+      "id": "res_soul",
+      "name": "Săn Mảnh Hồn",
+      "desc": "Thôn Phệ quái để lấy Mảnh Hồn (Thẻ Hồn)",
+      "emblem": "orb",
+      "color": "#c890ff",
+      "theme": "jura",
+      "rooms": [
+        2,
+        3
+      ],
+      "monsters": [
+        "direwolf",
+        "giant_ant",
+        "black_serpent",
+        "evil_centipede"
+      ],
+      "boss": "direwolf_leader",
+      "unlock": {
+        "chapterCleared": 2
+      },
+      "lockText": "Hoàn thành Chương 2 mở khóa",
+      "dailyRuns": 3,
+      "reward": {
+        "souls": [
+          2,
+          0.05
+        ],
+        "demonSoulChance": 0.25,
+        "demonSoulLevel": 50
+      }
+    },
+    {
+      "id": "res_stone",
+      "name": "Mỏ Đá Tinh Luyện",
+      "desc": "Khai thác Đá Tinh Luyện trong mỏ Dwargon",
+      "emblem": "pickaxe",
+      "color": "#ffb04a",
+      "theme": "dwarf_mine",
+      "rooms": [
+        2,
+        3
+      ],
+      "monsters": [
+        "giant_ant",
+        "evil_centipede",
+        "orc_soldier"
+      ],
+      "unlock": {
+        "chapterCleared": 3
+      },
+      "lockText": "Hoàn thành Chương 3 mở khóa",
+      "dailyRuns": 3,
+      "reward": {
+        "stones": [
+          2,
+          0.07
+        ],
+        "gold": [
+          300,
+          30
+        ]
+      }
+    }
+  ]
+}

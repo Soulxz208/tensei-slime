@@ -1,0 +1,52 @@
+{
+  "character": "Veldora Tempest (Storm Dragon)",
+  "series": "Tensei Shitara Slime Datta Ken",
+  "style": "pixel_art_boss_64x64",
+  "pose": "3_4_facing_down_left_reference_match",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "columns": 4,
+  "rows": 1,
+  "spritesheets": {
+    "1x": {
+      "file": "veldora_idle_spritesheet_1x.png",
+      "width": 256,
+      "height": 64,
+      "frameSize": [
+        64,
+        64
+      ]
+    },
+    "4x": {
+      "file": "veldora_idle_spritesheet_4x.png",
+      "width": 1024,
+      "height": 256,
+      "frameSize": [
+        256,
+        256
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "state": "idle",
+      "description": "Idle breathing cycle (inhale, peak, exhale, rest)",
+      "frames": 4,
+      "fps": 5,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/veldora_idle_0.png",
+        "frames_1x/veldora_idle_1.png",
+        "frames_1x/veldora_idle_2.png",
+        "frames_1x/veldora_idle_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/veldora_idle_0.png",
+        "frames_4x/veldora_idle_1.png",
+        "frames_4x/veldora_idle_2.png",
+        "frames_4x/veldora_idle_3.png"
+      ]
+    }
+  }
+}

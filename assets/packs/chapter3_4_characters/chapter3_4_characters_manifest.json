@@ -1,0 +1,1429 @@
+{
+  "pack": "Tensura Chapter 3-4 Characters Pack (14 Finalized Models)",
+  "total_models": 14,
+  "standard_specs": {
+    "canvas_size_1x": [
+      32,
+      32
+    ],
+    "canvas_size_4x": [
+      128,
+      128
+    ],
+    "hand_size_1x": [
+      4,
+      4
+    ],
+    "hand_size_4x": [
+      16,
+      16
+    ],
+    "weapon_baked": false,
+    "views": [
+      "front",
+      "back"
+    ],
+    "animations": {
+      "idle": {
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "frames": 4,
+        "fps": 8
+      },
+      "attack": {
+        "frames": 6,
+        "fps": 11
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "benimaru_ogre",
+      "display_name": "Benimaru (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "benimaru_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "benimaru_ogre/manifest.json",
+      "spritesheet_1x": "benimaru_ogre/spritesheets/benimaru_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "benimaru_ogre/spritesheets/benimaru_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "benimaru_ogre/modular_parts/1x/benimaru_ogre_body_armless_front.png",
+        "body_armless_back_1x": "benimaru_ogre/modular_parts/1x/benimaru_ogre_body_armless_back.png",
+        "hand_4x4_1x": "benimaru_ogre/modular_parts/1x/benimaru_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "souei_ogre",
+      "display_name": "Souei (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "souei_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "souei_ogre/manifest.json",
+      "spritesheet_1x": "souei_ogre/spritesheets/souei_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "souei_ogre/spritesheets/souei_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "souei_ogre/modular_parts/1x/souei_ogre_body_armless_front.png",
+        "body_armless_back_1x": "souei_ogre/modular_parts/1x/souei_ogre_body_armless_back.png",
+        "hand_4x4_1x": "souei_ogre/modular_parts/1x/souei_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "shuna_ogre",
+      "display_name": "Shuna (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "shuna_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "shuna_ogre/manifest.json",
+      "spritesheet_1x": "shuna_ogre/spritesheets/shuna_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "shuna_ogre/spritesheets/shuna_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "shuna_ogre/modular_parts/1x/shuna_ogre_body_armless_front.png",
+        "body_armless_back_1x": "shuna_ogre/modular_parts/1x/shuna_ogre_body_armless_back.png",
+        "hand_4x4_1x": "shuna_ogre/modular_parts/1x/shuna_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "shion_ogre",
+      "display_name": "Shion (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "shion_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "shion_ogre/manifest.json",
+      "spritesheet_1x": "shion_ogre/spritesheets/shion_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "shion_ogre/spritesheets/shion_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "shion_ogre/modular_parts/1x/shion_ogre_body_armless_front.png",
+        "body_armless_back_1x": "shion_ogre/modular_parts/1x/shion_ogre_body_armless_back.png",
+        "hand_4x4_1x": "shion_ogre/modular_parts/1x/shion_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "hakurou_ogre",
+      "display_name": "Hakurou (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "hakurou_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "hakurou_ogre/manifest.json",
+      "spritesheet_1x": "hakurou_ogre/spritesheets/hakurou_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "hakurou_ogre/spritesheets/hakurou_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "hakurou_ogre/modular_parts/1x/hakurou_ogre_body_armless_front.png",
+        "body_armless_back_1x": "hakurou_ogre/modular_parts/1x/hakurou_ogre_body_armless_back.png",
+        "hand_4x4_1x": "hakurou_ogre/modular_parts/1x/hakurou_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "kurobe_ogre",
+      "display_name": "Kurobe (Ogre)",
+      "group": "6 Ogre Chưa Đặt Tên",
+      "folder": "kurobe_ogre",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "kurobe_ogre/manifest.json",
+      "spritesheet_1x": "kurobe_ogre/spritesheets/kurobe_ogre_spritesheet_1x.png",
+      "spritesheet_4x": "kurobe_ogre/spritesheets/kurobe_ogre_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "kurobe_ogre/modular_parts/1x/kurobe_ogre_body_armless_front.png",
+        "body_armless_back_1x": "kurobe_ogre/modular_parts/1x/kurobe_ogre_body_armless_back.png",
+        "hand_4x4_1x": "kurobe_ogre/modular_parts/1x/kurobe_ogre_hand_4x4.png"
+      }
+    },
+    {
+      "id": "geld_unnamed",
+      "display_name": "Geld (Chưa đặt tên)",
+      "group": "Geld (Orc & High Orc)",
+      "folder": "geld_unnamed",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "geld_unnamed/manifest.json",
+      "spritesheet_1x": "geld_unnamed/spritesheets/geld_unnamed_spritesheet_1x.png",
+      "spritesheet_4x": "geld_unnamed/spritesheets/geld_unnamed_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "geld_unnamed/modular_parts/1x/geld_unnamed_body_armless_front.png",
+        "body_armless_back_1x": "geld_unnamed/modular_parts/1x/geld_unnamed_body_armless_back.png",
+        "hand_4x4_1x": "geld_unnamed/modular_parts/1x/geld_unnamed_hand_4x4.png"
+      }
+    },
+    {
+      "id": "geld_armored",
+      "display_name": "Geld (Mặc giáp)",
+      "group": "Geld (Orc & High Orc)",
+      "folder": "geld_armored",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "geld_armored/manifest.json",
+      "spritesheet_1x": "geld_armored/spritesheets/geld_armored_spritesheet_1x.png",
+      "spritesheet_4x": "geld_armored/spritesheets/geld_armored_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "geld_armored/modular_parts/1x/geld_armored_body_armless_front.png",
+        "body_armless_back_1x": "geld_armored/modular_parts/1x/geld_armored_body_armless_back.png",
+        "hand_4x4_1x": "geld_armored/modular_parts/1x/geld_armored_hand_4x4.png"
+      }
+    },
+    {
+      "id": "gabiru_unnamed_green",
+      "display_name": "Gabiru (Xanh - Chưa tên)",
+      "group": "Gabiru (Xanh & Tím)",
+      "folder": "gabiru_unnamed_green",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            26,
+            19
+          ],
+          [
+            27,
+            16
+          ],
+          [
+            27,
+            14
+          ],
+          [
+            26,
+            22
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "back": [
+          [
+            26,
+            19
+          ],
+          [
+            27,
+            18
+          ],
+          [
+            27,
+            20
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            26,
+            19
+          ]
+        ]
+      },
+      "manifest_path": "gabiru_unnamed_green/manifest.json",
+      "spritesheet_1x": "gabiru_unnamed_green/spritesheets/gabiru_unnamed_green_spritesheet_1x.png",
+      "spritesheet_4x": "gabiru_unnamed_green/spritesheets/gabiru_unnamed_green_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "gabiru_unnamed_green/modular_parts/1x/gabiru_unnamed_green_body_armless_front.png",
+        "body_armless_back_1x": "gabiru_unnamed_green/modular_parts/1x/gabiru_unnamed_green_body_armless_back.png",
+        "hand_4x4_1x": "gabiru_unnamed_green/modular_parts/1x/gabiru_unnamed_green_hand_4x4.png"
+      }
+    },
+    {
+      "id": "gabiru_named_purple",
+      "display_name": "Gabiru (Tím - Đã tên)",
+      "group": "Gabiru (Xanh & Tím)",
+      "folder": "gabiru_named_purple",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            26,
+            19
+          ],
+          [
+            27,
+            16
+          ],
+          [
+            27,
+            14
+          ],
+          [
+            26,
+            22
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "back": [
+          [
+            26,
+            19
+          ],
+          [
+            27,
+            18
+          ],
+          [
+            27,
+            20
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            26,
+            20
+          ],
+          [
+            26,
+            19
+          ]
+        ]
+      },
+      "manifest_path": "gabiru_named_purple/manifest.json",
+      "spritesheet_1x": "gabiru_named_purple/spritesheets/gabiru_named_purple_spritesheet_1x.png",
+      "spritesheet_4x": "gabiru_named_purple/spritesheets/gabiru_named_purple_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "gabiru_named_purple/modular_parts/1x/gabiru_named_purple_body_armless_front.png",
+        "body_armless_back_1x": "gabiru_named_purple/modular_parts/1x/gabiru_named_purple_body_armless_back.png",
+        "hand_4x4_1x": "gabiru_named_purple/modular_parts/1x/gabiru_named_purple_hand_4x4.png"
+      }
+    },
+    {
+      "id": "phobio",
+      "display_name": "Phobio",
+      "group": "Độc Lập / Phản Diện",
+      "folder": "phobio",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            26,
+            18
+          ],
+          [
+            27,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            26,
+            21
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            26,
+            18
+          ]
+        ],
+        "back": [
+          [
+            26,
+            18
+          ],
+          [
+            27,
+            17
+          ],
+          [
+            27,
+            19
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            26,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "phobio/manifest.json",
+      "spritesheet_1x": "phobio/spritesheets/phobio_spritesheet_1x.png",
+      "spritesheet_4x": "phobio/spritesheets/phobio_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "phobio/modular_parts/1x/phobio_body_armless_front.png",
+        "body_armless_back_1x": "phobio/modular_parts/1x/phobio_body_armless_back.png",
+        "hand_4x4_1x": "phobio/modular_parts/1x/phobio_hand_4x4.png"
+      }
+    },
+    {
+      "id": "treyni",
+      "display_name": "Treyni",
+      "group": "Độc Lập / Phản Diện",
+      "folder": "treyni",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            17
+          ],
+          [
+            26,
+            14
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            25,
+            20
+          ],
+          [
+            24,
+            19
+          ],
+          [
+            25,
+            17
+          ]
+        ],
+        "back": [
+          [
+            25,
+            17
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            26,
+            18
+          ],
+          [
+            25,
+            18
+          ],
+          [
+            25,
+            18
+          ],
+          [
+            25,
+            17
+          ]
+        ]
+      },
+      "manifest_path": "treyni/manifest.json",
+      "spritesheet_1x": "treyni/spritesheets/treyni_spritesheet_1x.png",
+      "spritesheet_4x": "treyni/spritesheets/treyni_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "treyni/modular_parts/1x/treyni_body_armless_front.png",
+        "body_armless_back_1x": "treyni/modular_parts/1x/treyni_body_armless_back.png",
+        "hand_4x4_1x": "treyni/modular_parts/1x/treyni_hand_4x4.png"
+      }
+    },
+    {
+      "id": "footman",
+      "display_name": "Footman",
+      "group": "Moderate Harlequin Alliance",
+      "folder": "footman",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "footman/manifest.json",
+      "spritesheet_1x": "footman/spritesheets/footman_spritesheet_1x.png",
+      "spritesheet_4x": "footman/spritesheets/footman_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "footman/modular_parts/1x/footman_body_armless_front.png",
+        "body_armless_back_1x": "footman/modular_parts/1x/footman_body_armless_back.png",
+        "hand_4x4_1x": "footman/modular_parts/1x/footman_hand_4x4.png"
+      }
+    },
+    {
+      "id": "tear",
+      "display_name": "Tear",
+      "group": "Moderate Harlequin Alliance",
+      "folder": "tear",
+      "canvas_size_1x": [
+        32,
+        32
+      ],
+      "canvas_size_4x": [
+        128,
+        128
+      ],
+      "hand_size_1x": [
+        4,
+        4
+      ],
+      "weapon_baked": false,
+      "views": [
+        "front",
+        "back"
+      ],
+      "animations": {
+        "idle": {
+          "fps": 6,
+          "frame_count": 4
+        },
+        "walk": {
+          "fps": 8,
+          "frame_count": 4
+        },
+        "attack": {
+          "fps": 11,
+          "frame_count": 6
+        }
+      },
+      "attack_right_hand_positions_1x": {
+        "front": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            13
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            24,
+            20
+          ],
+          [
+            25,
+            18
+          ]
+        ],
+        "back": [
+          [
+            25,
+            18
+          ],
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            19
+          ],
+          [
+            25,
+            18
+          ]
+        ]
+      },
+      "manifest_path": "tear/manifest.json",
+      "spritesheet_1x": "tear/spritesheets/tear_spritesheet_1x.png",
+      "spritesheet_4x": "tear/spritesheets/tear_spritesheet_4x.png",
+      "modular_parts": {
+        "body_armless_front_1x": "tear/modular_parts/1x/tear_body_armless_front.png",
+        "body_armless_back_1x": "tear/modular_parts/1x/tear_body_armless_back.png",
+        "hand_4x4_1x": "tear/modular_parts/1x/tear_hand_4x4.png"
+      }
+    }
+  ]
+}

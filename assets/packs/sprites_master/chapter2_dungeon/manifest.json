@@ -1,0 +1,29 @@
+{
+  "pack": "Tensei Slime - Chapter 2 Farm Monsters (Dwargon Mine & Burning Forest)",
+  "style": "pixel_art_2.5d_dark_outline_32x32",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "monsters": {
+    "giant_ant": {
+      "name": "Kiến Khổng Lồ (Giant Ant)",
+      "folder": "giant_ant",
+      "manifest": "giant_ant/manifest.json",
+      "spritesheet_1x": "giant_ant/giant_ant_spritesheet_1x.png",
+      "spritesheet_4x": "giant_ant/giant_ant_spritesheet_4x.png"
+    },
+    "magic_bat": {
+      "name": "Dơi Ma Tố (Magic Bat)",
+      "folder": "magic_bat",
+      "manifest": "magic_bat/manifest.json",
+      "spritesheet_1x": "magic_bat/magic_bat_spritesheet_1x.png",
+      "spritesheet_4x": "magic_bat/magic_bat_spritesheet_4x.png"
+    },
+    "lesser_fire_spirit": {
+      "name": "Tinh Linh Lửa nhỏ (Lesser Fire Spirit)",
+      "folder": "lesser_fire_spirit",
+      "manifest": "lesser_fire_spirit/manifest.json",
+      "spritesheet_1x": "lesser_fire_spirit/lesser_fire_spirit_spritesheet_1x.png",
+      "spritesheet_4x": "lesser_fire_spirit/lesser_fire_spirit_spritesheet_4x.png"
+    }
+  }
+}

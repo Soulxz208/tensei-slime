@@ -1,0 +1,612 @@
+{
+  "_schema": {
+    "named": "true = nhân vật đã được ĐẶT TÊN → được phép hiện Anime Standing Portrait trong hộp thoại & bảng nhân vật",
+    "portrait": "Đường dẫn Animated WebP / GIF nền trong suốt (có nhịp thở). File chưa có → tự hiện portrait Greybox",
+    "modelId": "ID sprite trong AssetRegistry (32×32 front/back)",
+    "nameFlag": "Tùy chọn: storyFlag cần bật thì mới coi là đã đặt tên (vd Ranga trước khi đặt tên chỉ là Sói Nha Lang)",
+    "portraitId": "ID trong pack portrait (assets/packs/portraits_lite/master_manifest.json). Ưu tiên hơn 'portrait'. WebP có sẵn nhịp thở → game không chồng thêm CSS breathe",
+    "companion": "Chỉ số AI đồng hành (Bước 4): atk, range melee|ranged, cd (giây/đòn), speed, passive (cộng vào chỉ số Rimuru khi ở trong đội), unison (Hợp Kích khi dẫn đầu đội)",
+    "unnamedModelId": "Model trước khi Đặt Tên (đặt tên → đổi sang modelId / namedModelId)",
+    "assets_ch3_4": "Bước 8.2: model từ assets/packs/chapter3_4_characters — *_ogre = trước Đặt Tên; geld_unnamed → geld_armored; gabiru_unnamed_green → gabiru_named_purple"
+  },
+  "version": 1,
+  "entries": {
+    "rimuru": {
+      "name": "Rimuru Tempest",
+      "title": "Slime Chuyển Sinh",
+      "named": true,
+      "modelId": "rimuru_slime",
+      "humanModelId": "rimuru_human",
+      "portrait": "assets/portraits/rimuru.webp",
+      "color": "#5fb8e8",
+      "portraitId": "rimuru_tempest"
+    },
+    "veldora": {
+      "name": "Veldora Tempest",
+      "title": "Bạo Phong Long",
+      "named": true,
+      "modelId": "veldora_dragon",
+      "humanModelId": "veldora",
+      "portrait": "assets/portraits/veldora.webp",
+      "color": "#d9b13b",
+      "portraitId": "veldora_tempest",
+      "companion": {
+        "icon": "🐉",
+        "atk": 40,
+        "range": "melee",
+        "cd": 1.1,
+        "speed": 90,
+        "passive": {
+          "hpMax": 100,
+          "atk": 8
+        },
+        "passiveLabel": "Veldora: +100 HP, +8 ATK",
+        "unison": {
+          "name": "Bạo Phong Long Hống",
+          "color": "#d9b13b",
+          "lightning": true
+        }
+      }
+    },
+    "shizue": {
+      "name": "Shizue Izawa",
+      "title": "Anh Hùng Bộc Viêm",
+      "named": true,
+      "modelId": "shizue",
+      "portrait": "assets/portraits/shizue.webp",
+      "color": "#c85a4a"
+    },
+    "great_sage": {
+      "name": "Đại Hiền Giả",
+      "title": "Kỹ Năng Độc Nhất",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#8fd3ff",
+      "icon": "📘"
+    },
+    "ranga": {
+      "name": "Ranga",
+      "title": "Tinh Lang Tempest",
+      "named": true,
+      "nameFlag": "contract_ranga",
+      "modelId": "ranga",
+      "portrait": "assets/portraits/ranga.webp",
+      "color": "#30344a",
+      "portraitId": "ranga",
+      "companion": {
+        "icon": "🐺",
+        "atk": 12,
+        "range": "melee",
+        "cd": 0.9,
+        "speed": 96,
+        "passive": {
+          "spd": 0.1,
+          "crit": 0.05
+        },
+        "passiveLabel": "Ranga: +10% tốc chạy, +5% chí mạng",
+        "unison": {
+          "name": "Hắc Lôi Bão Tố",
+          "color": "#a080ff",
+          "lightning": true
+        }
+      },
+      "unnamedModelId": "direwolf",
+      "unnamedName": "Sói Nha Lang (chưa đặt tên)"
+    },
+    "rigurd": {
+      "name": "Rigurd",
+      "title": "Trưởng Làng Goblin",
+      "named": true,
+      "nameFlag": "contract_rigurd",
+      "modelId": "rigurd_elder_goblin",
+      "namedModelId": "rigurd_hobgoblin",
+      "portrait": "assets/portraits/rigurd.webp",
+      "color": "#6f8f4a",
+      "portraitId": "rigurd"
+    },
+    "gobta": {
+      "name": "Gobta",
+      "title": "Kỵ Sĩ Goblin",
+      "named": true,
+      "nameFlag": "contract_gobta",
+      "modelId": "gobta",
+      "portrait": "assets/portraits/gobta.webp",
+      "color": "#7aa45a",
+      "portraitId": "gobta",
+      "companion": {
+        "icon": "🪓",
+        "atk": 7,
+        "range": "melee",
+        "cd": 0.8,
+        "speed": 84,
+        "passive": {
+          "def": 2,
+          "hpMax": 15
+        },
+        "passiveLabel": "Gobta: +2 DEF, +15 HP",
+        "unison": {
+          "name": "Lang Kỵ Xung Phong",
+          "color": "#ffd86b"
+        }
+      },
+      "unnamedModelId": "hair_01_spiky_brown"
+    },
+    "benimaru": {
+      "name": "Benimaru",
+      "title": "Hầu Tướng Quân",
+      "named": true,
+      "nameFlag": "contract_benimaru",
+      "modelId": "benimaru",
+      "portrait": "assets/portraits/benimaru.webp",
+      "color": "#c8423a",
+      "companion": {
+        "icon": "🔥",
+        "atk": 16,
+        "range": "ranged",
+        "cd": 1.3,
+        "speed": 86,
+        "projectile": "vfx_black_flame",
+        "passive": {
+          "atk": 5
+        },
+        "passiveLabel": "Benimaru: +5 ATK",
+        "unison": {
+          "name": "Hắc Viêm Ngục",
+          "color": "#c070ff"
+        }
+      },
+      "unnamedModelId": "benimaru_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "shuna": {
+      "name": "Shuna",
+      "title": "Vu Nữ",
+      "named": true,
+      "nameFlag": "contract_shuna",
+      "modelId": "shuna",
+      "portrait": "assets/portraits/shuna.webp",
+      "color": "#e7a2c4",
+      "companion": {
+        "icon": "🌸",
+        "atk": 8,
+        "range": "ranged",
+        "cd": 1.4,
+        "speed": 80,
+        "passive": {
+          "mpMax": 20,
+          "mpRegen": 1
+        },
+        "passiveLabel": "Shuna: +20 MP, +1 hồi MP/giây",
+        "unison": {
+          "name": "Thánh Quang Thanh Tẩy",
+          "color": "#ffc8e8"
+        }
+      },
+      "unnamedModelId": "shuna_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "shion": {
+      "name": "Shion",
+      "title": "Thư Ký Kiêm Cận Vệ",
+      "named": true,
+      "nameFlag": "contract_shion",
+      "modelId": "shion",
+      "portrait": "assets/portraits/shion.webp",
+      "color": "#7a4fb0",
+      "companion": {
+        "icon": "⚔",
+        "atk": 18,
+        "range": "melee",
+        "cd": 1.2,
+        "speed": 80,
+        "passive": {
+          "hpMax": 30
+        },
+        "passiveLabel": "Shion: +30 HP",
+        "unison": {
+          "name": "Cương Lực Trảm",
+          "color": "#b080ff"
+        }
+      },
+      "unnamedModelId": "shion_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "souei": {
+      "name": "Souei",
+      "title": "Ẩn Mật",
+      "named": true,
+      "nameFlag": "contract_souei",
+      "modelId": "souei",
+      "portrait": "assets/portraits/souei.webp",
+      "color": "#3b4a7a",
+      "companion": {
+        "icon": "🗡",
+        "atk": 13,
+        "range": "melee",
+        "cd": 0.7,
+        "speed": 100,
+        "passive": {
+          "crit": 0.08
+        },
+        "passiveLabel": "Souei: +8% chí mạng",
+        "unison": {
+          "name": "Ảnh Phân Thân Trảm",
+          "color": "#6a7aff"
+        }
+      },
+      "unnamedModelId": "souei_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "hakurou": {
+      "name": "Hakurou",
+      "title": "Kiếm Sư",
+      "named": true,
+      "nameFlag": "contract_hakurou",
+      "modelId": "hakurou",
+      "portrait": "assets/portraits/hakurou.webp",
+      "color": "#bfc4c8",
+      "companion": {
+        "icon": "🎋",
+        "atk": 15,
+        "range": "melee",
+        "cd": 0.9,
+        "speed": 90,
+        "passive": {
+          "crit": 0.05,
+          "atk": 2
+        },
+        "passiveLabel": "Hakurou: +5% chí mạng, +2 ATK",
+        "unison": {
+          "name": "Kiếm Vũ Trúc Diệp",
+          "color": "#c8f0c8"
+        }
+      },
+      "unnamedModelId": "hakurou_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "kurobe": {
+      "name": "Kurobe",
+      "title": "Thợ Rèn",
+      "named": true,
+      "nameFlag": "contract_kurobe",
+      "modelId": "kurobe",
+      "portrait": "assets/portraits/kurobe.webp",
+      "color": "#5a4636",
+      "unnamedModelId": "kurobe_ogre",
+      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+    },
+    "kaijin": {
+      "name": "Kaijin",
+      "title": "Thợ Rèn Người Lùn",
+      "named": true,
+      "modelId": "kaijin",
+      "portrait": "assets/portraits/kaijin.webp",
+      "color": "#9a6a3a"
+    },
+    "milim": {
+      "name": "Milim Nava",
+      "title": "Ma Vương Hủy Diệt",
+      "named": true,
+      "modelId": "milim",
+      "portrait": "assets/portraits/milim.webp",
+      "color": "#f07aa8",
+      "companion": {
+        "icon": "🌸",
+        "atk": 38,
+        "range": "melee",
+        "cd": 0.7,
+        "speed": 104,
+        "passive": {
+          "atk": 12
+        },
+        "passiveLabel": "Milim: +12 ATK",
+        "unison": {
+          "name": "Drago Nova",
+          "color": "#f07aa8"
+        }
+      }
+    },
+    "diablo": {
+      "name": "Diablo",
+      "title": "Ác Ma Nguyên Thủy",
+      "named": true,
+      "nameFlag": "contract_diablo",
+      "modelId": "diablo",
+      "portrait": "assets/portraits/diablo.webp",
+      "color": "#2a2030",
+      "companion": {
+        "icon": "😈",
+        "atk": 34,
+        "range": "ranged",
+        "cd": 1.0,
+        "speed": 96,
+        "projectile": "vfx_black_flame",
+        "passive": {
+          "atk": 10,
+          "crit": 0.08
+        },
+        "passiveLabel": "Diablo: +10 ATK, +8% chí mạng",
+        "unison": {
+          "name": "Thánh Ma Diệt Tuyệt",
+          "color": "#a01a3a"
+        }
+      }
+    },
+    "gazel": {
+      "name": "Gazel Dwargo",
+      "title": "Vua Người Lùn",
+      "named": true,
+      "modelId": "gazel_dwargo",
+      "portrait": "assets/portraits/gazel.webp",
+      "color": "#8a6a2a"
+    },
+    "vesta": {
+      "name": "Vesta",
+      "title": "Bộ Trưởng",
+      "named": true,
+      "modelId": "vesta",
+      "portrait": "assets/portraits/vesta.webp",
+      "color": "#6a6a8a"
+    },
+    "goblin_villager_1": {
+      "name": "Goblin Dân Làng",
+      "named": false,
+      "modelId": "hair_01_spiky_brown",
+      "portrait": null,
+      "color": "#6f8f4a"
+    },
+    "goblin_villager_2": {
+      "name": "Goblin Dân Làng",
+      "named": false,
+      "modelId": "hair_02_bob_black",
+      "portrait": null,
+      "color": "#6f8f4a"
+    },
+    "goblin_villager_3": {
+      "name": "Goblin Dân Làng",
+      "named": false,
+      "modelId": "hair_03_topknot_grey",
+      "portrait": null,
+      "color": "#6f8f4a"
+    },
+    "goblin_villager_4": {
+      "name": "Goblin Dân Làng",
+      "named": false,
+      "modelId": "hair_04_headband_red",
+      "portrait": null,
+      "color": "#6f8f4a"
+    },
+    "kabal": {
+      "name": "Kabal",
+      "title": "Mạo hiểm giả",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#8a6a4a"
+    },
+    "eren": {
+      "name": "Elen",
+      "title": "Mạo hiểm giả",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#6aa04a"
+    },
+    "gido": {
+      "name": "Gido",
+      "title": "Mạo hiểm giả",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#5a6a8a"
+    },
+    "garm": {
+      "name": "Garm",
+      "title": "Thợ Giáp",
+      "named": true,
+      "modelId": "garm",
+      "portrait": null,
+      "color": "#8a6a3a"
+    },
+    "mildo": {
+      "name": "Mildo",
+      "title": "Kiến Trúc Sư",
+      "named": true,
+      "modelId": "mildo",
+      "portrait": null,
+      "color": "#8a6a3a"
+    },
+    "dold": {
+      "name": "Dold",
+      "title": "Thợ Kim Hoàn",
+      "named": true,
+      "modelId": "dold",
+      "portrait": null,
+      "color": "#8a6a3a"
+    },
+    "gabiru": {
+      "name": "Gabiru",
+      "title": "Chiến Binh Thằn Lằn",
+      "named": true,
+      "modelId": "gabiru_named_purple",
+      "portrait": null,
+      "color": "#4a8a6a",
+      "unnamedModelId": "gabiru_unnamed_green",
+      "nameFlag": "gabiruEvolved",
+      "unnamedName": "Gabiru",
+      "_note": "Chưa tiến hoá: Lizardman xanh · sau Liên Minh (hạ Geld, cờ gabiruEvolved) → Dragonewt tím"
+    },
+    "treyni": {
+      "name": "Treyni",
+      "title": "Thụ Yêu Tinh Rừng Jura",
+      "named": false,
+      "modelId": "treyni",
+      "portrait": null,
+      "color": "#7ac87a"
+    },
+    "geld": {
+      "name": "Geld",
+      "title": "Thủ Hộ Orc",
+      "named": true,
+      "modelId": "geld_armored",
+      "portrait": null,
+      "color": "#8a6a3a",
+      "nameFlag": "contract_geld",
+      "companion": {
+        "icon": "🛡",
+        "atk": 20,
+        "range": "melee",
+        "cd": 1.3,
+        "speed": 74,
+        "passive": {
+          "def": 6,
+          "hpMax": 60
+        },
+        "passiveLabel": "Geld: +6 DEF, +60 HP",
+        "unison": {
+          "name": "Thiết Bích Bạo Thực",
+          "color": "#c8a060"
+        }
+      },
+      "unnamedModelId": "geld_unnamed",
+      "unnamedName": "Orc (chưa đặt tên)"
+    },
+    "hinata": {
+      "name": "Hinata Sakaguchi",
+      "title": "Thánh Kỵ Sĩ Trưởng",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#d8d8f0"
+    },
+    "razen": {
+      "name": "Razen",
+      "title": "Đại Pháp Sư Falmuth",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#5a4a9a"
+    },
+    "clayman": {
+      "name": "Clayman",
+      "title": "Ma Vương Rối",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#a04a8a"
+    },
+    "ramiris": {
+      "name": "Ramiris",
+      "title": "Ma Vương Tiểu Tiên",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#9ae0ff"
+    },
+    "zegion": {
+      "name": "Zegion",
+      "title": "Ma Trùng Chân Vương",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#2a6a5a"
+    },
+    "apito": {
+      "name": "Apito",
+      "title": "Nữ Hoàng Ong",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#f0c030"
+    },
+    "adalman": {
+      "name": "Adalman",
+      "title": "Tử Linh Thánh Giả",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#7a6aa8"
+    },
+    "kumara": {
+      "name": "Kumara",
+      "title": "Cửu Vĩ Hồ",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#ffb04a"
+    },
+    "beretta": {
+      "name": "Beretta",
+      "title": "Ma Khôi",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#a0a0b0"
+    },
+    "guy_crimson": {
+      "name": "Guy Crimson",
+      "title": "Ma Vương Hắc Ám",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#c8203a"
+    },
+    "luminous": {
+      "name": "Luminous Valentine",
+      "title": "Ma Vương Ma Cà Rồng",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#e8e0ff"
+    },
+    "leon": {
+      "name": "Leon Cromwell",
+      "title": "Ma Vương Bạch Kim",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#f0e0a0"
+    },
+    "dagruel": {
+      "name": "Dagruel",
+      "title": "Ma Vương Cự Nhân",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#8a5a2a"
+    },
+    "dino": {
+      "name": "Dino",
+      "title": "Ma Vương Đọa Thiên Sứ",
+      "named": false,
+      "modelId": null,
+      "portrait": null,
+      "color": "#7a8ab0"
+    },
+    "phobio": {
+      "name": "Phobio",
+      "title": "Thú Nhân Báo — kẻ bị Charybdis chiếm xác",
+      "named": false,
+      "modelId": "phobio",
+      "portrait": null,
+      "color": "#c8a040"
+    },
+    "tear": {
+      "name": "Tear",
+      "title": "Hội Hề Hoan Lạc (Moderate Harlequin Alliance)",
+      "named": false,
+      "modelId": "tear",
+      "portrait": null,
+      "color": "#7ab0ff"
+    },
+    "footman": {
+      "name": "Footman",
+      "title": "Hội Hề Hoan Lạc (Moderate Harlequin Alliance)",
+      "named": false,
+      "modelId": "footman",
+      "portrait": null,
+      "color": "#ff7a5a"
+    }
+  }
+}

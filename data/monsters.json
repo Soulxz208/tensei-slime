@@ -1,0 +1,1880 @@
+{
+  "_schema": {
+    "kind": "normal | elite | boss | dragon — quyết định kích thước chuẩn (32 / 32 / 48 / 64)",
+    "spriteId": "ID trong AssetRegistry. Chưa có ảnh thật → tự vẽ Greybox theo spriteSize + greyboxColor",
+    "stats": "hp, atk, def, spd (ô/giây ở tốc độ chuẩn)",
+    "ai": "melee (cận chiến lao tới) | ranged (giữ khoảng cách, bắn đạn) | charger (đột kích: vạch đỏ cảnh báo rồi lao thẳng) | boss (chuỗi chiêu có vùng cảnh báo đỏ Telegraph 0.8s) | story_npc — xem js/systems/EnemyAI.js",
+    "absorb": "Kỹ năng thôn phệ (Predator) nhận được + tỉ lệ",
+    "patterns": "Boss: danh sách chiêu xoay vòng (charge=Húc/Lao thẳng · quake=Đập đất quanh Boss · slam=vòng dưới chân người chơi · triple=3 vòng · nova=vòng lớn quanh Boss · fire_ring=vành lửa). phase2: { at: tỉ lệ HP, patterns, clones, announce, speed }",
+    "invulnerable": "true → không nhận sát thương (Milim, Hinata: màn sinh tồn / thoát hiểm)",
+    "satellites": "Boss sinh vệ tinh khi xuất hiện; khi còn vệ tinh: kỹ năng bị PHẢN, cận chiến chỉ gây 10% (Charybdis)",
+    "feast": "Chiêu 'feast': Boss hút xác quái gần đó để hồi máu (Geld)",
+    "raid": "true → Boss của Đột Kích Bát Tinh (OCTAGRAM_RAID)",
+    "vfxChar": "Bước 8.5: bộ HD Anime VFX của Boss (slash_<id> đòn thường/slam/triple, ult_<id> nova/quake/fire_ring)"
+  },
+  "version": 1,
+  "entries": {
+    "black_spider": {
+      "name": "Nhện Đen",
+      "kind": "normal",
+      "spriteId": "black_spider",
+      "spriteSize": 32,
+      "chapter": 1,
+      "stats": {
+        "hp": 40,
+        "atk": 6,
+        "def": 2,
+        "spd": 1.1
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 12,
+        "gold": [
+          2,
+          6
+        ],
+        "magicules": 5
+      },
+      "absorb": {
+        "skill": "steel_thread",
+        "chance": 0.35
+      },
+      "drops": [
+        {
+          "item": "spider_silk",
+          "chance": 0.4
+        }
+      ],
+      "projectileColor": "#e8e8f0"
+    },
+    "black_serpent": {
+      "name": "Rắn Độc Đen",
+      "kind": "normal",
+      "spriteId": "black_serpent",
+      "spriteSize": 32,
+      "chapter": 1,
+      "stats": {
+        "hp": 55,
+        "atk": 8,
+        "def": 3,
+        "spd": 0.9
+      },
+      "ai": "melee",
+      "rewards": {
+        "exp": 16,
+        "gold": [
+          3,
+          8
+        ],
+        "magicules": 7
+      },
+      "absorb": {
+        "skill": "poison_breath",
+        "chance": 0.3
+      },
+      "drops": [
+        {
+          "item": "serpent_fang",
+          "chance": 0.35
+        }
+      ]
+    },
+    "evil_centipede": {
+      "name": "Rết Khổng Lồ",
+      "kind": "normal",
+      "spriteId": "evil_centipede",
+      "spriteSize": 32,
+      "chapter": 1,
+      "stats": {
+        "hp": 65,
+        "atk": 9,
+        "def": 4,
+        "spd": 1.0
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 20,
+        "gold": [
+          4,
+          9
+        ],
+        "magicules": 8
+      },
+      "absorb": {
+        "skill": "paralyzing_breath",
+        "chance": 0.3
+      },
+      "drops": [
+        {
+          "item": "centipede_shell",
+          "chance": 0.3
+        }
+      ]
+    },
+    "giant_ant": {
+      "name": "Kiến Khổng Lồ",
+      "kind": "normal",
+      "spriteId": "giant_ant",
+      "spriteSize": 32,
+      "chapter": 2,
+      "stats": {
+        "hp": 80,
+        "atk": 10,
+        "def": 7,
+        "spd": 0.8
+      },
+      "ai": "melee",
+      "rewards": {
+        "exp": 26,
+        "gold": [
+          5,
+          11
+        ],
+        "magicules": 9
+      },
+      "absorb": {
+        "skill": "hard_shell",
+        "chance": 0.3
+      },
+      "drops": [
+        {
+          "item": "ant_carapace",
+          "chance": 0.35
+        }
+      ]
+    },
+    "magic_bat": {
+      "name": "Dơi Ma Tố",
+      "kind": "normal",
+      "spriteId": "magic_bat",
+      "spriteSize": 32,
+      "chapter": 2,
+      "stats": {
+        "hp": 45,
+        "atk": 9,
+        "def": 2,
+        "spd": 1.6
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 22,
+        "gold": [
+          4,
+          10
+        ],
+        "magicules": 10
+      },
+      "absorb": {
+        "skill": "ultrasonic_wave",
+        "chance": 0.3
+      },
+      "drops": [
+        {
+          "item": "magic_crystal_shard",
+          "chance": 0.25
+        }
+      ]
+    },
+    "lesser_fire_spirit": {
+      "name": "Tinh Linh Lửa Nhỏ",
+      "kind": "normal",
+      "spriteId": "lesser_fire_spirit",
+      "spriteSize": 32,
+      "chapter": 2,
+      "stats": {
+        "hp": 50,
+        "atk": 12,
+        "def": 3,
+        "spd": 1.2
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 28,
+        "gold": [
+          6,
+          12
+        ],
+        "magicules": 14
+      },
+      "absorb": {
+        "skill": "flame_manipulation",
+        "chance": 0.25
+      },
+      "drops": [
+        {
+          "item": "fire_essence",
+          "chance": 0.3
+        }
+      ],
+      "projectileColor": "#ff8a3a"
+    },
+    "direwolf": {
+      "name": "Sói Nha Lang",
+      "kind": "normal",
+      "spriteId": "direwolf",
+      "spriteSize": 32,
+      "chapter": 1,
+      "stats": {
+        "hp": 70,
+        "atk": 11,
+        "def": 3,
+        "spd": 1.7
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 24,
+        "gold": [
+          5,
+          10
+        ],
+        "magicules": 10
+      },
+      "absorb": {
+        "skill": "super_smell",
+        "chance": 0.3
+      },
+      "drops": [
+        {
+          "item": "wolf_fang",
+          "chance": 0.4
+        }
+      ]
+    },
+    "tempest_serpent": {
+      "name": "Rắn Bão Tố",
+      "kind": "boss",
+      "spriteId": "tempest_serpent",
+      "spriteSize": 48,
+      "greyboxColor": "#3c7a5a",
+      "chapter": 1,
+      "stats": {
+        "hp": 600,
+        "atk": 22,
+        "def": 8,
+        "spd": 1.0
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 250,
+        "gold": [
+          80,
+          120
+        ],
+        "magicules": 120
+      },
+      "absorb": {
+        "skill": "heat_sense",
+        "chance": 1.0
+      },
+      "drops": [
+        {
+          "item": "storm_scale",
+          "chance": 1.0
+        }
+      ],
+      "projectileColor": "#7ae0a0",
+      "patterns": [
+        "slam",
+        "charge",
+        "triple",
+        "nova"
+      ]
+    },
+    "direwolf_leader": {
+      "name": "Thủ Lĩnh Sói Nha Lang",
+      "kind": "boss",
+      "spriteId": "ranga",
+      "spriteSize": 48,
+      "greyboxColor": "#4a4f6a",
+      "_note": "Dùng sprite Ranga (Thủ Lĩnh Nha Lang) 32×32 phóng lên khung Boss 48×48",
+      "chapter": 1,
+      "stats": {
+        "hp": 900,
+        "atk": 28,
+        "def": 10,
+        "spd": 1.8
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 400,
+        "gold": [
+          120,
+          180
+        ],
+        "magicules": 200
+      },
+      "absorb": {
+        "skill": "shadow_motion",
+        "chance": 1.0
+      },
+      "drops": [
+        {
+          "item": "leader_mane",
+          "chance": 1.0
+        }
+      ],
+      "projectileColor": "#a080ff",
+      "patterns": [
+        "charge",
+        "slam",
+        "triple",
+        "nova"
+      ],
+      "vfxChar": "ranga"
+    },
+    "labyrinth_guardian": {
+      "name": "Hộ Vệ Mê Cung",
+      "kind": "boss",
+      "spriteId": "labyrinth_guardian",
+      "spriteSize": 48,
+      "greyboxColor": "#6a3c8a",
+      "chapter": 8,
+      "stats": {
+        "hp": 5000,
+        "atk": 90,
+        "def": 40,
+        "spd": 1.4
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 5000,
+        "gold": [
+          1000,
+          1500
+        ],
+        "magicules": 2000
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#d080ff",
+      "patterns": [
+        "slam",
+        "charge",
+        "triple",
+        "nova"
+      ]
+    },
+    "veldora_dragon": {
+      "name": "Bạo Phong Long Veldora",
+      "kind": "dragon",
+      "spriteId": "veldora_dragon",
+      "spriteSize": 64,
+      "chapter": 1,
+      "stats": {
+        "hp": 999999,
+        "atk": 999,
+        "def": 999,
+        "spd": 0
+      },
+      "ai": "story_npc",
+      "rewards": {
+        "exp": 0,
+        "gold": [
+          0,
+          0
+        ],
+        "magicules": 0
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "armorsaurus_king": {
+      "name": "Armorsaurus Vương",
+      "kind": "boss",
+      "spriteId": "armorsaurus_king",
+      "spriteSize": 48,
+      "greyboxColor": "#6a7a4a",
+      "chapter": 1,
+      "stats": {
+        "hp": 700,
+        "atk": 16,
+        "def": 9,
+        "spd": 0.9
+      },
+      "ai": "boss",
+      "patterns": [
+        "charge",
+        "quake"
+      ],
+      "patternNames": {
+        "charge": "Húc Thẳng",
+        "quake": "Đập Đất"
+      },
+      "rewards": {
+        "exp": 260,
+        "gold": [
+          80,
+          120
+        ],
+        "magicules": 90
+      },
+      "absorb": {
+        "skill": "iron_body",
+        "chance": 1.0
+      },
+      "drops": [
+        {
+          "item": "storm_scale",
+          "chance": 0.5
+        }
+      ]
+    },
+    "ifrit": {
+      "name": "Tinh Linh Lửa Ifrit",
+      "kind": "boss",
+      "spriteId": "lesser_fire_spirit",
+      "spriteSize": 48,
+      "greyboxColor": "#ff6a2a",
+      "chapter": 2,
+      "_note": "Dùng sprite Tinh Linh Lửa nhỏ phóng lên khung Boss 48×48",
+      "stats": {
+        "hp": 2200,
+        "atk": 30,
+        "def": 8,
+        "spd": 1.1
+      },
+      "ai": "boss",
+      "projectileColor": "#ff7a2a",
+      "patterns": [
+        "fire_ring",
+        "slam",
+        "fire_ring",
+        "triple"
+      ],
+      "patternNames": {
+        "fire_ring": "Vòng Lửa",
+        "slam": "Hoả Cầu",
+        "triple": "Mưa Lửa",
+        "nova": "Bộc Viêm"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "nova",
+          "fire_ring",
+          "triple",
+          "slam"
+        ],
+        "clones": {
+          "monster": "ifrit_clone",
+          "count": 3
+        },
+        "announce": "Phân Thân Hỏa Ngục!",
+        "speed": 1.35
+      },
+      "rewards": {
+        "exp": 900,
+        "gold": [
+          200,
+          300
+        ],
+        "magicules": 300
+      },
+      "absorb": {
+        "skill": "flame_manipulation",
+        "chance": 1.0
+      },
+      "drops": [
+        {
+          "item": "fire_essence",
+          "chance": 1.0
+        }
+      ],
+      "vfxChar": "shizue"
+    },
+    "ifrit_clone": {
+      "name": "Phân Thân Hỏa Ngục",
+      "kind": "normal",
+      "spriteId": "lesser_fire_spirit",
+      "spriteSize": 32,
+      "chapter": 2,
+      "stats": {
+        "hp": 140,
+        "atk": 18,
+        "def": 2,
+        "spd": 0.8
+      },
+      "ai": "clone",
+      "projectileColor": "#ff5a1a",
+      "rewards": {
+        "exp": 20,
+        "gold": [
+          0,
+          2
+        ],
+        "magicules": 8
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "orc_soldier": {
+      "name": "Lính Orc",
+      "kind": "normal",
+      "spriteId": "orc_soldier",
+      "spriteSize": 32,
+      "greyboxColor": "#5a7a3a",
+      "stats": {
+        "hp": 90,
+        "atk": 12,
+        "def": 4,
+        "spd": 0.95
+      },
+      "ai": "melee",
+      "rewards": {
+        "exp": 30,
+        "gold": [
+          6,
+          12
+        ],
+        "magicules": 10
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "high_orc": {
+      "name": "Orc Thượng Đẳng",
+      "kind": "elite",
+      "spriteId": "orc_knight",
+      "spriteSize": 48,
+      "greyboxColor": "#3a5a2a",
+      "stats": {
+        "hp": 160,
+        "atk": 16,
+        "def": 7,
+        "spd": 0.9
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 50,
+        "gold": [
+          10,
+          18
+        ],
+        "magicules": 16
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "orc_shaman": {
+      "name": "Pháp Sư Orc",
+      "kind": "normal",
+      "spriteId": "orc_soldier",
+      "spriteSize": 32,
+      "greyboxColor": "#6a8a4a",
+      "stats": {
+        "hp": 70,
+        "atk": 14,
+        "def": 3,
+        "spd": 0.9
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 34,
+        "gold": [
+          6,
+          12
+        ],
+        "magicules": 12
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#9ae05a",
+      "_note": "Chưa có sprite riêng — tạm dùng Lính Orc (đạn phép xanh lá)"
+    },
+    "ogre_prince": {
+      "name": "Thủ Lĩnh Đại Quỷ (Benimaru)",
+      "kind": "boss",
+      "spriteId": "benimaru_ogre",
+      "spriteSize": 48,
+      "greyboxColor": "#c8423a",
+      "stats": {
+        "hp": 900,
+        "atk": 22,
+        "def": 8,
+        "spd": 1.1
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 400,
+        "gold": [
+          120,
+          180
+        ],
+        "magicules": 120
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "charge",
+        "slam",
+        "triple"
+      ],
+      "patternNames": {
+        "charge": "Hắc Viêm Lao",
+        "slam": "Hỏa Trảm",
+        "triple": "Liên Hoàn Hỏa"
+      },
+      "vfxChar": "benimaru"
+    },
+    "orc_disaster_geld": {
+      "name": "Orc Disaster Geld",
+      "kind": "boss",
+      "spriteId": "orc_disaster",
+      "spriteSize": 64,
+      "greyboxColor": "#6a4a2a",
+      "stats": {
+        "hp": 2600,
+        "atk": 34,
+        "def": 12,
+        "spd": 0.85
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 1600,
+        "gold": [
+          400,
+          600
+        ],
+        "magicules": 500
+      },
+      "absorb": {
+        "skill": "gluttony",
+        "chance": 1.0
+      },
+      "drops": [],
+      "patterns": [
+        "slam",
+        "feast",
+        "quake",
+        "feast"
+      ],
+      "patternNames": {
+        "slam": "Rìu Đói Khát",
+        "feast": "Hút Xác",
+        "quake": "Đại Địa Chấn"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "feast",
+          "quake",
+          "triple",
+          "feast"
+        ],
+        "clones": {
+          "monster": "orc_soldier",
+          "count": 4
+        },
+        "announce": "Bạo Thực đói khát — gọi quân Orc làm thức ăn!",
+        "speed": 1.25
+      },
+      "vfxChar": "geld"
+    },
+    "milim_trial": {
+      "name": "Ma Vương Milim Nava",
+      "kind": "boss",
+      "spriteId": "milim",
+      "spriteSize": 48,
+      "greyboxColor": "#f07aa8",
+      "stats": {
+        "hp": 999999,
+        "atk": 28,
+        "def": 0,
+        "spd": 1.3
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 0,
+        "gold": [
+          0,
+          0
+        ],
+        "magicules": 0
+      },
+      "absorb": null,
+      "drops": [],
+      "invulnerable": true,
+      "patterns": [
+        "triple",
+        "nova",
+        "slam",
+        "charge"
+      ],
+      "patternNames": {
+        "triple": "Long Tinh Bạo",
+        "nova": "Drago Nova",
+        "slam": "Nắm Đấm Ma Vương",
+        "charge": "Lao Thẳng"
+      },
+      "vfxChar": "milim"
+    },
+    "charybdis": {
+      "name": "Bạo Phong Charybdis",
+      "kind": "boss",
+      "spriteId": "charybdis",
+      "spriteSize": 64,
+      "greyboxColor": "#3a4a6a",
+      "stats": {
+        "hp": 3600,
+        "atk": 44,
+        "def": 14,
+        "spd": 0.6
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2600,
+        "gold": [
+          700,
+          900
+        ],
+        "magicules": 900
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "nova",
+        "triple",
+        "fire_ring",
+        "slam"
+      ],
+      "patternNames": {
+        "nova": "Bão Áp Suất",
+        "triple": "Mưa Vảy",
+        "fire_ring": "Vòng Xoáy Bão",
+        "slam": "Đâm Vây"
+      },
+      "satellites": {
+        "monster": "megalodon",
+        "count": 4
+      },
+      "shieldText": "Khiên phản phép (còn Megalodon)"
+    },
+    "megalodon": {
+      "name": "Megalodon (vệ tinh)",
+      "kind": "normal",
+      "spriteId": "megalodon",
+      "spriteSize": 48,
+      "greyboxColor": "#4a6a8a",
+      "stats": {
+        "hp": 260,
+        "atk": 24,
+        "def": 5,
+        "spd": 1.2
+      },
+      "ai": "orbit",
+      "rewards": {
+        "exp": 120,
+        "gold": [
+          10,
+          20
+        ],
+        "magicules": 40
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#7ab0ff"
+    },
+    "hinata": {
+      "name": "Hinata Sakaguchi",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#e8e8f8",
+      "stats": {
+        "hp": 999999,
+        "atk": 36,
+        "def": 0,
+        "spd": 1.5
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 0,
+        "gold": [
+          0,
+          0
+        ],
+        "magicules": 0
+      },
+      "absorb": null,
+      "drops": [],
+      "invulnerable": true,
+      "patterns": [
+        "charge",
+        "slam",
+        "triple"
+      ],
+      "patternNames": {
+        "charge": "Thánh Kiếm Đột",
+        "slam": "Thánh Hồn Trảm",
+        "triple": "Disintegration"
+      }
+    },
+    "falmuth_soldier": {
+      "name": "Binh Sĩ Falmuth",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#8a8a9a",
+      "stats": {
+        "hp": 160,
+        "atk": 30,
+        "def": 10,
+        "spd": 1.0
+      },
+      "ai": "melee",
+      "rewards": {
+        "exp": 90,
+        "gold": [
+          20,
+          30
+        ],
+        "magicules": 30
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "falmuth_knight": {
+      "name": "Hiệp Sĩ Falmuth",
+      "kind": "elite",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#b8b8c8",
+      "stats": {
+        "hp": 260,
+        "atk": 34,
+        "def": 14,
+        "spd": 1.1
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 140,
+        "gold": [
+          30,
+          45
+        ],
+        "magicules": 45
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "falmuth_mage": {
+      "name": "Pháp Sư Hoàng Gia",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#6a5aa8",
+      "stats": {
+        "hp": 140,
+        "atk": 32,
+        "def": 6,
+        "spd": 0.9
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 110,
+        "gold": [
+          25,
+          35
+        ],
+        "magicules": 40
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#c8a0ff"
+    },
+    "razen": {
+      "name": "Đại Pháp Sư Razen",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#5a4a9a",
+      "stats": {
+        "hp": 4000,
+        "atk": 44,
+        "def": 16,
+        "spd": 1.0
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 4200,
+        "gold": [
+          1200,
+          1500
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#c8a0ff",
+      "patterns": [
+        "triple",
+        "fire_ring",
+        "slam",
+        "nova"
+      ],
+      "patternNames": {
+        "triple": "Thánh Quang Đạn",
+        "fire_ring": "Kết Giới Tịnh Hóa",
+        "slam": "Nguyên Tố Cầu",
+        "nova": "Bộc Liệt Ma Pháp"
+      },
+      "phase2": {
+        "at": 0.4,
+        "patterns": [
+          "nova",
+          "triple",
+          "fire_ring"
+        ],
+        "clones": {
+          "monster": "falmuth_mage",
+          "count": 3
+        },
+        "announce": "Razen chiếm xác — triệu hồi pháp sư hộ vệ!",
+        "speed": 1.3
+      }
+    },
+    "clayman_puppet": {
+      "name": "Con Rối Clayman",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#8a5a7a",
+      "stats": {
+        "hp": 200,
+        "atk": 36,
+        "def": 12,
+        "spd": 1.1
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 150,
+        "gold": [
+          30,
+          50
+        ],
+        "magicules": 60
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "demon_marionette": {
+      "name": "Rối Ma Ám",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#6a3a5a",
+      "stats": {
+        "hp": 170,
+        "atk": 38,
+        "def": 8,
+        "spd": 1.0
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 160,
+        "gold": [
+          30,
+          50
+        ],
+        "magicules": 60
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#ff7ad0"
+    },
+    "clayman": {
+      "name": "Clayman Thức Tỉnh",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#a04a8a",
+      "stats": {
+        "hp": 5000,
+        "atk": 48,
+        "def": 20,
+        "spd": 1.1
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 8000,
+        "gold": [
+          2000,
+          2600
+        ],
+        "magicules": 3000
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#ff7ad0",
+      "patterns": [
+        "slam",
+        "triple",
+        "charge",
+        "nova"
+      ],
+      "patternNames": {
+        "slam": "Dây Rối Ám",
+        "triple": "Vũ Điệu Rối",
+        "charge": "Mặt Nạ Cười",
+        "nova": "Ma Lực Bạo Phát"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "fire_ring",
+          "nova",
+          "triple",
+          "charge"
+        ],
+        "clones": {
+          "monster": "clayman_puppet",
+          "count": 4
+        },
+        "announce": "Clayman Thức Tỉnh — Ngũ Ngón Rối Hỗn Mang!",
+        "speed": 1.4
+      }
+    },
+    "undead_knight": {
+      "name": "Kỵ Sĩ Tử Linh",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#6a7a8a",
+      "stats": {
+        "hp": 220,
+        "atk": 34,
+        "def": 10,
+        "spd": 1.0
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 120,
+        "gold": [
+          20,
+          30
+        ],
+        "magicules": 40
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "apito_bee": {
+      "name": "Ong Chiến Binh",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#e0c040",
+      "stats": {
+        "hp": 120,
+        "atk": 30,
+        "def": 4,
+        "spd": 1.5
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 80,
+        "gold": [
+          10,
+          20
+        ],
+        "magicules": 30
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#ffe060"
+    },
+    "raid_vampire": {
+      "name": "Ma Cà Rồng Quý Tộc",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#8a2a4a",
+      "stats": {
+        "hp": 200,
+        "atk": 40,
+        "def": 8,
+        "spd": 1.2
+      },
+      "ai": "ranged",
+      "rewards": {
+        "exp": 100,
+        "gold": [
+          20,
+          30
+        ],
+        "magicules": 40
+      },
+      "absorb": null,
+      "drops": [],
+      "projectileColor": "#ff4a7a"
+    },
+    "ice_doll": {
+      "name": "Búp Bê Băng",
+      "kind": "normal",
+      "spriteId": null,
+      "spriteSize": 32,
+      "greyboxColor": "#9ad0ff",
+      "stats": {
+        "hp": 200,
+        "atk": 40,
+        "def": 10,
+        "spd": 1.1
+      },
+      "ai": "charger",
+      "rewards": {
+        "exp": 100,
+        "gold": [
+          20,
+          30
+        ],
+        "magicules": 40
+      },
+      "absorb": null,
+      "drops": []
+    },
+    "kumara": {
+      "name": "Cửu Vĩ Kumara",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#ffb04a",
+      "stats": {
+        "hp": 2200,
+        "atk": 30,
+        "def": 10,
+        "spd": 1.3
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "triple",
+        "fire_ring",
+        "nova"
+      ],
+      "patternNames": {
+        "triple": "Hồ Hỏa Tam Liên",
+        "fire_ring": "Cửu Vĩ Hỏa Luân",
+        "nova": "Yêu Hồ Bạo"
+      },
+      "projectileColor": "#ffb04a"
+    },
+    "labyrinth_geld": {
+      "name": "Thủ Hộ Geld",
+      "kind": "boss",
+      "spriteId": "geld_armored",
+      "spriteSize": 48,
+      "greyboxColor": "#8a6a3a",
+      "stats": {
+        "hp": 3000,
+        "atk": 32,
+        "def": 22,
+        "spd": 0.8
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "slam",
+        "quake",
+        "charge"
+      ],
+      "patternNames": {
+        "slam": "Rìu Thủ Hộ",
+        "quake": "Thiết Bích Địa Chấn",
+        "charge": "Xung Phong Orc"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "quake",
+          "slam",
+          "quake",
+          "charge"
+        ],
+        "clones": {
+          "monster": "orc_soldier",
+          "count": 4
+        },
+        "announce": "Bạo Thực Thủ Hộ — Thiết Bích bất động!",
+        "speed": 1.2
+      },
+      "vfxChar": "geld"
+    },
+    "gozuru": {
+      "name": "Ngưu Đầu Gozuru",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#7a3a2a",
+      "stats": {
+        "hp": 2600,
+        "atk": 40,
+        "def": 14,
+        "spd": 1.1
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "charge",
+        "slam",
+        "quake"
+      ],
+      "patternNames": {
+        "charge": "Ngưu Ma Xung",
+        "slam": "Đại Phủ",
+        "quake": "Chấn Địa"
+      }
+    },
+    "labyrinth_gabiru": {
+      "name": "Long Nhân Gabiru",
+      "kind": "boss",
+      "spriteId": "gabiru_named_purple",
+      "spriteSize": 48,
+      "greyboxColor": "#3a8a6a",
+      "stats": {
+        "hp": 2800,
+        "atk": 38,
+        "def": 12,
+        "spd": 1.3
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "triple",
+        "charge",
+        "nova"
+      ],
+      "patternNames": {
+        "triple": "Thủy Thương Liên Kích",
+        "charge": "Vortex Spear",
+        "nova": "Long Nhân Bạo Thủy"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "charge",
+          "triple",
+          "nova",
+          "charge"
+        ],
+        "announce": "Gabiru: \"Ta, Gabiru vĩ đại, chưa thua đâu!\"",
+        "speed": 1.3
+      },
+      "projectileColor": "#5ad0ff",
+      "vfxChar": "gabiru"
+    },
+    "adalman": {
+      "name": "Tử Linh Adalman",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#7a6aa8",
+      "stats": {
+        "hp": 3000,
+        "atk": 42,
+        "def": 12,
+        "spd": 0.9
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "fire_ring",
+        "nova",
+        "triple"
+      ],
+      "patternNames": {
+        "fire_ring": "Thánh Hỏa Tịnh Hóa",
+        "nova": "Tử Linh Bạo",
+        "triple": "Thánh Quang Hắc Ám"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "nova",
+          "fire_ring",
+          "triple"
+        ],
+        "clones": {
+          "monster": "undead_knight",
+          "count": 3
+        },
+        "announce": "Adalman triệu hồi Kỵ Sĩ Tử Linh!",
+        "speed": 1.25
+      },
+      "projectileColor": "#c0a0ff"
+    },
+    "mezuru": {
+      "name": "Mã Đầu Mezuru",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#4a3a7a",
+      "stats": {
+        "hp": 3000,
+        "atk": 46,
+        "def": 14,
+        "spd": 1.4
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "charge",
+        "triple",
+        "slam"
+      ],
+      "patternNames": {
+        "charge": "Mã Ma Xung",
+        "triple": "Thương Liên Hoàn",
+        "slam": "Đạp Đất"
+      }
+    },
+    "apito": {
+      "name": "Nữ Hoàng Ong Apito",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#f0c030",
+      "stats": {
+        "hp": 3000,
+        "atk": 48,
+        "def": 10,
+        "spd": 1.7
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "triple",
+        "charge",
+        "nova"
+      ],
+      "patternNames": {
+        "triple": "Kim Châm Liên Xạ",
+        "charge": "Ong Chúa Đột Kích",
+        "nova": "Độc Phấn"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "triple",
+          "charge",
+          "triple",
+          "nova"
+        ],
+        "clones": {
+          "monster": "apito_bee",
+          "count": 5
+        },
+        "announce": "Apito gọi đàn Ong Chiến Binh!",
+        "speed": 1.4
+      },
+      "projectileColor": "#ffe060"
+    },
+    "zegion": {
+      "name": "Zegion — Ma Trùng Chân Vương",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#2a6a5a",
+      "stats": {
+        "hp": 3800,
+        "atk": 56,
+        "def": 20,
+        "spd": 1.6
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "slam",
+        "charge",
+        "nova",
+        "fire_ring"
+      ],
+      "patternNames": {
+        "slam": "Thứ Nguyên Trảm",
+        "charge": "Ma Trùng Thuấn Bộ",
+        "nova": "Mộng Ảo Chi Vương",
+        "fire_ring": "Ngục Giới Chi Môn"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "fire_ring",
+          "charge",
+          "nova",
+          "slam",
+          "charge"
+        ],
+        "announce": "Zegion giải phóng \"Mộng Ảo Chi Vương (Mephisto)\"!",
+        "speed": 1.5
+      }
+    },
+    "beretta": {
+      "name": "Ma Khôi Beretta",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#a0a0b0",
+      "stats": {
+        "hp": 3600,
+        "atk": 54,
+        "def": 24,
+        "spd": 1.0
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "charge",
+        "slam",
+        "nova"
+      ],
+      "patternNames": {
+        "charge": "Thánh Ma Song Thể",
+        "slam": "Ma Khôi Quyền",
+        "nova": "Hỗn Độn Bạo"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "nova",
+          "charge",
+          "slam",
+          "nova"
+        ],
+        "clones": {
+          "monster": "undead_knight",
+          "count": 4
+        },
+        "announce": "Beretta kích hoạt Thánh Ma Song Thể!",
+        "speed": 1.35
+      }
+    },
+    "veldora_tempest": {
+      "name": "Bạo Phong Long Veldora",
+      "kind": "boss",
+      "spriteId": "veldora_dragon",
+      "spriteSize": 64,
+      "greyboxColor": "#d9b13b",
+      "stats": {
+        "hp": 5200,
+        "atk": 62,
+        "def": 24,
+        "spd": 1.0
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 3000,
+        "gold": [
+          800,
+          1200
+        ],
+        "magicules": 1500
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "nova",
+        "fire_ring",
+        "triple",
+        "quake"
+      ],
+      "patternNames": {
+        "nova": "Bạo Phong Long Hống",
+        "fire_ring": "Bão Tố Hắc Lôi",
+        "triple": "Phong Long Trảo",
+        "quake": "Chân Long Uy Áp"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "quake",
+          "fire_ring",
+          "nova",
+          "triple",
+          "nova"
+        ],
+        "announce": "KUHAHAHA! Đây mới là sức mạnh thật của Chân Long!",
+        "speed": 1.5
+      },
+      "projectileColor": "#ffe08a",
+      "vfxChar": "veldora"
+    },
+    "raid_milim": {
+      "name": "Ma Vương Milim Nava",
+      "kind": "boss",
+      "spriteId": "milim",
+      "spriteSize": 48,
+      "greyboxColor": "#f07aa8",
+      "stats": {
+        "hp": 2400,
+        "atk": 46,
+        "def": 10,
+        "spd": 1.5
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "triple",
+        "charge",
+        "nova",
+        "slam"
+      ],
+      "patternNames": {
+        "triple": "Long Tinh Bạo",
+        "charge": "Lao Thẳng",
+        "nova": "Drago Nova",
+        "slam": "Nắm Đấm Ma Vương"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "nova",
+          "charge",
+          "triple",
+          "nova"
+        ],
+        "announce": "Milim: \"Wahaha! Nghiêm túc nào!\" — Drago Nova toàn lực!",
+        "speed": 1.45
+      },
+      "raid": true,
+      "projectileColor": "#ff8ad0",
+      "vfxChar": "milim"
+    },
+    "guy_crimson": {
+      "name": "Ma Vương Guy Crimson",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#c8203a",
+      "stats": {
+        "hp": 3000,
+        "atk": 54,
+        "def": 18,
+        "spd": 1.3
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "fire_ring",
+        "nova",
+        "triple",
+        "slam"
+      ],
+      "patternNames": {
+        "fire_ring": "Ice Age",
+        "nova": "Hắc Ám Bạo Phát",
+        "triple": "Băng Thương",
+        "slam": "Ma Vương Trảm"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "fire_ring",
+          "nova",
+          "fire_ring",
+          "triple"
+        ],
+        "clones": {
+          "monster": "ice_doll",
+          "count": 3
+        },
+        "announce": "Guy Crimson: \"Ngươi khiến ta hứng thú rồi đấy.\" — Ice Age!",
+        "speed": 1.4
+      },
+      "raid": true,
+      "projectileColor": "#8ad0ff"
+    },
+    "luminous": {
+      "name": "Ma Vương Luminous Valentine",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#e8e0ff",
+      "stats": {
+        "hp": 2600,
+        "atk": 50,
+        "def": 12,
+        "spd": 1.2
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "nova",
+        "triple",
+        "fire_ring"
+      ],
+      "patternNames": {
+        "nova": "Thánh Hắc Thập Tự",
+        "triple": "Huyết Thương",
+        "fire_ring": "Vòng Tử Vong"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "triple",
+          "nova",
+          "fire_ring",
+          "triple"
+        ],
+        "clones": {
+          "monster": "raid_vampire",
+          "count": 3
+        },
+        "announce": "Luminous triệu hồi quý tộc Ma Cà Rồng!",
+        "speed": 1.3
+      },
+      "raid": true,
+      "projectileColor": "#ff4a7a"
+    },
+    "leon": {
+      "name": "Ma Vương Leon Cromwell",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#f0e0a0",
+      "stats": {
+        "hp": 2800,
+        "atk": 52,
+        "def": 16,
+        "spd": 1.6
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "charge",
+        "triple",
+        "slam"
+      ],
+      "patternNames": {
+        "charge": "Bạch Kim Kiếm Đột",
+        "triple": "Thánh Quang Tam Liên",
+        "slam": "Bạch Kim Trảm"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "charge",
+          "charge",
+          "triple",
+          "slam"
+        ],
+        "announce": "Leon: \"Ta sẽ không nương tay.\" — Bạch Kim Kiếm Sĩ thức tỉnh!",
+        "speed": 1.55
+      },
+      "raid": true,
+      "projectileColor": "#fff0a0"
+    },
+    "dagruel": {
+      "name": "Ma Vương Dagruel",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 64,
+      "greyboxColor": "#8a5a2a",
+      "stats": {
+        "hp": 4000,
+        "atk": 58,
+        "def": 24,
+        "spd": 0.8
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "quake",
+        "slam",
+        "charge"
+      ],
+      "patternNames": {
+        "quake": "Đại Địa Chấn Thiên",
+        "slam": "Cự Nhân Quyền",
+        "charge": "Cự Nhân Xung"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "quake",
+          "quake",
+          "slam",
+          "charge"
+        ],
+        "announce": "Dagruel nổi giận — mặt đất rung chuyển!",
+        "speed": 1.3
+      },
+      "raid": true
+    },
+    "dino": {
+      "name": "Ma Vương Dino",
+      "kind": "boss",
+      "spriteId": null,
+      "spriteSize": 48,
+      "greyboxColor": "#7a8ab0",
+      "stats": {
+        "hp": 2800,
+        "atk": 52,
+        "def": 14,
+        "spd": 1.2
+      },
+      "ai": "boss",
+      "rewards": {
+        "exp": 2500,
+        "gold": [
+          600,
+          900
+        ],
+        "magicules": 1200
+      },
+      "absorb": null,
+      "drops": [],
+      "patterns": [
+        "slam",
+        "triple",
+        "nova"
+      ],
+      "patternNames": {
+        "slam": "Lười Biếng Trảm",
+        "triple": "Đọa Thiên Tam Kích",
+        "nova": "Đọa Thiên Quang"
+      },
+      "phase2": {
+        "at": 0.5,
+        "patterns": [
+          "nova",
+          "triple",
+          "nova",
+          "slam"
+        ],
+        "clones": {
+          "monster": "undead_knight",
+          "count": 3
+        },
+        "announce": "Dino: \"Haizz... phiền thật, đành nghiêm túc vậy.\"",
+        "speed": 1.4
+      },
+      "raid": true,
+      "projectileColor": "#c0d0ff"
+    }
+  }
+}

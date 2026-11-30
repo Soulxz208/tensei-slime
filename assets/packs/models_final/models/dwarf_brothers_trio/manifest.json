@@ -1,0 +1,231 @@
+{
+  "trio_unit": {
+    "id": "dwarf_brothers_trio",
+    "display_name": "3 Anh Em Người Lùn (Mildo đầu + Garm & Dold sau)",
+    "formation": "triangle_1_front_2_back",
+    "frame_size_native": [
+      64,
+      48
+    ],
+    "frame_size_4x": [
+      256,
+      192
+    ],
+    "fps": {
+      "idle": 6,
+      "walk": 8,
+      "attack": 11
+    },
+    "directions": {
+      "front": {
+        "idle": {
+          "row_index": 0,
+          "frame_count": 4,
+          "frames_1x": [
+            "trio_64x48/1x/front/idle/frame_00.png",
+            "trio_64x48/1x/front/idle/frame_01.png",
+            "trio_64x48/1x/front/idle/frame_02.png",
+            "trio_64x48/1x/front/idle/frame_03.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/front/idle/frame_00.png",
+            "trio_64x48/4x/front/idle/frame_01.png",
+            "trio_64x48/4x/front/idle/frame_02.png",
+            "trio_64x48/4x/front/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "row_index": 1,
+          "frame_count": 4,
+          "frames_1x": [
+            "trio_64x48/1x/front/walk/frame_00.png",
+            "trio_64x48/1x/front/walk/frame_01.png",
+            "trio_64x48/1x/front/walk/frame_02.png",
+            "trio_64x48/1x/front/walk/frame_03.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/front/walk/frame_00.png",
+            "trio_64x48/4x/front/walk/frame_01.png",
+            "trio_64x48/4x/front/walk/frame_02.png",
+            "trio_64x48/4x/front/walk/frame_03.png"
+          ]
+        },
+        "attack": {
+          "row_index": 2,
+          "frame_count": 6,
+          "frames_1x": [
+            "trio_64x48/1x/front/attack/frame_00.png",
+            "trio_64x48/1x/front/attack/frame_01.png",
+            "trio_64x48/1x/front/attack/frame_02.png",
+            "trio_64x48/1x/front/attack/frame_03.png",
+            "trio_64x48/1x/front/attack/frame_04.png",
+            "trio_64x48/1x/front/attack/frame_05.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/front/attack/frame_00.png",
+            "trio_64x48/4x/front/attack/frame_01.png",
+            "trio_64x48/4x/front/attack/frame_02.png",
+            "trio_64x48/4x/front/attack/frame_03.png",
+            "trio_64x48/4x/front/attack/frame_04.png",
+            "trio_64x48/4x/front/attack/frame_05.png"
+          ]
+        }
+      },
+      "back": {
+        "idle": {
+          "row_index": 3,
+          "frame_count": 4,
+          "frames_1x": [
+            "trio_64x48/1x/back/idle/frame_00.png",
+            "trio_64x48/1x/back/idle/frame_01.png",
+            "trio_64x48/1x/back/idle/frame_02.png",
+            "trio_64x48/1x/back/idle/frame_03.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/back/idle/frame_00.png",
+            "trio_64x48/4x/back/idle/frame_01.png",
+            "trio_64x48/4x/back/idle/frame_02.png",
+            "trio_64x48/4x/back/idle/frame_03.png"
+          ]
+        },
+        "walk": {
+          "row_index": 4,
+          "frame_count": 4,
+          "frames_1x": [
+            "trio_64x48/1x/back/walk/frame_00.png",
+            "trio_64x48/1x/back/walk/frame_01.png",
+            "trio_64x48/1x/back/walk/frame_02.png",
+            "trio_64x48/1x/back/walk/frame_03.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/back/walk/frame_00.png",
+            "trio_64x48/4x/back/walk/frame_01.png",
+            "trio_64x48/4x/back/walk/frame_02.png",
+            "trio_64x48/4x/back/walk/frame_03.png"
+          ]
+        },
+        "attack": {
+          "row_index": 5,
+          "frame_count": 6,
+          "frames_1x": [
+            "trio_64x48/1x/back/attack/frame_00.png",
+            "trio_64x48/1x/back/attack/frame_01.png",
+            "trio_64x48/1x/back/attack/frame_02.png",
+            "trio_64x48/1x/back/attack/frame_03.png",
+            "trio_64x48/1x/back/attack/frame_04.png",
+            "trio_64x48/1x/back/attack/frame_05.png"
+          ],
+          "frames_4x": [
+            "trio_64x48/4x/back/attack/frame_00.png",
+            "trio_64x48/4x/back/attack/frame_01.png",
+            "trio_64x48/4x/back/attack/frame_02.png",
+            "trio_64x48/4x/back/attack/frame_03.png",
+            "trio_64x48/4x/back/attack/frame_04.png",
+            "trio_64x48/4x/back/attack/frame_05.png"
+          ]
+        }
+      }
+    }
+  },
+  "individual_brothers_32x32": {
+    "garm": {
+      "display_name": "Garm",
+      "directions": {
+        "front": {
+          "idle": {
+            "row_index": 0,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 1,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 2,
+            "frame_count": 6
+          }
+        },
+        "back": {
+          "idle": {
+            "row_index": 3,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 4,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 5,
+            "frame_count": 6
+          }
+        }
+      }
+    },
+    "mildo": {
+      "display_name": "Mildo",
+      "directions": {
+        "front": {
+          "idle": {
+            "row_index": 0,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 1,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 2,
+            "frame_count": 6
+          }
+        },
+        "back": {
+          "idle": {
+            "row_index": 3,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 4,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 5,
+            "frame_count": 6
+          }
+        }
+      }
+    },
+    "dold": {
+      "display_name": "Dold",
+      "directions": {
+        "front": {
+          "idle": {
+            "row_index": 0,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 1,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 2,
+            "frame_count": 6
+          }
+        },
+        "back": {
+          "idle": {
+            "row_index": 3,
+            "frame_count": 4
+          },
+          "walk": {
+            "row_index": 4,
+            "frame_count": 4
+          },
+          "attack": {
+            "row_index": 5,
+            "frame_count": 6
+          }
+        }
+      }
+    }
+  }
+}

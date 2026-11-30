@@ -1,0 +1,251 @@
+{
+  "_schema": {
+    "bases": "3 Định Hướng Gốc — chọn sau ải 1-0 (Đại Hiền Giả đề xuất). stats: cộng thẳng vào chỉ số; mods: hệ số cơ chế (js/systems/Prestige.js). icon = tên icon vector T.HudIcons; weapons = loại vũ khí Rimuru được mặc (Bước 13)",
+    "tracks": "Nhánh thứ 2 chọn ở Lv 10: 3 nhánh cơ bản + Bão Tố / Triệu Hồi / Ẩn Thân / Ma Vương (khoá tới Chương 5)",
+    "awakenings": "6 Nhánh Tiến Hoá Hợp Thành = cặp (định hướng gốc, nhánh thứ 2) — theo Kỹ Năng Độc Nhất & Danh Hiệu trong nguyên tác. signature = kỹ năng đặc trưng tự gắn vào thanh kỹ năng",
+    "mods": "meleeMult · skillMult · cdMult · executeRatio · devourHeal · lifesteal · mpRegen · igniteChance · companionAtkMult · dashCrit"
+  },
+  "version": 1,
+  "unlockLevel": 10,
+  "respecCost": 500,
+  "bases": {
+    "swordsman": {
+      "name": "Kiếm Đạo Nhất Tâm",
+      "icon": "sword",
+      "color": "#7DD3FC",
+      "desc": "Kiếm thuật Triều Phong của Hakurou & bước chân rực lửa của Shizue: cận chiến tốc độ, combo mạnh, chịu đòn tốt.",
+      "stats": {
+        "atk": 4,
+        "def": 2
+      },
+      "mods": {
+        "meleeMult": 1.12
+      },
+      "weapons": [
+        "sword",
+        "dagger"
+      ]
+    },
+    "mage": {
+      "name": "Ma Tố Thao Túng",
+      "icon": "crystal",
+      "color": "#A78BFA",
+      "desc": "Điều khiển Ma Tố xả phép nguyên tố Thủy / Lửa / Sét, hồi MP nhanh.",
+      "stats": {
+        "mpMax": 30,
+        "skillPower": 0.15
+      },
+      "mods": {
+        "mpRegen": 1
+      },
+      "weapons": [
+        "staff"
+      ]
+    },
+    "devourer": {
+      "name": "Kẻ Săn Mồi (Predator)",
+      "icon": "vortex",
+      "color": "#C084FC",
+      "desc": "Bản năng Bạo Thực Giả: Thôn Phệ sớm từ 25% HP, hút máu khi chém, cơ thể trâu bò.",
+      "stats": {
+        "hpMax": 20
+      },
+      "mods": {
+        "executeRatio": 0.25,
+        "devourHeal": 0.2,
+        "lifesteal": 0.03
+      },
+      "weapons": [
+        "heavy",
+        "sword"
+      ]
+    }
+  },
+  "tracks": {
+    "swordsman": {
+      "name": "Kiếm Đạo",
+      "icon": "sword"
+    },
+    "mage": {
+      "name": "Ma Tố",
+      "icon": "crystal"
+    },
+    "devourer": {
+      "name": "Kẻ Săn Mồi",
+      "icon": "vortex"
+    },
+    "storm": {
+      "name": "Bão Tố",
+      "icon": "bolt"
+    },
+    "summon": {
+      "name": "Triệu Hồi",
+      "icon": "paw"
+    },
+    "stealth": {
+      "name": "Ẩn Thân",
+      "icon": "butterfly"
+    },
+    "demon_lord": {
+      "name": "Ma Vương",
+      "icon": "crown",
+      "requiresFlag": "trueDemonLord",
+      "desc": "Raphael + Beelzebuth — Harvest Festival (mở ở Chương 5)"
+    }
+  },
+  "awakenings": {
+    "black_flame_swordsman": {
+      "name": "Ma Kiếm Sĩ Hắc Viêm",
+      "pair": [
+        "swordsman",
+        "mage"
+      ],
+      "icon": "flame",
+      "color": "#a050ff",
+      "desc": "Lưỡi kiếm tẩm Hắc Viêm của Benimaru: đòn chém kèm thiêu đốt, kỹ năng mạnh hơn.",
+      "perk": "Đòn cận chiến 35% thiêu đốt kẻ địch",
+      "stats": {
+        "atk": 8,
+        "skillPower": 0.15
+      },
+      "mods": {
+        "meleeMult": 1.1,
+        "skillMult": 1.15,
+        "igniteChance": 0.35
+      },
+      "signature": "black_flame_slash",
+      "weapons": [
+        "sword",
+        "staff"
+      ]
+    },
+    "soul_reaper": {
+      "name": "Bạo Thực Giả (Gluttony)",
+      "pair": [
+        "swordsman",
+        "devourer"
+      ],
+      "icon": "vortex",
+      "color": "#d06aff",
+      "desc": "Chém để nuốt: hút HP mỗi nhát chém, Thôn Phệ tạo giáp ảo Ma Tố, nuốt từ 30% HP.",
+      "perk": "Hút 5% sát thương · Thôn Phệ ≤30% tạo giáp ảo",
+      "stats": {
+        "atk": 6,
+        "hpMax": 40
+      },
+      "mods": {
+        "meleeMult": 1.1,
+        "lifesteal": 0.05,
+        "executeRatio": 0.3,
+        "devourShield": 0.15
+      },
+      "signature": "soul_reaper",
+      "weapons": [
+        "heavy",
+        "sword"
+      ]
+    },
+    "elemental_sage": {
+      "name": "Bạo Phong Hiền Giả",
+      "pair": [
+        "mage",
+        "storm"
+      ],
+      "icon": "bolt",
+      "color": "#5ae0ff",
+      "desc": "Kế thừa sức mạnh Bạo Phong Long: giảm hồi chiêu phép thuật, tự hồi MP liên tục.",
+      "perk": "Hồi chiêu −20% · +3 MP/giây",
+      "stats": {
+        "mpMax": 50,
+        "skillPower": 0.25
+      },
+      "mods": {
+        "cdMult": 0.8,
+        "mpRegen": 3,
+        "skillMult": 1.1
+      },
+      "signature": "elemental_storm",
+      "weapons": [
+        "staff"
+      ]
+    },
+    "labyrinth_lord": {
+      "name": "Chúa Tể Mê Cung",
+      "pair": [
+        "devourer",
+        "summon"
+      ],
+      "icon": "crown",
+      "color": "#e0b040",
+      "desc": "Như Ramiris chỉ huy Mê Cung: triệu hồi sói linh hồn, đồng hành mạnh hơn hẳn.",
+      "perk": "Đồng hành +30% sát thương",
+      "stats": {
+        "hpMax": 60,
+        "def": 4
+      },
+      "mods": {
+        "companionAtkMult": 1.3,
+        "executeRatio": 0.25
+      },
+      "signature": "labyrinth_summon",
+      "weapons": [
+        "heavy",
+        "sword"
+      ]
+    },
+    "shadow_butterfly": {
+      "name": "Ám Ảnh Nhẫn Đạo",
+      "pair": [
+        "swordsman",
+        "stealth"
+      ],
+      "icon": "butterfly",
+      "color": "#6a7aff",
+      "desc": "Nhẫn thuật bóng tối của Souei: ẩn trong bóng, đòn đầu sau Slime Dash luôn chí mạng.",
+      "perk": "Đòn đầu tiên sau Dash luôn chí mạng",
+      "stats": {
+        "crit": 0.15,
+        "spd": 0.1
+      },
+      "mods": {
+        "meleeMult": 1.05,
+        "dashCrit": 1
+      },
+      "signature": "shadow_butterfly",
+      "weapons": [
+        "sword",
+        "dagger"
+      ]
+    },
+    "true_demon_lord": {
+      "name": "Chân Ma Vương (Harvest Festival)",
+      "pair": [
+        "*",
+        "demon_lord"
+      ],
+      "icon": "crown",
+      "color": "#ff4a6a",
+      "desc": "Thức tỉnh Ma Vương: Raphael tính toán mọi thứ, Beelzebuth nuốt mọi thứ. Dùng được MỌI loại vũ khí.",
+      "perk": "Thôn Phệ ≤35% · Hồi chiêu −30% · Dùng mọi loại vũ khí",
+      "stats": {
+        "atk": 15,
+        "hpMax": 120,
+        "mpMax": 80,
+        "def": 8,
+        "crit": 0.1,
+        "skillPower": 0.3
+      },
+      "mods": {
+        "cdMult": 0.7,
+        "executeRatio": 0.35,
+        "devourHeal": 0.3,
+        "skillMult": 1.2,
+        "meleeMult": 1.15
+      },
+      "signature": "megiddo",
+      "weapons": [
+        "*"
+      ]
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "_schema": {
+    "story": "Nhiệm vụ cốt truyện: hoàn thành khi storyFlags[completeFlag] = true, nhận thưởng 1 lần",
+    "hunts": "Nhiệm vụ săn quái lặp lại: nhận → hạ đủ 'count' quái 'target' → trả → có thể nhận lại",
+    "reward": "exp · gold · magicules · items: [{id, qty}] · tempestXp",
+    "story.hint": "Gợi ý hiện trong Nhật Ký Cốt Truyện / dòng Mục tiêu trên HUD"
+  },
+  "version": 1,
+  "story": [
+    {
+      "id": "q_awaken",
+      "chapter": 1,
+      "name": "Tỉnh Giấc Trong Hang",
+      "desc": "Học Thôn Phệ và gặp kẻ bị phong ấn.",
+      "completeFlag": "veldoraAbsorbed",
+      "reward": {
+        "exp": 60,
+        "magicules": 20
+      },
+      "hint": "Ải 1-0: Thôn Phệ 3 Hipokute, 2 Đá Ma Thạch rồi tiếp cận Veldora."
+    },
+    {
+      "id": "q_deep",
+      "chapter": 1,
+      "name": "Lối Đi Hang Sâu",
+      "desc": "Vượt qua lối đi đầy Rắn Độc và Nhện Đen.",
+      "completeFlag": "stage_1_1",
+      "reward": {
+        "exp": 100,
+        "gold": 50
+      },
+      "hint": "Ải 1-1 — Thôn Phệ quái ≤20% HP để học Hơi Thở Độc & Tơ Thép."
+    },
+    {
+      "id": "q_lake",
+      "chapter": 1,
+      "name": "Hồ Nước Ngầm",
+      "desc": "Điều tra hồ nước trong hầm mỏ Ma Tinh Thạch.",
+      "completeFlag": "waterBladeLearned",
+      "reward": {
+        "magicules": 40,
+        "items": [
+          {
+            "id": "healing_potion",
+            "qty": 2
+          }
+        ]
+      },
+      "hint": "Ải 1-2 — phòng có Rương Báu: bấm [!] cạnh hồ nước."
+    },
+    {
+      "id": "q_gate",
+      "chapter": 1,
+      "name": "Cửa Hang Phong Ấn",
+      "desc": "Hạ Armorsaurus Vương và ra khỏi hang.",
+      "completeFlag": "arrivedGoblinVillage",
+      "reward": {
+        "gold": 100,
+        "tempestXp": 40
+      },
+      "hint": "Ải 1-3 — né Húc Thẳng & Đập Đất bằng Dash."
+    },
+    {
+      "id": "q_wolves",
+      "chapter": 1,
+      "name": "Huyết Chiến Làng Goblin",
+      "desc": "Bảo vệ làng khỏi bầy Sói Nha Lang.",
+      "completeFlag": "stage_1_4",
+      "reward": {
+        "gold": 200,
+        "tempestXp": 100
+      },
+      "hint": "Ải 1-4 — chống 3 đợt sói và Thủ Lĩnh Nha Lang."
+    },
+    {
+      "id": "q_name_ranga",
+      "chapter": 1,
+      "name": "Cái Tên Cho Nha Lang",
+      "desc": "Đặt Tên cho Sói Nha Lang.",
+      "completeFlag": "contract_ranga",
+      "reward": {
+        "magicules": 60,
+        "tempestXp": 60
+      },
+      "hint": "Làng → Khu Đồng Hành → tab Đặt Tên."
+    },
+    {
+      "id": "q_name_gobta",
+      "chapter": 1,
+      "name": "Kỵ Sĩ Goblin",
+      "desc": "Đặt Tên cho Gobta.",
+      "completeFlag": "contract_gobta",
+      "reward": {
+        "magicules": 30,
+        "tempestXp": 30
+      },
+      "hint": "Làng → Khu Đồng Hành → tab Đặt Tên."
+    },
+    {
+      "id": "q_dwargon",
+      "chapter": 2,
+      "name": "Thợ Rèn Dwargon",
+      "desc": "Dọn Hầm Mỏ Dwargon, chiêu mộ Kaijin.",
+      "completeFlag": "dwarvesRecruited",
+      "reward": {
+        "gold": 200,
+        "tempestXp": 120
+      },
+      "hint": "Ải 2-1 — sau đó Xưởng Rèn mở ở Làng."
+    },
+    {
+      "id": "q_shizu",
+      "chapter": 2,
+      "name": "Người Phụ Nữ Đeo Mặt Nạ",
+      "desc": "Bảo vệ nhóm của Shizue khỏi bầy kiến.",
+      "completeFlag": "stage_2_2",
+      "reward": {
+        "exp": 400,
+        "magicules": 120
+      },
+      "hint": "Ải 2-2 — đừng để HP của Shizue về 0."
+    },
+    {
+      "id": "q_ifrit",
+      "chapter": 2,
+      "name": "Ngọn Lửa Định Mệnh",
+      "desc": "Khuất phục Ifrit và hoàn thành tâm nguyện của Shizu.",
+      "completeFlag": "shizuWish",
+      "reward": {
+        "exp": 800,
+        "magicules": 300
+      },
+      "hint": "Ải 2-3 — Boss 2 giai đoạn: Vòng Lửa & Phân Thân Hỏa Ngục."
+    },
+    {
+      "id": "q_ogres",
+      "chapter": 3,
+      "name": "Sáu Đại Quỷ",
+      "desc": "Khuất phục và Đặt Tên cho các Đại Quỷ.",
+      "completeFlag": "contract_benimaru",
+      "reward": {
+        "exp": 3000,
+        "magicules": 300
+      },
+      "hint": "Ải 3-1, rồi Đặt Tên Benimaru ở Khu Đồng Hành (mở ải 3-2)."
+    },
+    {
+      "id": "q_swamp",
+      "chapter": 3,
+      "name": "Liên Minh Đầm Lầy",
+      "desc": "Cùng Gabiru và Treyni đẩy lùi quân Orc.",
+      "completeFlag": "lizardAlliance",
+      "reward": {
+        "exp": 4000,
+        "gold": 500
+      },
+      "hint": "Ải 3-2 (phòng thủ)."
+    },
+    {
+      "id": "q_geld",
+      "chapter": 3,
+      "name": "Orc Disaster",
+      "desc": "Hạ Geld, tiến hoá Bạo Thực.",
+      "completeFlag": "stage_3_4",
+      "reward": {
+        "exp": 6000,
+        "magicules": 800
+      },
+      "hint": "Ải 3-4 — hạ quân Orc tránh xa Geld để hắn không Hút Xác."
+    },
+    {
+      "id": "q_milim",
+      "chapter": 4,
+      "name": "Bạn Thân Ma Vương",
+      "desc": "Sống sót trước Milim.",
+      "completeFlag": "milimFriend",
+      "reward": {
+        "exp": 6000,
+        "gold": 800
+      },
+      "hint": "Ải 4-1 — né tránh 60 giây."
+    },
+    {
+      "id": "q_charybdis",
+      "chapter": 4,
+      "name": "Bạo Phong Charybdis",
+      "desc": "Hạ Charybdis.",
+      "completeFlag": "charybdisDown",
+      "reward": {
+        "exp": 9000,
+        "magicules": 1200
+      },
+      "hint": "Ải 4-2 — phá Megalodon trước."
+    },
+    {
+      "id": "q_hinata",
+      "chapter": 5,
+      "name": "Thánh Kỵ Sĩ",
+      "desc": "Thoát khỏi Hinata.",
+      "completeFlag": "hinataEscaped",
+      "reward": {
+        "exp": 9000,
+        "magicules": 800
+      },
+      "hint": "Ải 5-1 — dùng Phân Thân rồi chạy tới cổng."
+    },
+    {
+      "id": "q_demonlord",
+      "chapter": 5,
+      "name": "Ma Vương Thức Tỉnh",
+      "desc": "Hạ Razen và tiến hoá.",
+      "completeFlag": "trueDemonLord",
+      "reward": {
+        "exp": 20000,
+        "magicules": 3000
+      },
+      "hint": "Ải 5-2 (Megiddo) → 5-3."
+    },
+    {
+      "id": "q_walpurgis",
+      "chapter": 6,
+      "name": "Dạ Tiệc Walpurgis",
+      "desc": "Đánh bại Clayman.",
+      "completeFlag": "octagram",
+      "reward": {
+        "exp": 40000,
+        "magicules": 6000
+      },
+      "hint": "Ải 6-1 → 6-2."
+    }
+  ],
+  "hunts": [
+    {
+      "id": "h_spider",
+      "chapter": 1,
+      "name": "Diệt Nhện Đen",
+      "target": "black_spider",
+      "count": 5,
+      "reward": {
+        "gold": 40,
+        "exp": 30,
+        "magicules": 8
+      }
+    },
+    {
+      "id": "h_serpent",
+      "chapter": 1,
+      "name": "Săn Rắn Độc",
+      "target": "black_serpent",
+      "count": 4,
+      "reward": {
+        "gold": 50,
+        "exp": 40,
+        "magicules": 10
+      }
+    },
+    {
+      "id": "h_centipede",
+      "chapter": 1,
+      "name": "Rết Trong Khe Đá",
+      "target": "evil_centipede",
+      "count": 3,
+      "reward": {
+        "gold": 55,
+        "exp": 45,
+        "magicules": 12
+      }
+    },
+    {
+      "id": "h_wolf",
+      "chapter": 1,
+      "name": "Đẩy Lùi Bầy Sói",
+      "target": "direwolf",
+      "count": 6,
+      "reward": {
+        "gold": 80,
+        "exp": 70,
+        "magicules": 15
+      }
+    },
+    {
+      "id": "h_ant",
+      "chapter": 1,
+      "name": "Tổ Kiến Khổng Lồ",
+      "target": "giant_ant",
+      "count": 5,
+      "reward": {
+        "gold": 70,
+        "exp": 60,
+        "items": [
+          {
+            "id": "healing_potion",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "h_spirit",
+      "chapter": 2,
+      "name": "Dập Lửa Tinh Linh",
+      "target": "lesser_fire_spirit",
+      "count": 5,
+      "reward": {
+        "gold": 120,
+        "exp": 120,
+        "magicules": 30
+      }
+    }
+  ]
+}

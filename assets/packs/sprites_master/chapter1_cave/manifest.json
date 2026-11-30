@@ -1,0 +1,29 @@
+{
+  "pack": "Tensei Slime - Chapter 1 Cave Farm Monsters (Anime 3/4 Pose)",
+  "style": "chibi_pixel_art_32x32",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "monsters": {
+    "black_serpent": {
+      "name": "Black Serpent (Rắn Độc Đen)",
+      "folder": "black_serpent",
+      "manifest": "black_serpent/manifest.json",
+      "spritesheet_1x": "black_serpent/black_serpent_spritesheet_1x.png",
+      "spritesheet_4x": "black_serpent/black_serpent_spritesheet_4x.png"
+    },
+    "black_spider": {
+      "name": "Black Spider (Nhện Đen)",
+      "folder": "black_spider",
+      "manifest": "black_spider/manifest.json",
+      "spritesheet_1x": "black_spider/black_spider_spritesheet_1x.png",
+      "spritesheet_4x": "black_spider/black_spider_spritesheet_4x.png"
+    },
+    "evil_centipede": {
+      "name": "Evil Centipede (Rết Khổng Lồ)",
+      "folder": "evil_centipede",
+      "manifest": "evil_centipede/manifest.json",
+      "spritesheet_1x": "evil_centipede/evil_centipede_spritesheet_1x.png",
+      "spritesheet_4x": "evil_centipede/evil_centipede_spritesheet_4x.png"
+    }
+  }
+}

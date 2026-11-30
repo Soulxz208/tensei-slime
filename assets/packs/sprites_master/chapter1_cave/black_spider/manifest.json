@@ -1,0 +1,151 @@
+{
+  "id": "black_spider",
+  "name": "Black Spider (Nhện Đen)",
+  "pose": "anime_3_4_angle",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 4,
+  "rows": 6,
+  "spritesheets": {
+    "1x": {
+      "file": "black_spider_spritesheet_1x.png",
+      "width": 128,
+      "height": 192,
+      "frameSize": [
+        32,
+        32
+      ]
+    },
+    "4x": {
+      "file": "black_spider_spritesheet_4x.png",
+      "width": 512,
+      "height": 768,
+      "frameSize": [
+        128,
+        128
+      ]
+    }
+  },
+  "animations": {
+    "idle_front": {
+      "row": 0,
+      "direction": "front",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/black_spider_idle_front_0.png",
+        "frames_1x/black_spider_idle_front_1.png",
+        "frames_1x/black_spider_idle_front_2.png",
+        "frames_1x/black_spider_idle_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_idle_front_0.png",
+        "frames_4x/black_spider_idle_front_1.png",
+        "frames_4x/black_spider_idle_front_2.png",
+        "frames_4x/black_spider_idle_front_3.png"
+      ]
+    },
+    "walk_front": {
+      "row": 1,
+      "direction": "front",
+      "state": "walk",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/black_spider_walk_front_0.png",
+        "frames_1x/black_spider_walk_front_1.png",
+        "frames_1x/black_spider_walk_front_2.png",
+        "frames_1x/black_spider_walk_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_walk_front_0.png",
+        "frames_4x/black_spider_walk_front_1.png",
+        "frames_4x/black_spider_walk_front_2.png",
+        "frames_4x/black_spider_walk_front_3.png"
+      ]
+    },
+    "attack_front": {
+      "row": 2,
+      "direction": "front",
+      "state": "attack",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files_1x": [
+        "frames_1x/black_spider_attack_front_0.png",
+        "frames_1x/black_spider_attack_front_1.png",
+        "frames_1x/black_spider_attack_front_2.png",
+        "frames_1x/black_spider_attack_front_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_attack_front_0.png",
+        "frames_4x/black_spider_attack_front_1.png",
+        "frames_4x/black_spider_attack_front_2.png",
+        "frames_4x/black_spider_attack_front_3.png"
+      ]
+    },
+    "idle_back": {
+      "row": 3,
+      "direction": "back",
+      "state": "idle",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/black_spider_idle_back_0.png",
+        "frames_1x/black_spider_idle_back_1.png",
+        "frames_1x/black_spider_idle_back_2.png",
+        "frames_1x/black_spider_idle_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_idle_back_0.png",
+        "frames_4x/black_spider_idle_back_1.png",
+        "frames_4x/black_spider_idle_back_2.png",
+        "frames_4x/black_spider_idle_back_3.png"
+      ]
+    },
+    "walk_back": {
+      "row": 4,
+      "direction": "back",
+      "state": "walk",
+      "frames": 4,
+      "fps": 10,
+      "loop": true,
+      "files_1x": [
+        "frames_1x/black_spider_walk_back_0.png",
+        "frames_1x/black_spider_walk_back_1.png",
+        "frames_1x/black_spider_walk_back_2.png",
+        "frames_1x/black_spider_walk_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_walk_back_0.png",
+        "frames_4x/black_spider_walk_back_1.png",
+        "frames_4x/black_spider_walk_back_2.png",
+        "frames_4x/black_spider_walk_back_3.png"
+      ]
+    },
+    "attack_back": {
+      "row": 5,
+      "direction": "back",
+      "state": "attack",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "files_1x": [
+        "frames_1x/black_spider_attack_back_0.png",
+        "frames_1x/black_spider_attack_back_1.png",
+        "frames_1x/black_spider_attack_back_2.png",
+        "frames_1x/black_spider_attack_back_3.png"
+      ],
+      "files_4x": [
+        "frames_4x/black_spider_attack_back_0.png",
+        "frames_4x/black_spider_attack_back_1.png",
+        "frames_4x/black_spider_attack_back_2.png",
+        "frames_4x/black_spider_attack_back_3.png"
+      ]
+    }
+  }
+}

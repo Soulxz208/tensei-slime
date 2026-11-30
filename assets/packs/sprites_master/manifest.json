@@ -1,0 +1,36 @@
+{
+  "pack": "Tensei Slime - All Pixel Art Sprites Master Pack",
+  "total_characters": 9,
+  "groups": {
+    "ranga": {
+      "description": "Ranga (Tempest Star Wolf - 32x32)",
+      "folder": "ranga",
+      "manifest": "ranga/manifest.json",
+      "files": 76
+    },
+    "direwolf": {
+      "description": "Sói Nha Lang thường buộc chân xanh (32x32)",
+      "folder": "direwolf",
+      "manifest": "direwolf/manifest.json",
+      "files": 76
+    },
+    "veldora": {
+      "description": "Veldora Tempest - Idle Breathing (64x64)",
+      "folder": "veldora",
+      "manifest": "veldora/manifest.json",
+      "files": 12
+    },
+    "chapter1_cave": {
+      "description": "3 Quái Hang Động Chương 1 - Góc Anime (32x32)",
+      "folder": "chapter1_cave",
+      "manifest": "chapter1_cave/manifest.json",
+      "files": 155
+    },
+    "chapter2_dungeon": {
+      "description": "3 Quái Phụ Bản Chương 2 (32x32)",
+      "folder": "chapter2_dungeon",
+      "manifest": "chapter2_dungeon/manifest.json",
+      "files": 155
+    }
+  }
+}

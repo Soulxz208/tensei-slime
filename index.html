@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Tempest Chronicles — Tensura Action RPG</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Thanh debug nhỏ góc trên (ẩn/hiện bằng phím ` hoặc F1) -->
+  <div id="debug-bar"></div>
+
+  <!-- Khung game 16:9: canvas + các lớp DOM phủ lên (portrait, toast) -->
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="portrait-layer"></div>
+    <div id="toast-layer"></div>
+  </div>
+  <pre id="fatal" class="hidden"></pre>
+
+  <!-- ===== THỨ TỰ NẠP MODULE (script thường để chạy được qua file://) ===== -->
+  <!-- Lõi -->
+  <script src="js/core/Core.js"></script>
+  <!-- Dữ liệu đóng gói (sinh bởi: node tools/build_bundles.js) -->
+  <script src="js/generated/manifest_bundle.js"></script>
+  <script src="js/generated/data_bundle.js"></script>
+  <script src="js/generated/audio_bundle.js"></script>
+  <!-- Hệ thống -->
+  <script src="js/core/DataTables.js"></script>
+  <script src="js/core/GameState.js"></script>
+  <script src="js/core/SaveManager.js"></script>
+  <script src="js/core/AssetRegistry.js"></script>
+  <!-- Engine -->
+  <script src="js/engine/Input.js"></script>
+  <script src="js/engine/Animator.js"></script>
+  <script src="js/engine/SpriteRenderer.js"></script>
+  <script src="js/engine/World.js"></script>
+  <!-- Bước 2: thế giới lưới 16×16, bộ sinh map, render 4 lớp -->
+  <script src="js/world/TileArt.js"></script>
+  <script src="js/world/GridMap.js"></script>
+  <script src="js/world/ProceduralDungeonGenerator.js"></script>
+  <script src="js/world/Effects.js"></script>
+  <script src="js/world/LayeredRenderer.js"></script>
+  <script src="js/world/GroundArt.js"></script>
+  <script src="js/world/TownBuildings.js"></script>
+  <!-- UI -->
+  <script src="js/ui/PortraitLayer.js"></script>
+  <script src="js/ui/DialogueBox.js"></script>
+  <script src="js/ui/HudIcons.js"></script>
+  <script src="js/ui/HUD.js"></script>
+  <script src="js/ui/DebugBar.js"></script>
+  <script src="js/ui/Panels.js"></script>
+  <script src="js/ui/CombatHUD.js"></script>
+  <script src="js/ui/GearPanels.js"></script>
+  <!-- Hệ thống (Bước 3) -->
+  <script src="js/systems/StoryEngine.js"></script>
+  <script src="js/systems/CombatSystem.js"></script>
+  <!-- Bước 4: engine chiến đấu -->
+  <script src="js/systems/VFX.js"></script>
+  <script src="js/systems/HDVFX.js"></script>
+  <script src="js/systems/AudioManager.js"></script>
+  <script src="js/systems/VoiceManager.js"></script>
+  <script src="js/systems/AudioHooks.js"></script>
+  <script src="js/systems/TutorialDirector.js"></script>
+  <script src="js/systems/PlayerController.js"></script>
+  <script src="js/systems/EnemyAI.js"></script>
+  <script src="js/systems/CompanionAI.js"></script>
+  <!-- Bước 5: trang bị bản thể, Khế Ước Fatebound, Xưởng Rèn, Đặt Tên -->
+  <script src="js/systems/Gear.js"></script>
+  <script src="js/systems/Naming.js"></script>
+  <script src="js/systems/Prestige.js"></script>
+  <script src="js/systems/SkillsExtra.js"></script>
+  <script src="js/systems/Endgame.js"></script>
+  <script src="js/ui/EndgamePanel.js"></script>
+  <script src="js/ui/RpgPanels.js"></script>
+  <script src="js/ui/AudioPanel.js"></script>
+  <script src="js/ui/DevAssetLoader.js"></script>
+  <script src="js/ui/VfxTester.js"></script>
+  <script src="js/ui/VoiceTester.js"></script>
+  <script src="js/ui/PrestigePanel.js"></script>
+  <!-- Scene -->
+  <script src="js/core/SceneManager.js"></script>
+  <script src="js/scenes/TitleScene.js"></script>
+  <script src="js/scenes/StoryCutsceneScene.js"></script>
+  <script src="js/scenes/WorldScene.js"></script>
+  <script src="js/scenes/WorldScenes.js"></script>
+  <script src="js/scenes/HubScene.js"></script>
+  <script src="js/scenes/DungeonRunScene.js"></script>
+  <script src="js/scenes/EndgameScenes.js"></script>
+  <script src="js/scenes/AssetGalleryScene.js"></script>
+  <!-- [HOOK BƯỚC 4] thêm js/systems/*.js mới TRƯỚC main.js -->
+  <script src="js/main.js"></script>
+</body>
+</html>

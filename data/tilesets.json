@@ -1,0 +1,657 @@
+{
+  "_schema": {
+    "tileSize": "Lưới cơ sở 16×16 px (vẽ ×3 = 48 px/ô)",
+    "layers": "L0 nền (floor/water) · L1 tường 2.5D + vật thể + rương · L2 nhân vật Y-sort · L3 VFX/ánh sáng/chấm dẫn đường",
+    "tiles.file": "Tuỳ chọn: đường dẫn PNG thật. Bỏ trống → TileArt tự vẽ pixel-art thủ tục theo đúng ID (luôn chạy được)",
+    "tiles.size": "[w, h] px của ảnh; footprint [fw, fh] = số ô chiếm chỗ (neo đáy-giữa)",
+    "tiles.destructible": "true → trúng đòn mất hp; hết hp đổi sang 'broken' + bung mảnh vụn 'debris' + rơi 'drops'",
+    "drops": "type: gold | magicule | heal ; amount [min,max] ; chance 0..1",
+    "light": "Nguồn sáng ở lớp L3: color, radius (px màn hình)"
+  },
+  "version": 1,
+  "tileSize": 16,
+  "themes": {
+    "jura": {
+      "name": "Rừng Jura",
+      "floor": [
+        "jura_floor_grass_0",
+        "jura_floor_grass_1",
+        "jura_floor_grass_2"
+      ],
+      "floorWeights": [
+        6,
+        3,
+        1
+      ],
+      "wallTop": "jura_wall_hedge_top",
+      "wallFront": "jura_wall_hedge_front",
+      "water": null,
+      "void": "#0c1a0e",
+      "ambientDark": 0.18,
+      "props": {
+        "destructible": [
+          "jura_prop_crate",
+          "jura_prop_jar"
+        ],
+        "solid": [
+          "jura_prop_stump",
+          "jura_prop_moss_rock"
+        ],
+        "decor": [
+          "jura_prop_flower",
+          "jura_prop_flower",
+          "jura_prop_herb"
+        ]
+      },
+      "chest": "jura_prop_chest_closed",
+      "portal": "jura_portal_next"
+    },
+    "cave": {
+      "name": "Hang Veldora",
+      "floor": [
+        "cave_floor_stone_0",
+        "cave_floor_stone_1"
+      ],
+      "floorWeights": [
+        3,
+        2
+      ],
+      "floorAccent": "cave_floor_flagstone",
+      "wallTop": "cave_wall_cliff_top",
+      "wallFront": "cave_wall_cliff_front",
+      "water": "cave_floor_water",
+      "void": "#07070d",
+      "ambientDark": 0.62,
+      "props": {
+        "destructible": [
+          "cave_prop_magisteel_cyan",
+          "cave_prop_magisteel_purple",
+          "jura_prop_jar"
+        ],
+        "solid": [
+          "cave_prop_stalagmite"
+        ],
+        "decor": [
+          "cave_prop_hipokute",
+          "cave_prop_magisteel_ore"
+        ]
+      },
+      "prologueProp": "cave_prop_seal_rune",
+      "chest": "jura_prop_chest_closed",
+      "portal": "jura_portal_next"
+    },
+    "village": {
+      "name": "Làng Tempest",
+      "void": "#16301a",
+      "ambientDark": 0.0
+    },
+    "jura_burning": {
+      "name": "Bìa Rừng Rực Cháy",
+      "floor": [
+        "jura_floor_grass_0",
+        "jura_floor_grass_1",
+        "jura_floor_grass_2"
+      ],
+      "floorWeights": [
+        6,
+        3,
+        1
+      ],
+      "wallTop": "jura_wall_hedge_top",
+      "wallFront": "jura_wall_hedge_front",
+      "water": null,
+      "void": "#1a0c06",
+      "ambientDark": 0.3,
+      "props": {
+        "destructible": [
+          "jura_prop_crate",
+          "jura_prop_jar"
+        ],
+        "solid": [
+          "jura_prop_stump",
+          "jura_prop_moss_rock"
+        ],
+        "decor": [
+          "jura_prop_flower",
+          "jura_prop_flower",
+          "jura_prop_herb"
+        ]
+      },
+      "chest": "jura_prop_chest_closed",
+      "portal": "jura_portal_next",
+      "tint": "rgba(255,90,20,0.10)",
+      "embers": true
+    },
+    "dwarf_mine": {
+      "name": "Hầm Mỏ Dwargon",
+      "floor": [
+        "cave_floor_stone_0",
+        "cave_floor_stone_1"
+      ],
+      "floorWeights": [
+        3,
+        2
+      ],
+      "floorAccent": "cave_floor_flagstone",
+      "wallTop": "cave_wall_cliff_top",
+      "wallFront": "cave_wall_cliff_front",
+      "water": "cave_floor_water",
+      "void": "#07070d",
+      "ambientDark": 0.5,
+      "props": {
+        "destructible": [
+          "cave_prop_magisteel_cyan",
+          "cave_prop_magisteel_purple",
+          "jura_prop_crate"
+        ],
+        "solid": [
+          "cave_prop_stalagmite"
+        ],
+        "decor": [
+          "cave_prop_magisteel_ore",
+          "cave_prop_magisteel_ore",
+          "cave_prop_hipokute"
+        ]
+      },
+      "prologueProp": "cave_prop_seal_rune",
+      "chest": "jura_prop_chest_closed",
+      "portal": "jura_portal_next"
+    }
+  },
+  "tiles": {
+    "jura_floor_grass_0": {
+      "kind": "floor"
+    },
+    "jura_floor_grass_1": {
+      "kind": "floor"
+    },
+    "jura_floor_grass_2": {
+      "kind": "floor"
+    },
+    "jura_wall_hedge_top": {
+      "kind": "wall"
+    },
+    "jura_wall_hedge_front": {
+      "kind": "wall"
+    },
+    "jura_prop_crate": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true,
+      "destructible": true,
+      "hp": 2,
+      "broken": "jura_prop_crate_broken",
+      "debris": [
+        "#9a6a3a",
+        "#7a5230",
+        "#c08850"
+      ],
+      "drops": [
+        {
+          "type": "gold",
+          "amount": [
+            2,
+            6
+          ],
+          "chance": 0.7
+        },
+        {
+          "type": "heal",
+          "amount": [
+            10,
+            10
+          ],
+          "chance": 0.15
+        }
+      ]
+    },
+    "jura_prop_crate_broken": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "jura_prop_jar": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true,
+      "destructible": true,
+      "hp": 1,
+      "broken": "jura_prop_jar_broken",
+      "debris": [
+        "#b0603a",
+        "#d08050",
+        "#7a3a22"
+      ],
+      "drops": [
+        {
+          "type": "gold",
+          "amount": [
+            1,
+            4
+          ],
+          "chance": 0.5
+        },
+        {
+          "type": "magicule",
+          "amount": [
+            2,
+            5
+          ],
+          "chance": 0.35
+        },
+        {
+          "type": "heal",
+          "amount": [
+            8,
+            8
+          ],
+          "chance": 0.2
+        }
+      ]
+    },
+    "jura_prop_jar_broken": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "jura_prop_stump": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true
+    },
+    "jura_prop_flower": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "jura_prop_moss_rock": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true
+    },
+    "jura_prop_chest_closed": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true,
+      "interact": "chest",
+      "opened": "jura_prop_chest_open",
+      "loot": {
+        "gold": [
+          25,
+          60
+        ],
+        "magicules": [
+          10,
+          25
+        ],
+        "itemPool": [
+          "healing_potion",
+          "magic_potion",
+          "spider_silk_hood",
+          "wolf_fur_boots",
+          "goblin_dagger",
+          "goblin_spear"
+        ]
+      },
+      "light": {
+        "color": "255,220,120",
+        "radius": 70
+      }
+    },
+    "jura_prop_chest_open": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": true
+    },
+    "jura_portal_next": {
+      "kind": "portal",
+      "size": [
+        32,
+        32
+      ],
+      "solid": false,
+      "flat": true,
+      "light": {
+        "color": "120,230,255",
+        "radius": 150
+      }
+    },
+    "cave_floor_stone_0": {
+      "kind": "floor"
+    },
+    "cave_floor_stone_1": {
+      "kind": "floor"
+    },
+    "cave_floor_flagstone": {
+      "kind": "floor"
+    },
+    "cave_floor_water": {
+      "kind": "water"
+    },
+    "cave_wall_cliff_top": {
+      "kind": "wall"
+    },
+    "cave_wall_cliff_front": {
+      "kind": "wall"
+    },
+    "cave_prop_magisteel_cyan": {
+      "kind": "prop",
+      "size": [
+        16,
+        20
+      ],
+      "solid": true,
+      "destructible": true,
+      "hp": 3,
+      "broken": "cave_prop_magisteel_cyan_broken",
+      "debris": [
+        "#4fd0ff",
+        "#a8ecff",
+        "#1c6a8a"
+      ],
+      "drops": [
+        {
+          "type": "magicule",
+          "amount": [
+            4,
+            9
+          ],
+          "chance": 0.9
+        },
+        {
+          "type": "gold",
+          "amount": [
+            2,
+            5
+          ],
+          "chance": 0.4
+        }
+      ],
+      "light": {
+        "color": "80,210,255",
+        "radius": 80
+      }
+    },
+    "cave_prop_magisteel_cyan_broken": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "cave_prop_magisteel_purple": {
+      "kind": "prop",
+      "size": [
+        16,
+        20
+      ],
+      "solid": true,
+      "destructible": true,
+      "hp": 3,
+      "broken": "cave_prop_magisteel_purple_broken",
+      "debris": [
+        "#b070ff",
+        "#e0b8ff",
+        "#5a2a8a"
+      ],
+      "drops": [
+        {
+          "type": "magicule",
+          "amount": [
+            6,
+            12
+          ],
+          "chance": 0.9
+        },
+        {
+          "type": "heal",
+          "amount": [
+            12,
+            12
+          ],
+          "chance": 0.2
+        }
+      ],
+      "light": {
+        "color": "190,120,255",
+        "radius": 80
+      }
+    },
+    "cave_prop_magisteel_purple_broken": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "cave_prop_hipokute": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false,
+      "interact": "harvest",
+      "harvestItem": "hipokute_herb",
+      "harvested": "cave_prop_hipokute_picked",
+      "harvestVerb": "Hái"
+    },
+    "cave_prop_hipokute_picked": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "cave_prop_stalagmite": {
+      "kind": "prop",
+      "size": [
+        16,
+        24
+      ],
+      "solid": true
+    },
+    "cave_prop_seal_rune": {
+      "kind": "prop",
+      "size": [
+        64,
+        64
+      ],
+      "footprint": [
+        4,
+        4
+      ],
+      "solid": false,
+      "flat": true,
+      "light": {
+        "color": "200,140,255",
+        "radius": 200
+      }
+    },
+    "village_grass_0": {
+      "kind": "floor"
+    },
+    "village_grass_1": {
+      "kind": "floor"
+    },
+    "village_path": {
+      "kind": "floor"
+    },
+    "village_plaza": {
+      "kind": "floor"
+    },
+    "village_water": {
+      "kind": "water"
+    },
+    "village_wall_fence": {
+      "kind": "wall"
+    },
+    "village_wall_fence_front": {
+      "kind": "wall"
+    },
+    "village_tree": {
+      "kind": "prop",
+      "size": [
+        32,
+        40
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "solid": true
+    },
+    "village_hut_straw": {
+      "kind": "building",
+      "size": [
+        64,
+        48
+      ]
+    },
+    "village_house_wood": {
+      "kind": "building",
+      "size": [
+        64,
+        52
+      ]
+    },
+    "hub_dungeon_gate": {
+      "kind": "building",
+      "size": [
+        96,
+        64
+      ],
+      "light": {
+        "color": "120,230,255",
+        "radius": 140
+      }
+    },
+    "hub_quest_board": {
+      "kind": "building",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "hub_forge": {
+      "kind": "building",
+      "size": [
+        96,
+        72
+      ]
+    },
+    "hub_alchemy": {
+      "kind": "building",
+      "size": [
+        96,
+        72
+      ]
+    },
+    "hub_companion_den": {
+      "kind": "building",
+      "size": [
+        96,
+        64
+      ]
+    },
+    "hub_labyrinth_gate": {
+      "kind": "building",
+      "size": [
+        96,
+        72
+      ],
+      "light": {
+        "color": "200,120,255",
+        "radius": 140
+      }
+    },
+    "jura_prop_herb": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false,
+      "interact": "harvest",
+      "harvestItem": "hipokute_herb",
+      "harvestVerb": "Hái",
+      "harvested": "jura_prop_herb_picked"
+    },
+    "jura_prop_herb_picked": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "cave_prop_magisteel_ore": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false,
+      "interact": "harvest",
+      "harvestItem": "magic_crystal_shard",
+      "harvestVerb": "Khai thác",
+      "harvested": "cave_prop_magisteel_ore_mined",
+      "light": {
+        "color": "80,210,255",
+        "radius": 50
+      }
+    },
+    "cave_prop_magisteel_ore_mined": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false
+    },
+    "cave_prop_underground_lake": {
+      "kind": "prop",
+      "size": [
+        16,
+        16
+      ],
+      "solid": false,
+      "interact": "event",
+      "event": "underground_lake",
+      "light": {
+        "color": "90,200,255",
+        "radius": 90
+      }
+    }
+  }
+}

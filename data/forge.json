@@ -1,0 +1,281 @@
+{
+  "_schema": {
+    "rarities": "Phẩm chất: màu nhãn rơi đồ, hệ số chỉ số, số ấn ký Khế Ước [min,max], trọng số rơi",
+    "sets": "6 bộ Khế Ước Fatebound. tiers[\"2\"] kích hoạt khi đủ 2 món, tiers[\"3\"] khi đủ 3 món (mạnh hơn). Hiệu ứng code: js/systems/Gear.js + CombatSystem",
+    "drops": "Tỉ lệ rơi trang bị: quái thường / boss / rương; rarityBoost dịch phẩm chất lên cao",
+    "recipes": "Rèn bộ Boss tại Xưởng Rèn: tốn Mảnh Hồn Boss + Vàng → món Truyền Thuyết mang 1 Khế Ước CỐ ĐỊNH (không tẩy được) + 1 dòng phụ",
+    "enhance": "Cường hoá +1..+10: mỗi cấp +10% chỉ số; chi phí & tỉ lệ thành công theo cấp. Thất bại không tụt cấp",
+    "reroll": "Tẩy luyện: tốn Đá Tinh Luyện để đổi ngẫu nhiên các dòng Khế Ước PHỤ",
+    "salvage": "Phân rã: nhận Ma Tố theo phẩm chất (+20%/cấp cường hoá); Sử Thi trở lên cho thêm Đá Tinh Luyện",
+    "sets.rare": "Bước 8: bộ hiếm KHÔNG xuất hiện trong ấn ký ngẫu nhiên — chỉ có trên trang bị Thần Thoại từ Mê Cung tầng > 50 (hoặc đồ rèn cố định)",
+    "rarities.mythic": "Bước 8: weight 0 → Thần Thoại (Đỏ) chỉ rơi ở Mê Cung Ramiris sau tầng 50 (endgame.json → labyrinth.mythic)"
+  },
+  "version": 1,
+  "rarities": {
+    "common": {
+      "name": "Thường",
+      "color": "#f2f2f2",
+      "mult": 1.0,
+      "sigils": [
+        1,
+        1
+      ],
+      "weight": 60
+    },
+    "elite": {
+      "name": "Tinh Anh",
+      "color": "#5ae05a",
+      "mult": 1.25,
+      "sigils": [
+        1,
+        1
+      ],
+      "weight": 27
+    },
+    "epic": {
+      "name": "Sử Thi",
+      "color": "#b070ff",
+      "mult": 1.6,
+      "sigils": [
+        1,
+        2
+      ],
+      "weight": 9.5
+    },
+    "legendary": {
+      "name": "Truyền Thuyết",
+      "color": "#ff9a2a",
+      "mult": 2.0,
+      "sigils": [
+        2,
+        2
+      ],
+      "weight": 3
+    },
+    "mythic": {
+      "name": "Thần Thoại",
+      "color": "#ff3a3a",
+      "mult": 2.6,
+      "sigils": [
+        2,
+        2
+      ],
+      "weight": 0
+    }
+  },
+  "sets": {
+    "storm_twin_slash": {
+      "name": "Song Trảm Bão Tố",
+      "icon": "⚔",
+      "color": "#7ad0ff",
+      "tiers": {
+        "2": {
+          "desc": "Đòn cận chiến 30% chém bồi thêm 1 nhát",
+          "chance": 0.3
+        },
+        "3": {
+          "desc": "Đòn cận chiến 60% chém bồi thêm 1 nhát",
+          "chance": 0.6
+        }
+      }
+    },
+    "black_flame_resonance": {
+      "name": "Hắc Viêm Cộng Hưởng",
+      "icon": "🖤",
+      "color": "#a050ff",
+      "tiers": {
+        "2": {
+          "desc": "Kỹ năng AoE 30% kích nổ thêm 1 lần",
+          "chance": 0.3
+        },
+        "3": {
+          "desc": "Kỹ năng AoE 60% kích nổ thêm 1 lần",
+          "chance": 0.6
+        }
+      }
+    },
+    "sage_aegis": {
+      "name": "Hộ Thuẫn Đại Hiền Giả",
+      "icon": "🛡",
+      "color": "#8fdcff",
+      "tiers": {
+        "2": {
+          "desc": "Mỗi 6s tạo khiên 15% máu tối đa trong 3s",
+          "interval": 6,
+          "ratio": 0.15,
+          "dur": 3
+        },
+        "3": {
+          "desc": "Mỗi 4s tạo khiên 30% máu tối đa trong 3s",
+          "interval": 4,
+          "ratio": 0.3,
+          "dur": 3
+        }
+      }
+    },
+    "gluttony_absorb": {
+      "name": "Bạo Thực Hấp Thụ",
+      "icon": "👄",
+      "color": "#c890ff",
+      "tiers": {
+        "2": {
+          "desc": "Hồi 4% HP & MP mỗi khi hạ gục / Thôn Phệ",
+          "ratio": 0.04
+        },
+        "3": {
+          "desc": "Hồi 8% HP & MP mỗi khi hạ gục / Thôn Phệ",
+          "ratio": 0.08
+        }
+      }
+    },
+    "steel_thread_pierce": {
+      "name": "Tơ Thép Xuyên Phá",
+      "icon": "🧵",
+      "color": "#d8e0f0",
+      "tiers": {
+        "2": {
+          "desc": "Đòn bắn tầm xa tách thêm 2 tia phụ tự tìm mục tiêu",
+          "count": 2
+        },
+        "3": {
+          "desc": "Đòn bắn tầm xa tách thêm 4 tia phụ tự tìm mục tiêu",
+          "count": 4
+        }
+      }
+    },
+    "true_dragon_pressure": {
+      "name": "Uy Áp Chân Long",
+      "icon": "🐉",
+      "color": "#ffd84a",
+      "tiers": {
+        "2": {
+          "desc": "+20% sát thương kỹ năng lên địch bị choáng / thiêu đốt",
+          "bonus": 0.2
+        },
+        "3": {
+          "desc": "+40% sát thương kỹ năng lên địch bị choáng / thiêu đốt",
+          "bonus": 0.4
+        }
+      },
+      "rare": true
+    }
+  },
+  "drops": {
+    "normal": 0.12,
+    "elite": 0.25,
+    "boss": 2,
+    "chest": 1,
+    "bossRarityBoost": 2,
+    "chestRarityBoost": 1,
+    "levelPerFloor": 1
+  },
+  "recipes": {
+    "leader_fang_blade": {
+      "name": "Nanh Lang Vương",
+      "base": "leader_fang_blade",
+      "fixedSigil": "storm_twin_slash",
+      "rarity": "legendary",
+      "cost": {
+        "soul_direwolf_leader": 3,
+        "gold": 300
+      }
+    },
+    "leader_mane_cloak": {
+      "name": "Áo Choàng Bờm Lang Vương",
+      "base": "leader_mane_cloak",
+      "fixedSigil": "gluttony_absorb",
+      "rarity": "legendary",
+      "cost": {
+        "soul_direwolf_leader": 2,
+        "leader_mane": 1,
+        "gold": 250
+      }
+    },
+    "storm_scale_necklace": {
+      "name": "Dây Chuyền Vảy Bão",
+      "base": "storm_scale_necklace",
+      "fixedSigil": "sage_aegis",
+      "rarity": "legendary",
+      "cost": {
+        "soul_tempest_serpent": 3,
+        "gold": 350
+      }
+    },
+    "serpent_eye_mask": {
+      "name": "Mặt Nạ Mắt Xà Bão",
+      "base": "serpent_eye_mask",
+      "fixedSigil": "true_dragon_pressure",
+      "rarity": "legendary",
+      "cost": {
+        "soul_tempest_serpent": 2,
+        "storm_scale": 1,
+        "gold": 300
+      }
+    },
+    "labyrinth_crown_ring": {
+      "name": "Nhẫn Vương Miện Mê Cung",
+      "base": "labyrinth_crown_ring",
+      "fixedSigil": "black_flame_resonance",
+      "rarity": "mythic",
+      "cost": {
+        "soul_labyrinth_guardian": 3,
+        "gold": 1500
+      }
+    }
+  },
+  "enhance": {
+    "max": 10,
+    "statPerLevel": 0.1,
+    "gold": [
+      40,
+      60,
+      90,
+      130,
+      180,
+      250,
+      340,
+      460,
+      620,
+      850
+    ],
+    "magicules": [
+      5,
+      8,
+      12,
+      18,
+      25,
+      35,
+      50,
+      70,
+      95,
+      130
+    ],
+    "successRate": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.7,
+      0.6,
+      0.5,
+      0.4
+    ]
+  },
+  "reroll": {
+    "stoneItem": "magicule_stone",
+    "cost": 1,
+    "stoneExchangeMagicules": 100
+  },
+  "salvage": {
+    "magicules": {
+      "common": 5,
+      "elite": 12,
+      "epic": 30,
+      "legendary": 80,
+      "mythic": 200
+    },
+    "stoneFrom": "epic"
+  }
+}

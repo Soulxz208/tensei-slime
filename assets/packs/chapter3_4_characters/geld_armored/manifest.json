@@ -1,0 +1,549 @@
+{
+  "character": "geld_armored",
+  "display_name": "Geld (Mặc Giáp — High Orc)",
+  "canvas_size_1x": [
+    32,
+    32
+  ],
+  "canvas_size_4x": [
+    128,
+    128
+  ],
+  "hand_size": [
+    4,
+    4
+  ],
+  "weapon_baked": false,
+  "animations": {
+    "front_idle": {
+      "view": "front",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 0,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/front/idle/geld_armored_front_idle_00.png",
+          "file_4x": "geld_armored/4x/front/idle/geld_armored_front_idle_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/front/idle/geld_armored_front_idle_01.png",
+          "file_4x": "geld_armored/4x/front/idle/geld_armored_front_idle_01.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/front/idle/geld_armored_front_idle_02.png",
+          "file_4x": "geld_armored/4x/front/idle/geld_armored_front_idle_02.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/front/idle/geld_armored_front_idle_03.png",
+          "file_4x": "geld_armored/4x/front/idle/geld_armored_front_idle_03.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    "front_walk": {
+      "view": "front",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 1,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/front/walk/geld_armored_front_walk_00.png",
+          "file_4x": "geld_armored/4x/front/walk/geld_armored_front_walk_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/front/walk/geld_armored_front_walk_01.png",
+          "file_4x": "geld_armored/4x/front/walk/geld_armored_front_walk_01.png",
+          "left_hand": [
+            2,
+            17
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/front/walk/geld_armored_front_walk_02.png",
+          "file_4x": "geld_armored/4x/front/walk/geld_armored_front_walk_02.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/front/walk/geld_armored_front_walk_03.png",
+          "file_4x": "geld_armored/4x/front/walk/geld_armored_front_walk_03.png",
+          "left_hand": [
+            4,
+            19
+          ],
+          "right_hand": [
+            24,
+            17
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    "front_attack": {
+      "view": "front",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_00.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_01.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_01.png",
+          "left_hand": [
+            2,
+            17
+          ],
+          "right_hand": [
+            26,
+            15
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_02.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_02.png",
+          "left_hand": [
+            2,
+            19
+          ],
+          "right_hand": [
+            27,
+            13
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_03.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_03.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            21
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_04.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_04.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            24,
+            20
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "geld_armored/1x/front/attack/geld_armored_front_attack_05.png",
+          "file_4x": "geld_armored/4x/front/attack/geld_armored_front_attack_05.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    "back_idle": {
+      "view": "back",
+      "animation": "idle",
+      "fps": 6,
+      "frame_count": 4,
+      "spritesheet_row": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/back/idle/geld_armored_back_idle_00.png",
+          "file_4x": "geld_armored/4x/back/idle/geld_armored_back_idle_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/back/idle/geld_armored_back_idle_01.png",
+          "file_4x": "geld_armored/4x/back/idle/geld_armored_back_idle_01.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/back/idle/geld_armored_back_idle_02.png",
+          "file_4x": "geld_armored/4x/back/idle/geld_armored_back_idle_02.png",
+          "left_hand": [
+            3,
+            19
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/back/idle/geld_armored_back_idle_03.png",
+          "file_4x": "geld_armored/4x/back/idle/geld_armored_back_idle_03.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    },
+    "back_walk": {
+      "view": "back",
+      "animation": "walk",
+      "fps": 8,
+      "frame_count": 4,
+      "spritesheet_row": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/back/walk/geld_armored_back_walk_00.png",
+          "file_4x": "geld_armored/4x/back/walk/geld_armored_back_walk_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/back/walk/geld_armored_back_walk_01.png",
+          "file_4x": "geld_armored/4x/back/walk/geld_armored_back_walk_01.png",
+          "left_hand": [
+            2,
+            17
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/back/walk/geld_armored_back_walk_02.png",
+          "file_4x": "geld_armored/4x/back/walk/geld_armored_back_walk_02.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/back/walk/geld_armored_back_walk_03.png",
+          "file_4x": "geld_armored/4x/back/walk/geld_armored_back_walk_03.png",
+          "left_hand": [
+            4,
+            19
+          ],
+          "right_hand": [
+            24,
+            17
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    "back_attack": {
+      "view": "back",
+      "animation": "attack",
+      "fps": 11,
+      "frame_count": 6,
+      "spritesheet_row": 5,
+      "frames": [
+        {
+          "index": 0,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_00.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_00.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 1,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_01.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_01.png",
+          "left_hand": [
+            2,
+            15
+          ],
+          "right_hand": [
+            26,
+            17
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        },
+        {
+          "index": 2,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_02.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_02.png",
+          "left_hand": [
+            1,
+            13
+          ],
+          "right_hand": [
+            26,
+            19
+          ],
+          "body_offset": [
+            8,
+            5
+          ]
+        },
+        {
+          "index": 3,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_03.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_03.png",
+          "left_hand": [
+            3,
+            21
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 4,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_04.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_04.png",
+          "left_hand": [
+            4,
+            20
+          ],
+          "right_hand": [
+            25,
+            19
+          ],
+          "body_offset": [
+            8,
+            7
+          ]
+        },
+        {
+          "index": 5,
+          "file_1x": "geld_armored/1x/back/attack/geld_armored_back_attack_05.png",
+          "file_4x": "geld_armored/4x/back/attack/geld_armored_back_attack_05.png",
+          "left_hand": [
+            3,
+            18
+          ],
+          "right_hand": [
+            25,
+            18
+          ],
+          "body_offset": [
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}
