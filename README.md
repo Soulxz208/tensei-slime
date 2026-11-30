@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 13)
+# Tempest Chronicles — Tensura Action-RPG (Bước 14)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -286,6 +286,27 @@ Thử nhanh: bấm Debug **🐺 Đội** (thu phục 7 đồng hành; đội m�
 - HP và hồi sinh cho đồng hành.
 - Thêm chiêu Boss: thêm một nhánh `pat` trong `EnemyAI._boss`.
 - Thay hiệu ứng vẽ bằng code bằng sprite sheet: sửa `draw` trong `VFX.DEFS[name]`.
+
+## Bước 14: Thiết kế lại bảng "Định Hướng Tiến Hoá — Đại Hiền Giả"
+
+- **Nền:** vòng tròn ma trận phép thuật và lưới lục giác mờ, xoay rất chậm (vẽ sẵn 1 lần vào canvas phụ).
+- **Cột trái (60%) — Sơ Đồ Tiến Hoá:**
+  - **Hàng trên:** 3 thẻ Định Hướng Gốc dạng thẻ đứng vát góc 45°, mỗi thẻ có:
+    - Huy hiệu vector phát sáng cỡ lớn: Kiếm; Tinh cầu Ma Tố (đung đưa); Ấn ký Bạo Thực (xoay chậm).
+    - 2 thanh chỉ số mini: ATK/DEF · MP/Kỹ năng · HP/Hút máu.
+    - Icon các loại vũ khí được phép dùng.
+    - Thẻ đang chọn có viền neon `#38BDF8`.
+  - **Hàng dưới:** 6 lá bài Tiến Hoá Hợp Thành, mỗi nhánh một màu chủ đạo (Hắc Viêm đỏ-đen · Bạo Thực tím · Bạo Phong xanh ngọc · Mê Cung vàng đất · Ảnh Đạo xanh chàm · Chân Ma Vương vàng kim).
+    - Lá bài ghép được với định hướng đang chọn thì sáng rực, có tia năng lượng (hạt sáng chạy dọc) nối từ thẻ gốc.
+    - Lá bài không ghép được hoặc khoá ở Chương 5 thì phủ kính mờ và có ổ khoá vàng.
+- **Cột phải (40%) — Khung Xem Trước:**
+  - Rimuru (sprite) cầm vũ khí đại diện của nhánh, có hào quang và hạt Ma Tố đúng màu nhánh. Standing Portrait mờ phía sau.
+  - Hộp mô tả: tên, loại nhánh, 1 câu cốt lõi, kỹ năng đặc trưng, huy hiệu vũ khí mở khoá.
+  - Nút "Đặt lại".
+  - Nút lớn phát sáng **[Kích Hoạt Tiến Hoá]** cố định ở đáy cột; khi chưa đủ điều kiện, lý do hiện ngay trong nút.
+- **Cách chọn ở Bước 2:** chọn thẳng lá bài nhánh; nhánh thứ 2 tương ứng được tự suy ra từ cặp ghép, thay cho danh sách nhánh thứ 2 cũ.
+- **Hiệu ứng kích hoạt:** 3 vòng sáng Ma Tố xanh → vàng → trắng lan ra, chữ "Tiến Hoá thành công!" và tiếng "Ting!" (`great_sage_ping`). Bảng tự đóng sau 1 giây; trong lúc đó Esc không đóng.
+- Thêm 3 icon vector cho loại vũ khí: `staff` (Trượng), `hammer` (Vũ khí nặng), `dagger` (Dao / Nhẫn Đao).
 
 ## Bước 13: Định Hướng Tiến Hoá — Đại Hiền Giả · Khoá vũ khí theo chuyên môn · Sửa UI
 

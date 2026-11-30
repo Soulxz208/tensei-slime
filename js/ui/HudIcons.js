@@ -193,6 +193,24 @@
     ] },
     skip: { layers: [{ d: 'M3 5 L11.5 12 L3 19 Z M12 5 L20.5 12 L12 19 Z', fill: G('#E0F2FE', '#38BDF8') }, { d: 'M20.5 5 H22.5 V19 H20.5 Z', fill: '#E0F2FE' }] },
     play: { layers: [{ d: 'M5 3 L20 12 L5 21 Z', fill: G('#FEF3C7', '#F59E0B') }] },
+    // Bước 14: icon loại vũ khí (bảng Định Hướng Tiến Hoá / Túi đồ)
+    staff: { rot: -35, layers: [
+      { d: 'M11 7 H13 V22.5 H11 Z', fill: G('#B45309', '#78350F') },
+      { d: 'M8.4 7.6 C8.4 4.4 15.6 4.4 15.6 7.6 L12 9.6 Z', fill: G('#FDE68A', '#B45309') },
+      { d: circ(12, 4.6, 3.4), fill: G('#E0F2FE', '#7C3AED') },
+      { d: circ(11, 3.6, 1), fill: '#fff', noInk: true },
+    ] },
+    hammer: { rot: -35, layers: [
+      { d: 'M11 9 H13 V22.5 H11 Z', fill: G('#92400E', '#451A03') },
+      { d: 'M4.5 2.6 H19.5 C20.3 2.6 21 3.3 21 4.1 V9.4 C21 10.2 20.3 10.9 19.5 10.9 H4.5 C3.7 10.9 3 10.2 3 9.4 V4.1 C3 3.3 3.7 2.6 4.5 2.6 Z', fill: G('#E2E8F0', '#475569') },
+      { d: 'M5 4.6 H19', stroke: 'rgba(255,255,255,0.75)', w: 1, noInk: true },
+    ] },
+    dagger: { rot: -45, layers: [
+      { d: 'M12 2 L14 6 V14 H10 V6 Z', fill: G('#F8FAFC', '#94A3B8') },
+      { d: 'M7.6 14 H16.4 V16 H7.6 Z', fill: G('#C4B5FD', '#4C1D95') },
+      { d: 'M11 16 H13 V21 H11 Z', fill: G('#1E293B', '#0B1526') },
+      { d: circ(12, 22, 1.3), fill: '#A78BFA' },
+    ] },
     heart: { layers: [{ d: 'M12 21 C4.6 15.6 2.2 12.2 2.2 8.6 C2.2 5.6 4.6 3.2 7.4 3.2 C9.4 3.2 11 4.4 12 6 C13 4.4 14.6 3.2 16.6 3.2 C19.4 3.2 21.8 5.6 21.8 8.6 C21.8 12.2 19.4 15.6 12 21 Z', fill: G('#FDA4AF', '#BE123C') }] },
   };
 
