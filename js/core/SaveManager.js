@@ -207,6 +207,16 @@
         if (data.storyFlags && data.storyFlags.stage_3_4) data.storyFlags.gabiruEvolved = true;
         v = 9;
       }
+      if (v < 10) {
+        // Bước 15: 7 bậc phẩm chất chuẩn nguyên tác (common→normal · elite→special · epic→unique ·
+        // legendary→legend · mythic→god). keepAll: đồ cũ giữ đủ mọi dòng chỉ số gốc — không mất đồ, không yếu đi.
+        for (const g of data.gear || []) {
+          if (!g) continue;
+          g.rarity = T.Gear.norm(g.rarity);
+          g.keepAll = true;
+        }
+        v = 10;
+      }
       data.meta.version = v;
       return data;
     },

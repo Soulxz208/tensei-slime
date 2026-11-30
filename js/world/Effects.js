@@ -136,9 +136,9 @@
           ctx.fillStyle = '#9fe8ff'; ctx.fillRect(x - 0.5 * s, y - 5 * s, s, 4 * s);
         } else if (k.type === 'gear') {
           // Trang bị: cột sáng theo màu phẩm chất + icon ô
-          const col = T.Gear.color(k.gear);
-          const ri = T.Gear.RARITY_ORDER.indexOf(k.gear.rarity);
-          if (ri >= 2) {
+          const ri = T.Gear.rank(k.gear.rarity);
+          const col = ri >= 6 ? `hsl(${(k.t * 160) % 360},90%,72%)` : T.Gear.color(k.gear); // Khởi Nguyên: đổi màu cầu vồng
+          if (ri >= 2) { // Bước 15: cột sáng từ bậc Hiếm trở lên
             const gr = ctx.createLinearGradient(0, y - 60, 0, y);
             gr.addColorStop(0, 'rgba(0,0,0,0)');
             gr.addColorStop(1, col);
@@ -188,7 +188,9 @@
         const p = cam.toScreen(k.x, k.y);
         if (p.x < -80 || p.x > T.Config.VIEW_W + 80 || p.y < -40 || p.y > T.Config.VIEW_H + 40) continue;
         const label = k.type === 'gear' ? `${T.Gear.name(k.gear)} · ${T.Gear.rarity(k.gear.rarity).name}` : (T.DataTables.item(k.itemId) || {}).name || k.itemId;
-        const col = k.type === 'gear' ? T.Gear.color(k.gear) : '#e8e8e8';
+        const rk = k.type === 'gear' ? T.Gear.rank(k.gear.rarity) : -1;
+        // Bước 15: màu chữ đúng 7 bậc · Khởi Nguyên đổi màu cầu vồng · Thần Thoại có gạch vàng kim
+        const col = k.type === 'gear' ? (rk >= 6 ? `hsl(${(k.t * 160) % 360},90%,76%)` : T.Gear.color(k.gear)) : '#e8e8e8';
         let y = Math.round(p.y - (k.type === 'gear' ? 13 : 10) * s - 8 + Math.sin(k.t * 3) * 1.5);
         const w = ctx.measureText(label).width + 12;
         for (let n = 0; n < 6; n++) {
@@ -199,9 +201,12 @@
         placed.push({ x: p.x, y, w });
         ctx.fillStyle = 'rgba(8,8,16,0.78)';
         ctx.fillRect(Math.round(p.x - w / 2), y - 9, Math.round(w), 18);
+        ctx.fillStyle = rk === 5 ? '#FBBF24' : col;
+        ctx.fillRect(Math.round(p.x - w / 2), y + 8, Math.round(w), rk >= 5 ? 2 : 1);
+        if (rk >= 4) { ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 8; }
         ctx.fillStyle = col;
-        ctx.fillRect(Math.round(p.x - w / 2), y + 8, Math.round(w), 1);
         ctx.fillText(label, Math.round(p.x), y);
+        if (rk >= 4) ctx.restore();
       }
       ctx.restore();
     }

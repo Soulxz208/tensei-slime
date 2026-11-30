@@ -8,7 +8,7 @@
  *   player      : level, exp, hp/mp, magicules (Ma Tố), gold, form (slime|human)
  *   inventory   : [{ id, qty }]
  *   equipment   : 6 ô { weapon, cloak, mask, boots, ring, necklace } → uid trong gear[]
- *   gear        : bản thể trang bị { uid, base, rarity, plus, sigils, fixed } (js/systems/Gear.js)
+ *   gear        : bản thể trang bị { uid, base, rarity, plus, sigils, fixed, extra?, keepAll? } (js/systems/Gear.js)
  *   skills      : absorbed[] (kỹ năng đã thôn phệ/sở hữu), hotbar[]
  *   classBranch : nhánh nghề (null | 'sage' | 'swordsman' | 'devourer')
  *   companions  : [{ id, joinedAt }]
@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   const T = window.Tensura;
-  const SAVE_VERSION = 9;
+  const SAVE_VERSION = 10; // Bước 15: 7 bậc phẩm chất
 
   const EQUIP_SLOTS = ['weapon', 'cloak', 'mask', 'boots', 'ring', 'necklace']; // Bước 5
 

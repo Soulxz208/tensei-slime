@@ -537,8 +537,17 @@
       const dr = (T.DataTables.raw.forge || {}).drops || {};
       const nGear = a.boss ? dr.boss || 2 : Math.random() < (dr.normal || 0.12) ? 1 : 0;
       for (let i = 0; i < nGear; i++) {
-        const g = T.Gear.roll({ boost: a.boss ? dr.bossRarityBoost || 2 : st.floor * 0.15, minRarity: a.boss ? 'epic' : null });
+        const g = T.Gear.roll({ boost: a.boss ? dr.bossRarityBoost || 2 : st.floor * 0.15, minRarity: a.boss ? 'unique' : null });
         if (g) st.effects.drop('gear', 1, a.x, a.y - 4, { gear: g });
+      }
+      // Bước 15: Thần Thoại — Boss Chương 6 (godChance) · Boss Đột Kích Bát Tinh (endgame.json raid.godChance)
+      if (a.boss) {
+        const raid = this.sceneName === 'OCTAGRAM_RAID';
+        const chance = raid ? ((T.Endgame && T.Endgame.cfg().raid) || {}).godChance || 0 : (st.chapter || 0) >= (dr.godFromChapter || 99) ? dr.godChance || 0 : 0;
+        if (chance && Math.random() < chance) {
+          const g = T.Gear.roll({ rarity: 'god' });
+          if (g) st.effects.drop('gear', 1, a.x - 10, a.y - 4, { gear: g });
+        }
       }
     },
 
@@ -581,7 +590,7 @@
       else if (k.type === 'gear') {
         G.addGear(k.gear);
         st.effects.text(k.x, k.y - 8, `+${T.Gear.name(k.gear)}`, T.Gear.color(k.gear), true);
-        if (T.Gear.RARITY_ORDER.indexOf(k.gear.rarity) >= 3) T.StoryEngine.announce(`Nhặt được ${T.Gear.name(k.gear)}!`, { icon: '✨', sub: `${T.Gear.rarity(k.gear.rarity).name} · ${T.Gear.sigilText(k.gear).join(' · ')}`, dur: 2 });
+        if (T.Gear.rank(k.gear.rarity) >= T.Gear.rank('legend')) T.StoryEngine.announce(`Nhặt được ${T.Gear.name(k.gear)}!`, { icon: '✨', sub: `${T.Gear.rarity(k.gear.rarity).name} · ${T.Gear.sigilText(k.gear).join(' · ')}`, dur: 2 });
       }
       else if (k.type === 'item') {
         G.addItem(k.itemId, k.amount);
@@ -842,7 +851,7 @@
       // Món trang bị đầu tiên (Bước 5 của hướng dẫn) rơi ngay cạnh Rimuru
       if (!G.data.storyFlags.starterGear) {
         G.setFlag('starterGear', true);
-        const g = T.Gear.create('sage_pendant', { rarity: 'elite' });
+        const g = T.Gear.create('sage_pendant', { rarity: 'special' });
         if (g) st.effects.drop('gear', 1, st.player.x + 10, st.player.y - 4, { gear: g });
       }
       if (T.Tutorial) T.Tutorial.event('veldoraAbsorbed');
@@ -865,7 +874,7 @@
       // Rương Báu: luôn rơi 1 trang bị (Tinh Anh trở lên) + 1 tiêu hao trên sàn
       const dr = (T.DataTables.raw.forge || {}).drops || {};
       for (let i = 0; i < (dr.chest || 1); i++) {
-        const g = T.Gear.roll({ boost: dr.chestRarityBoost || 1, minRarity: 'elite' });
+        const g = T.Gear.roll({ boost: dr.chestRarityBoost || 1, minRarity: 'special' });
         if (g) st.effects.drop('gear', 1, pr.x, pr.y - 8, { gear: g });
       }
       const pool = (loot.itemPool || []).filter((id) => !T.DataTables.equipment(id));

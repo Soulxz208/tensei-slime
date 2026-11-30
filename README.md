@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 14)
+# Tempest Chronicles — Tensura Action-RPG (Bước 15)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -286,6 +286,35 @@ Thử nhanh: bấm Debug **🐺 Đội** (thu phục 7 đồng hành; đội m�
 - HP và hồi sinh cho đồng hành.
 - Thêm chiêu Boss: thêm một nhánh `pat` trong `EnemyAI._boss`.
 - Thay hiệu ứng vẽ bằng code bằng sprite sheet: sửa `draw` trong `VFX.DEFS[name]`.
+
+## Bước 15: 7 bậc phẩm chất chuẩn nguyên tác Tensura
+
+| Bậc | ID | Màu | Dòng chỉ số | Khế Ước | Cường hoá tối đa | Hiệu ứng đặc biệt |
+|---|---|---|---|---|---|---|
+| Thường | `normal` | xám bạc `#94A3B8` | 1 | 0 | +4 | — |
+| Đặc Biệt | `special` | xanh lá `#22C55E` | 1 | 1 | +6 | — |
+| Hiếm | `rare` | xanh dương `#38BDF8` | 2 | 1 | +8 | — |
+| Độc Nhất | `unique` | tím chàm `#818CF8` | 2 | 2 | +10 | — |
+| Truyền Thuyết | `legend` | vàng cam `#F59E0B`, phát sáng | 3 | 2 | +10 | +3% Chí mạng |
+| Thần Thoại | `god` | đỏ hồng `#E11D48`, viền vàng kim | 3 | 2–3 (có bộ hiếm) | +10 | +4% Chí mạng · +6% Kỹ năng |
+| Khởi Nguyên | `genesis` | bạch kim `#F8FAFC`, viền cầu vồng | 4 | 3 (có bộ hiếm) | +10 | +5% Chí mạng · +8% Kỹ năng · +5% Tốc đánh |
+
+- **Số dòng chỉ số:** mẫu gốc có ít dòng hơn số dòng của bậc thì sinh thêm chỉ số phụ (lưu cố định trên món, `extra`); mẫu gốc có nhiều dòng hơn thì chỉ lấy số dòng của bậc. Cấu hình ở `forge.json → rarities`.
+- **Nguồn rơi:**
+  - Quái thường và rương chỉ ra Thường → Truyền Thuyết. Boss tối thiểu Độc Nhất.
+  - **Thần Thoại:** Boss Chương 6 (25%), Mê Cung tầng 50+ (Thủ Hộ chắc chắn rơi), Boss Đột Kích Bát Tinh (30%).
+  - **Khởi Nguyên:** Thủ Hộ Veldora tầng 100 (chắc chắn), Thủ Hộ Zegion (35%).
+- **Save cũ (lên v10):**
+  - Quy đổi bậc cũ: common → Thường, elite → Đặc Biệt, epic → Độc Nhất (cùng hệ số 1.6), legendary → Truyền Thuyết, mythic → Thần Thoại.
+  - Đồ cũ được gắn `keepAll`: giữ đủ mọi dòng chỉ số gốc, không mất món nào và không bị yếu đi. Món đang mặc vẫn mặc.
+  - `Gear.norm()` đổi tên bậc cũ ở mọi chỗ, kể cả dữ liệu chưa qua migrate.
+- **Giao diện:**
+  - Túi đồ: viền ô theo 7 màu (Thần Thoại thêm viền ngoài vàng kim, Khởi Nguyên viền cầu vồng chạy).
+  - Bộ lọc theo 7 bậc. Phân giải nhanh tối đa tới Độc Nhất, không bao giờ đụng Truyền Thuyết trở lên.
+  - Ô chi tiết món có dòng ★ hiệu ứng đặc biệt và "Cường hoá +x / tối đa +y".
+  - Nhãn đồ rơi trên sàn đúng 7 màu; Truyền Thuyết trở lên chữ phát sáng, Thần Thoại có gạch chân vàng kim, Khởi Nguyên đổi màu cầu vồng.
+  - Cột sáng trên đồ rơi xuất hiện từ bậc Hiếm trở lên.
+- Bảng Định Hướng Tiến Hoá đã bỏ ảnh Anime nền ở khung xem trước theo yêu cầu.
 
 ## Bước 14: Thiết kế lại bảng "Định Hướng Tiến Hoá — Đại Hiền Giả"
 

@@ -4,7 +4,11 @@
  * Mỗi món là 1 BẢN THỂ riêng trong GameState.data.gear:
  *   { uid, base, rarity, plus, sigils: [setId, ...], fixed: setId|null, isNew }
  *   base   → mẫu gốc trong equipment.json (slot, stats, weaponSprite)
- *   rarity → forge.json rarities (Thường/Tinh Anh/Sử Thi/Truyền Thuyết/Thần Thoại)
+ *   rarity → forge.json rarities — Bước 15: 7 bậc chuẩn nguyên tác Tensura
+ *            normal Thường · special Đặc Biệt · rare Hiếm · unique Độc Nhất · legend Truyền Thuyết ·
+ *            god Thần Thoại · genesis Khởi Nguyên  (tên bậc cũ tự quy đổi: Gear.norm)
+ *   extra  → chỉ số phụ sinh thêm khi mẫu gốc có ít dòng hơn số dòng của bậc (stats)
+ *   keepAll→ đồ từ save cũ (trước v10): giữ nguyên mọi dòng chỉ số gốc, không bị cắt bớt
  *   plus   → cường hoá +0..+10 (mỗi cấp +10% chỉ số)
  *   sigils → 1–2 ấn ký trong 6 bộ Khế Ước; fixed = ấn ký cố định của đồ rèn bộ Boss
  *
@@ -15,13 +19,24 @@
   'use strict';
   const T = window.Tensura;
 
-  const RARITY_ORDER = ['common', 'elite', 'epic', 'legendary', 'mythic'];
+  const RARITY_ORDER = ['normal', 'special', 'rare', 'unique', 'legend', 'god', 'genesis'];
+  // Bậc cũ (≤ Bước 14) → bậc mới. "mythical" là tên gọi khác của Thần Thoại.
+  const LEGACY = { common: 'normal', uncommon: 'special', elite: 'special', epic: 'unique', legendary: 'legend', mythic: 'god', mythical: 'god' };
+  // Chỉ số phụ cho bậc cao (giá trị gốc, nhân theo mult của bậc khi tính)
+  const EXTRA_POOL = {
+    weapon: { crit: 0.04, attackSpeed: 0.06, skillPower: 0.06, atk: 4 },
+    other: { hpMax: 15, def: 2, mpMax: 12, crit: 0.03, spd: 0.04, skillPower: 0.05 },
+  };
   const INT_STATS = new Set(['atk', 'def', 'hpMax', 'mpMax']);
 
   const Gear = {
     RARITY_ORDER,
+    LEGACY,
     cfg() { return T.DataTables.raw.forge || {}; },
-    rarity(r) { return (this.cfg().rarities || {})[r] || { name: r, color: '#fff', mult: 1, sigils: [1, 1], weight: 1 }; },
+    /** Chuẩn hoá tên bậc (nhận cả tên cũ). */
+    norm(r) { return RARITY_ORDER.includes(r) ? r : LEGACY[r] || 'normal'; },
+    rank(r) { return RARITY_ORDER.indexOf(this.norm(r)); },
+    rarity(r) { return (this.cfg().rarities || {})[this.norm(r)] || { name: r, color: '#94A3B8', mult: 1, sigils: [1, 1], weight: 1, stats: 9 }; },
     setDef(id) { return (this.cfg().sets || {})[id] || null; },
     setIds() { return Object.keys(this.cfg().sets || {}); },
     base(id) { return T.DataTables.equipment(id); },
@@ -36,16 +51,28 @@
     create(baseId, opts = {}) {
       const b = this.base(baseId);
       if (!b) return null;
-      const rarity = opts.rarity || b.rarity || 'common';
+      const rarity = this.norm(opts.rarity || b.rarity || 'normal');
+      const R = this.rarity(rarity);
       const lvNow = (T.GameState && T.GameState.data && T.GameState.data.player && T.GameState.data.player.level) || 1;
       const inst = { uid: this.newUid(), base: baseId, rarity, plus: opts.plus || 0, sigils: [], fixed: opts.fixed || null, isNew: true, ilv: opts.ilv || lvNow };
+      // Bước 15: mẫu gốc ít dòng hơn số dòng của bậc → sinh thêm chỉ số phụ (lưu cố định trên bản thể)
+      const baseKeys = Object.keys(b.stats || {});
+      const need = Math.max(0, (R.stats || 1) - baseKeys.length);
+      if (need) {
+        const pool = Object.entries(EXTRA_POOL[b.slot === 'weapon' ? 'weapon' : 'other']).filter(([k]) => !baseKeys.includes(k));
+        inst.extra = {};
+        for (let i = 0; i < need && pool.length; i++) {
+          const [k, v] = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+          inst.extra[k] = v;
+        }
+      }
       if (opts.sigils) inst.sigils = opts.sigils.slice();
       else {
-        const [mn, mx] = this.rarity(rarity).sigils || [1, 1];
+        const [mn, mx] = R.sigils || [1, 1];
         const n = mn + Math.floor(Math.random() * (mx - mn + 1));
         if (inst.fixed) inst.sigils.push(inst.fixed);
-        while (inst.sigils.length < Math.max(n, inst.fixed ? 2 : n)) {
-          const s = this._randomSet(inst.sigils, rarity === 'mythic');
+        while (inst.sigils.length < Math.max(n, inst.fixed ? Math.max(2, n) : n)) {
+          const s = this._randomSet(inst.sigils, !!R.rareSets);
           if (!s) break;
           inst.sigils.push(s);
         }
@@ -63,7 +90,8 @@
     rollRarity(boost = 0, minRarity = null) {
       const rs = this.cfg().rarities || {};
       let order = RARITY_ORDER.filter((r) => rs[r]);
-      if (minRarity) order = order.slice(Math.max(0, order.indexOf(minRarity)));
+      if (minRarity) order = order.slice(Math.max(0, order.indexOf(this.norm(minRarity))));
+      if (order.every((r) => !rs[r].weight)) return order[0]; // chỉ còn bậc nguồn đặc biệt
       const w = order.map((r, i) => (rs[r].weight !== undefined ? rs[r].weight : 1) * Math.pow(1 + boost * 1.6, i));
       let x = Math.random() * w.reduce((a, b) => a + b, 0);
       for (let i = 0; i < order.length; i++) { x -= w[i]; if (x <= 0) return order[i]; }
@@ -78,7 +106,7 @@
 
     /** Rơi đồ ngẫu nhiên. */
     roll({ boost = 0, minRarity = null, slot = null, rarity = null, fixed = null } = {}) {
-      return this.create(this.randomBase(slot), { rarity: rarity || this.rollRarity(boost, minRarity), fixed });
+      return this.create(this.randomBase(slot), { rarity: rarity ? this.norm(rarity) : this.rollRarity(boost, minRarity), fixed });
     },
 
     // ---------------- Lực chiến (Bước 8.2 — màn Túi đồ) ----------------
@@ -160,13 +188,22 @@
     stats(inst) {
       const b = this.base(inst.base);
       if (!b) return {};
-      const k = this.rarity(inst.rarity).mult * (1 + (inst.plus || 0) * ((this.cfg().enhance || {}).statPerLevel || 0.1));
+      const R = this.rarity(inst.rarity);
+      const k = R.mult * (1 + (inst.plus || 0) * ((this.cfg().enhance || {}).statPerLevel || 0.1));
       const out = {};
-      for (const [s, v] of Object.entries(b.stats || {})) {
-        out[s] = INT_STATS.has(s) ? Math.round(v * k) : Math.round(v * k * 1000) / 1000;
+      // Bước 15: số dòng chỉ số theo bậc (đồ save cũ keepAll → giữ đủ mọi dòng gốc)
+      let entries = Object.entries(b.stats || {});
+      if (!inst.keepAll) entries = entries.slice(0, Math.max(1, R.stats || entries.length));
+      for (const [s, v] of entries.concat(Object.entries(inst.extra || {}))) {
+        const val = (out[s] || 0) + v * k;
+        out[s] = INT_STATS.has(s) ? Math.round(val) : Math.round(val * 1000) / 1000;
       }
+      // hiệu ứng đặc biệt (Truyền Thuyết trở lên) — cộng cố định, không nhân cường hoá
+      for (const [s, v] of Object.entries(R.bonus || {})) out[s] = Math.round(((out[s] || 0) + v) * 1000) / 1000;
       return out;
     },
+    /** Dòng hiệu ứng đặc biệt của bậc (hoặc null). */
+    effectText(inst) { return this.rarity(inst.rarity).effect || null; },
     statText(inst) {
       const LBL = { atk: 'ATK', def: 'DEF', hpMax: 'HP', mpMax: 'MP', spd: 'Tốc chạy', crit: 'Chí mạng', attackSpeed: 'Tốc đánh', skillPower: 'Sức mạnh kỹ năng', magiculeGain: 'Ma Tố nhận' };
       return Object.entries(this.stats(inst)).map(([k, v]) => {
@@ -208,21 +245,23 @@
     // ---------------- Xưởng Rèn ----------------
     salvageValue(inst) {
       const cfg = this.cfg().salvage || {};
-      const m = Math.round(((cfg.magicules || {})[inst.rarity] || 5) * (1 + (inst.plus || 0) * 0.2));
-      const stones = RARITY_ORDER.indexOf(inst.rarity) >= RARITY_ORDER.indexOf(cfg.stoneFrom || 'epic') ? 1 : 0;
+      const m = Math.round(((cfg.magicules || {})[this.norm(inst.rarity)] || 5) * (1 + (inst.plus || 0) * 0.2));
+      const stones = this.rank(inst.rarity) >= this.rank(cfg.stoneFrom || 'unique') ? (this.rank(inst.rarity) >= this.rank('god') ? 2 : 1) : 0;
       return { magicules: m, stones };
     },
     enhanceCost(inst) {
       const e = this.cfg().enhance || {};
       const i = inst.plus || 0;
-      if (i >= (e.max || 10)) return null;
+      if (i >= this.enhanceMax(inst)) return null;
       return { gold: e.gold[i], magicules: e.magicules[i], rate: e.successRate[i] };
     },
+    /** Cường hoá tối đa theo bậc (Thường +4 · Đặc Biệt +6 · Hiếm +8 · Độc Nhất trở lên +10). */
+    enhanceMax(inst) { return Math.min((this.cfg().enhance || {}).max || 10, this.rarity(inst.rarity).enhanceMax || 10); },
     /** Cường hoá: trả về { ok, success, reason }. Thất bại vẫn mất phí nhưng không tụt cấp. */
     enhance(inst) {
       const G = T.GameState;
       const c = this.enhanceCost(inst);
-      if (!c) return { ok: false, reason: 'Đã đạt +10 tối đa.' };
+      if (!c) return { ok: false, reason: `Đã đạt +${this.enhanceMax(inst)} — tối đa của bậc ${this.rarity(inst.rarity).name}.` };
       if (G.data.player.gold < c.gold) return { ok: false, reason: `Thiếu Vàng (cần ${c.gold}).` };
       if (G.data.player.magicules < c.magicules) return { ok: false, reason: `Thiếu Ma Tố (cần ${c.magicules}).` };
       G.addGold(-c.gold);
@@ -242,7 +281,7 @@
       const n = inst.sigils.length;
       const out = keep.slice();
       while (out.length < n) {
-        const s = this._randomSet(out, inst.rarity === 'mythic');
+        const s = this._randomSet(out, !!this.rarity(inst.rarity).rareSets);
         if (!s) break;
         out.push(s);
       }

@@ -179,7 +179,7 @@
     lootKit() {
       ensureStarted();
       const G = T.GameState;
-      const rs = ['common', 'elite', 'epic', 'legendary', 'mythic', 'epic', 'elite', 'legendary'];
+      const rs = ['normal', 'special', 'rare', 'unique', 'legend', 'god', 'genesis', 'rare'];
       rs.forEach((r, i) => G.addGear(T.Gear.create(T.Gear.randomBase(G.EQUIP_SLOTS[i % 6]), { rarity: r })));
       G.addItem('soul_direwolf_leader', 5);
       G.addItem('soul_tempest_serpent', 5);

@@ -213,7 +213,7 @@
             if (has()) { this._go(5, 'open'); break; }
             const k = st.effects.pickups.find((x) => x.type === 'gear' && !x.collected && x.gear && x.gear.base === 'sage_pendant');
             if (k) this._target = { x: k.x, y: k.y - 4 };
-            else if (!has()) { G.addGear(T.Gear.create('sage_pendant', { rarity: 'elite' })); } // rơi mất → đưa thẳng vào Túi
+            else if (!has()) { G.addGear(T.Gear.create('sage_pendant', { rarity: 'special' })); } // rơi mất → đưa thẳng vào Túi
           } else if (s.sub === 'open') {
             G.data.ui.newEquip = true; // chấm đỏ nhấp nháy trên nút Túi đồ
             if (this._bagOpen()) this._go(5, this._equipped() ? 'close' : 'equip');

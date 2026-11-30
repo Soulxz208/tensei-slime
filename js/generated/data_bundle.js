@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-11-30T16:05:02.872Z",
+ "generatedAt": "2026-11-30T18:30:39.924Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -2006,7 +2006,14 @@ window.TENSURA_DATA_BUNDLE = {
      "guardianGuaranteed": true
     },
     "ultimateUnlockFloor": 50,
-    "clearTitle": "Chúa Tể Mê Cung Ramiris"
+    "clearTitle": "Chúa Tể Mê Cung Ramiris",
+    "genesis": {
+     "guardians": {
+      "veldora_tempest": 1,
+      "zegion": 0.35
+     },
+     "floor100Bonus": 1
+    }
    },
    "ultimates": {
     "raphael": {
@@ -2168,7 +2175,8 @@ window.TENSURA_DATA_BUNDLE = {
      }
     ],
     "shardPerBoss": 1,
-    "leaderboardSize": 10
+    "leaderboardSize": 10,
+    "godChance": 0.3
    },
    "resources": [
     {
@@ -2304,7 +2312,7 @@ window.TENSURA_DATA_BUNDLE = {
     "tempest_katana": {
      "name": "Ma Cương Đao Tempest",
      "slot": "weapon",
-     "rarity": "legendary",
+     "rarity": "legend",
      "weaponSprite": "rimuru_tempest_katana",
      "formRestriction": "human",
      "stats": {
@@ -2317,7 +2325,7 @@ window.TENSURA_DATA_BUNDLE = {
     "water_blade_crest": {
      "name": "Thủy Nhận Ma Pháp",
      "slot": "weapon",
-     "rarity": "epic",
+     "rarity": "unique",
      "weaponSprite": "rimuru_water_blade",
      "formRestriction": "slime",
      "stats": {
@@ -2330,7 +2338,7 @@ window.TENSURA_DATA_BUNDLE = {
     "gobta_club": {
      "name": "Chùy Gỗ Quấn Băng",
      "slot": "weapon",
-     "rarity": "common",
+     "rarity": "normal",
      "weaponSprite": "gobta_wrapped_club",
      "formRestriction": "human",
      "stats": {
@@ -2342,7 +2350,7 @@ window.TENSURA_DATA_BUNDLE = {
     "goblin_spear": {
      "name": "Giáo Săn Đầu Đá",
      "slot": "weapon",
-     "rarity": "common",
+     "rarity": "normal",
      "weaponSprite": "goblin_npc_spear",
      "formRestriction": "human",
      "stats": {
@@ -2354,7 +2362,7 @@ window.TENSURA_DATA_BUNDLE = {
     "goblin_dagger": {
      "name": "Dao Găm Rừng Sâu",
      "slot": "weapon",
-     "rarity": "common",
+     "rarity": "normal",
      "weaponSprite": "goblin_npc_dagger",
      "formRestriction": "human",
      "stats": {
@@ -2409,7 +2417,7 @@ window.TENSURA_DATA_BUNDLE = {
     "benimaru_odachi": {
      "name": "Hồng Liên Thái Đao",
      "slot": "weapon",
-     "rarity": "epic",
+     "rarity": "unique",
      "weaponSprite": "benimaru_guren_odachi",
      "formRestriction": "human",
      "stats": {
@@ -2421,7 +2429,7 @@ window.TENSURA_DATA_BUNDLE = {
     "gorikimaru": {
      "name": "Cự Đao Gorikimaru",
      "slot": "weapon",
-     "rarity": "epic",
+     "rarity": "unique",
      "weaponSprite": "shion_gorikimaru",
      "formRestriction": "human",
      "stats": {
@@ -2434,7 +2442,7 @@ window.TENSURA_DATA_BUNDLE = {
     "kurobe_hammer": {
      "name": "Thần Chùy Rèn Đao",
      "slot": "weapon",
-     "rarity": "uncommon",
+     "rarity": "special",
      "weaponSprite": "kurobe_forge_hammer",
      "formRestriction": "human",
      "stats": {
@@ -2447,7 +2455,7 @@ window.TENSURA_DATA_BUNDLE = {
     "spider_silk_hood": {
      "name": "Mũ Trùm Tơ Nhện",
      "slot": "mask",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "def": 2
      },
@@ -2456,7 +2464,7 @@ window.TENSURA_DATA_BUNDLE = {
     "spider_silk_robe": {
      "name": "Áo Choàng Tơ Nhện",
      "slot": "cloak",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "def": 4,
       "hpMax": 10
@@ -2466,7 +2474,7 @@ window.TENSURA_DATA_BUNDLE = {
     "wolf_fur_boots": {
      "name": "Giày Lông Sói",
      "slot": "boots",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "spd": 0.1
      },
@@ -2475,7 +2483,7 @@ window.TENSURA_DATA_BUNDLE = {
     "magicule_ring": {
      "name": "Nhẫn Tụ Ma Tố",
      "slot": "ring",
-     "rarity": "uncommon",
+     "rarity": "special",
      "stats": {
       "mpMax": 20,
       "magiculeGain": 0.1
@@ -2495,7 +2503,7 @@ window.TENSURA_DATA_BUNDLE = {
     "goblin_war_mask": {
      "name": "Mặt Nạ Chiến Goblin",
      "slot": "mask",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "def": 2,
       "crit": 0.03
@@ -2505,7 +2513,7 @@ window.TENSURA_DATA_BUNDLE = {
     "oni_horn_mask": {
      "name": "Mặt Nạ Sừng Quỷ",
      "slot": "mask",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "atk": 3,
       "def": 1
@@ -2515,7 +2523,7 @@ window.TENSURA_DATA_BUNDLE = {
     "shadow_cloak": {
      "name": "Áo Choàng Ảnh",
      "slot": "cloak",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "def": 3,
       "spd": 0.06
@@ -2525,7 +2533,7 @@ window.TENSURA_DATA_BUNDLE = {
     "dwarf_iron_boots": {
      "name": "Giày Sắt Người Lùn",
      "slot": "boots",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "def": 3,
       "hpMax": 10
@@ -2535,7 +2543,7 @@ window.TENSURA_DATA_BUNDLE = {
     "ruby_ring": {
      "name": "Nhẫn Hồng Ngọc",
      "slot": "ring",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "atk": 3,
       "crit": 0.03
@@ -2545,7 +2553,7 @@ window.TENSURA_DATA_BUNDLE = {
     "sage_pendant": {
      "name": "Dây Chuyền Hiền Giả",
      "slot": "necklace",
-     "rarity": "common",
+     "rarity": "normal",
      "stats": {
       "mpMax": 25,
       "skillPower": 0.08
@@ -2555,7 +2563,7 @@ window.TENSURA_DATA_BUNDLE = {
     "leader_fang_blade": {
      "name": "Nanh Lang Vương",
      "slot": "weapon",
-     "rarity": "legendary",
+     "rarity": "legend",
      "weaponSprite": "souei_shadow_ninjato",
      "formRestriction": "human",
      "stats": {
@@ -2570,7 +2578,7 @@ window.TENSURA_DATA_BUNDLE = {
     "leader_mane_cloak": {
      "name": "Áo Choàng Bờm Lang Vương",
      "slot": "cloak",
-     "rarity": "legendary",
+     "rarity": "legend",
      "stats": {
       "def": 6,
       "hpMax": 30,
@@ -2582,7 +2590,7 @@ window.TENSURA_DATA_BUNDLE = {
     "storm_scale_necklace": {
      "name": "Dây Chuyền Vảy Bão",
      "slot": "necklace",
-     "rarity": "legendary",
+     "rarity": "legend",
      "stats": {
       "hpMax": 40,
       "def": 4,
@@ -2594,7 +2602,7 @@ window.TENSURA_DATA_BUNDLE = {
     "serpent_eye_mask": {
      "name": "Mặt Nạ Mắt Xà Bão",
      "slot": "mask",
-     "rarity": "legendary",
+     "rarity": "legend",
      "stats": {
       "skillPower": 0.15,
       "crit": 0.06
@@ -2605,7 +2613,7 @@ window.TENSURA_DATA_BUNDLE = {
     "labyrinth_crown_ring": {
      "name": "Nhẫn Vương Miện Mê Cung",
      "slot": "ring",
-     "rarity": "mythic",
+     "rarity": "god",
      "stats": {
       "atk": 10,
       "skillPower": 0.2,
@@ -2617,7 +2625,7 @@ window.TENSURA_DATA_BUNDLE = {
     "anti_magic_mask": {
      "name": "Mặt Nạ Kháng Ma",
      "slot": "mask",
-     "rarity": "mythic",
+     "rarity": "god",
      "stats": {
       "def": 6,
       "mpMax": 30,
@@ -2790,7 +2798,7 @@ window.TENSURA_DATA_BUNDLE = {
   },
   "forge": {
    "_schema": {
-    "rarities": "Phẩm chất: màu nhãn rơi đồ, hệ số chỉ số, số ấn ký Khế Ước [min,max], trọng số rơi",
+    "rarities": "Bước 15 — 7 bậc chuẩn nguyên tác Tensura (thấp → cao): normal · special · rare · unique · legend · god · genesis. stats = số dòng chỉ số · sigils = [min,max] Khế Ước · mult = hệ số chỉ số · enhanceMax = cường hoá tối đa · bonus = hiệu ứng đặc biệt (cộng thêm) · weight = tỉ lệ rơi thường (0 = chỉ rơi từ nguồn đặc biệt). Save cũ: common→normal, elite→special, epic→unique, legendary→legend, mythic→god (GameState migrate v10).",
     "sets": "6 bộ Khế Ước Fatebound. tiers[\"2\"] kích hoạt khi đủ 2 món, tiers[\"3\"] khi đủ 3 món (mạnh hơn). Hiệu ứng code: js/systems/Gear.js + CombatSystem",
     "drops": "Tỉ lệ rơi trang bị: quái thường / boss / rương; rarityBoost dịch phẩm chất lên cao",
     "recipes": "Rèn bộ Boss tại Xưởng Rèn: tốn Mảnh Hồn Boss + Vàng → món Truyền Thuyết mang 1 Khế Ước CỐ ĐỊNH (không tẩy được) + 1 dòng phụ",
@@ -2802,55 +2810,111 @@ window.TENSURA_DATA_BUNDLE = {
    },
    "version": 1,
    "rarities": {
-    "common": {
+    "normal": {
      "name": "Thường",
-     "color": "#f2f2f2",
+     "color": "#94A3B8",
      "mult": 1,
+     "stats": 1,
      "sigils": [
-      1,
-      1
+      0,
+      0
      ],
-     "weight": 60
+     "enhanceMax": 4,
+     "weight": 56
     },
-    "elite": {
-     "name": "Tinh Anh",
-     "color": "#5ae05a",
+    "special": {
+     "name": "Đặc Biệt",
+     "color": "#22C55E",
      "mult": 1.25,
+     "stats": 1,
      "sigils": [
       1,
       1
      ],
-     "weight": 27
+     "enhanceMax": 6,
+     "weight": 26
     },
-    "epic": {
-     "name": "Sử Thi",
-     "color": "#b070ff",
-     "mult": 1.6,
+    "rare": {
+     "name": "Hiếm",
+     "color": "#38BDF8",
+     "mult": 1.4,
+     "stats": 2,
      "sigils": [
       1,
+      1
+     ],
+     "enhanceMax": 8,
+     "weight": 11
+    },
+    "unique": {
+     "name": "Độc Nhất",
+     "color": "#818CF8",
+     "mult": 1.6,
+     "stats": 2,
+     "sigils": [
+      2,
       2
      ],
-     "weight": 9.5
+     "enhanceMax": 10,
+     "weight": 5
     },
-    "legendary": {
+    "legend": {
      "name": "Truyền Thuyết",
-     "color": "#ff9a2a",
+     "color": "#F59E0B",
      "mult": 2,
+     "stats": 3,
      "sigils": [
       2,
       2
      ],
-     "weight": 3
+     "enhanceMax": 10,
+     "weight": 2,
+     "glow": true,
+     "bonus": {
+      "crit": 0.03
+     },
+     "effect": "Hiệu ứng Truyền Thuyết: +3% Chí mạng"
     },
-    "mythic": {
+    "god": {
      "name": "Thần Thoại",
-     "color": "#ff3a3a",
+     "color": "#E11D48",
+     "border": "#FBBF24",
      "mult": 2.6,
+     "stats": 3,
      "sigils": [
       2,
-      2
+      3
      ],
-     "weight": 0
+     "enhanceMax": 10,
+     "weight": 0,
+     "glow": true,
+     "rareSets": true,
+     "bonus": {
+      "crit": 0.04,
+      "skillPower": 0.06
+     },
+     "effect": "Thần lực: +4% Chí mạng · +6% Sức mạnh kỹ năng"
+    },
+    "genesis": {
+     "name": "Khởi Nguyên",
+     "color": "#F8FAFC",
+     "border": "rainbow",
+     "mult": 3.2,
+     "stats": 4,
+     "sigils": [
+      3,
+      3
+     ],
+     "enhanceMax": 10,
+     "weight": 0,
+     "glow": true,
+     "rareSets": true,
+     "bonus": {
+      "crit": 0.05,
+      "skillPower": 0.08,
+      "attackSpeed": 0.05
+     },
+     "effect": "Khởi Nguyên: +5% Chí mạng · +8% Kỹ năng · +5% Tốc đánh"
     }
    },
    "sets": {
@@ -2957,14 +3021,17 @@ window.TENSURA_DATA_BUNDLE = {
     "chest": 1,
     "bossRarityBoost": 2,
     "chestRarityBoost": 1,
-    "levelPerFloor": 1
+    "levelPerFloor": 1,
+    "godFromChapter": 6,
+    "godChance": 0.25,
+    "_note": "Thần Thoại: Boss Chương 6 (godChance) · Mê Cung tầng 50+ (endgame.json labyrinth.mythic) · Đột Kích Bát Tinh (endgame.json raid.godChance). Khởi Nguyên: endgame.json labyrinth.genesis (Tầng 100 / Thủ Hộ Zegion & Veldora)."
    },
    "recipes": {
     "leader_fang_blade": {
      "name": "Nanh Lang Vương",
      "base": "leader_fang_blade",
      "fixedSigil": "storm_twin_slash",
-     "rarity": "legendary",
+     "rarity": "legend",
      "cost": {
       "soul_direwolf_leader": 3,
       "gold": 300
@@ -2974,7 +3041,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Áo Choàng Bờm Lang Vương",
      "base": "leader_mane_cloak",
      "fixedSigil": "gluttony_absorb",
-     "rarity": "legendary",
+     "rarity": "legend",
      "cost": {
       "soul_direwolf_leader": 2,
       "leader_mane": 1,
@@ -2985,7 +3052,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Dây Chuyền Vảy Bão",
      "base": "storm_scale_necklace",
      "fixedSigil": "sage_aegis",
-     "rarity": "legendary",
+     "rarity": "legend",
      "cost": {
       "soul_tempest_serpent": 3,
       "gold": 350
@@ -2995,7 +3062,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Mặt Nạ Mắt Xà Bão",
      "base": "serpent_eye_mask",
      "fixedSigil": "true_dragon_pressure",
-     "rarity": "legendary",
+     "rarity": "legend",
      "cost": {
       "soul_tempest_serpent": 2,
       "storm_scale": 1,
@@ -3006,7 +3073,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Nhẫn Vương Miện Mê Cung",
      "base": "labyrinth_crown_ring",
      "fixedSigil": "black_flame_resonance",
-     "rarity": "mythic",
+     "rarity": "god",
      "cost": {
       "soul_labyrinth_guardian": 3,
       "gold": 1500
@@ -3060,13 +3127,15 @@ window.TENSURA_DATA_BUNDLE = {
    },
    "salvage": {
     "magicules": {
-     "common": 5,
-     "elite": 12,
-     "epic": 30,
-     "legendary": 80,
-     "mythic": 200
+     "normal": 5,
+     "special": 12,
+     "rare": 20,
+     "unique": 30,
+     "legend": 80,
+     "god": 200,
+     "genesis": 500
     },
-    "stoneFrom": "epic"
+    "stoneFrom": "unique"
    }
   },
   "hub": {
@@ -6510,7 +6579,7 @@ window.TENSURA_DATA_BUNDLE = {
         ],
         "grantGear": {
          "base": "anti_magic_mask",
-         "rarity": "mythic",
+         "rarity": "god",
          "fixed": "sage_aegis"
         },
         "unlockChapter": 3,

@@ -233,19 +233,34 @@
   }
   const METALS = ['#b8c4d8', '#c89a5a', '#9a8ad0', '#7ac0b0', '#d0866a', '#8aa0c0'];
   function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
-  /** Kiểu ô theo phẩm chất: nền + viền (Trắng · Xanh lá · Tím · Cam · Đỏ Thần Thoại phát sáng). */
+  /**
+   * Bước 15 — viền ô theo 7 bậc chuẩn nguyên tác Tensura:
+   * Thường xám bạc · Đặc Biệt xanh lá · Hiếm xanh dương · Độc Nhất tím chàm · Truyền Thuyết vàng cam phát sáng ·
+   * Thần Thoại đỏ hồng viền vàng kim · Khởi Nguyên trắng bạch kim viền cầu vồng phát sáng đa sắc.
+   */
   const TIER = {
-    common: { bd: '#E2E8F0', rank: 0 },
-    elite: { bd: '#4ADE80', rank: 1 },
-    epic: { bd: '#38BDF8', rank: 2 }, // Xanh dương
-    legendary: { bd: '#A855F7', rank: 3 }, // Tím
-    mythic: { bd: '#F43F5E', rank: 5, glow: true }, // Đỏ Thần Thoại
+    normal: { bd: '#94A3B8', rank: 0 },
+    special: { bd: '#22C55E', rank: 1 },
+    rare: { bd: '#38BDF8', rank: 2 },
+    unique: { bd: '#818CF8', rank: 3 },
+    legend: { bd: '#F59E0B', rank: 4, glow: true },
+    god: { bd: '#E11D48', rank: 5, glow: true, gold: true },
+    genesis: { bd: '#F8FAFC', rank: 6, glow: true, rainbow: true },
   };
-  // Cam: đồ rèn bộ Boss (fixed) bậc Truyền Thuyết → đủ 6 sắc Trắng/Xanh lá/Xanh dương/Tím/Cam/Đỏ
+  // tương thích tên bậc cũ (thẻ nguyên liệu hiếm dùng lại kiểu ô)
+  TIER.common = TIER.normal; TIER.elite = TIER.special; TIER.epic = TIER.unique; TIER.legendary = TIER.legend; TIER.mythic = TIER.god;
   function tierOf(g) {
     if (!g) return null;
-    if (g.rarity === 'legendary' && g.fixed) return { bd: '#F59E0B', rank: 4 };
-    return TIER[g.rarity] || TIER.common;
+    return TIER[T.Gear.norm(g.rarity)] || TIER.normal;
+  }
+  const RAINBOW = ['#F43F5E', '#F59E0B', '#FDE047', '#22C55E', '#38BDF8', '#818CF8', '#E879F9'];
+  /** Viền cầu vồng chạy vòng quanh ô (Khởi Nguyên). */
+  function rainbowStroke(ctx, x, y, w, h, lw) {
+    const t = performance.now() / 900;
+    const g = ctx.createLinearGradient(x + Math.cos(t) * w, y + Math.sin(t) * h, x + w - Math.cos(t) * w, y + h - Math.sin(t) * h);
+    RAINBOW.forEach((c, i) => g.addColorStop(i / (RAINBOW.length - 1), c));
+    ctx.strokeStyle = g; ctx.lineWidth = lw;
+    ctx.strokeRect(x, y, w, h);
   }
   /** Ô vuông: nền chàm #0E1B30, viền màu phẩm chất, phát sáng VIỀN TRONG khi chọn hoặc món bậc cao. */
   function cell(ctx, r, o) {
@@ -259,18 +274,18 @@
     px(ctx, r.x, r.y, r.w, r.h, C.ink);
     ctx.shadowBlur = 0;
     px(ctx, r.x + 1, r.y + 1, r.w - 2, r.h - 2, o.bg || C.cell);
-    // viền phẩm chất
-    ctx.strokeStyle = tier.bd;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4);
+    // viền phẩm chất (Thần Thoại: thêm viền vàng kim · Khởi Nguyên: viền cầu vồng)
+    if (tier.rainbow) rainbowStroke(ctx, r.x + 2, r.y + 2, r.w - 4, r.h - 4, 2.5);
+    else { ctx.strokeStyle = tier.bd; ctx.lineWidth = 2; ctx.strokeRect(r.x + 2, r.y + 2, r.w - 4, r.h - 4); }
+    if (tier.gold) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1; ctx.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1); }
     // inner glow
     const glow = o.selected || tier.rank >= 2;
     if (glow) {
       ctx.beginPath(); ctx.rect(r.x + 3, r.y + 3, r.w - 6, r.h - 6); ctx.clip();
-      ctx.shadowColor = tier.bd;
+      ctx.shadowColor = tier.rainbow ? RAINBOW[Math.floor(performance.now() / 250) % RAINBOW.length] : tier.bd;
       ctx.shadowBlur = o.selected ? 16 : tier.rank >= 4 ? 12 : 8;
       ctx.lineWidth = 6;
-      ctx.strokeStyle = tier.bd;
+      ctx.strokeStyle = tier.rainbow ? ctx.shadowColor : tier.bd;
       ctx.strokeRect(r.x - 1, r.y - 1, r.w + 2, r.h + 2);
     }
     ctx.restore();
@@ -326,8 +341,11 @@
   // Ô trang bị quanh nhân vật: trái (khóa · Dây chuyền · Nhẫn · Giày) — phải (Vũ khí phụ · Mũ/Mặt nạ · Áo choàng · Vũ khí)
   const SLOTS_L = ['lock', 'necklace', 'ring', 'boots'];
   const SLOTS_R = ['alt', 'mask', 'cloak', 'weapon'];
+  // Bước 15: phân giải nhanh tối đa tới bậc (không bao giờ đụng Truyền Thuyết trở lên)
+  const SALV_TIERS = [{ id: 'normal', name: 'Thường' }, { id: 'special', name: '≤ Đặc Biệt' }, { id: 'rare', name: '≤ Hiếm' }, { id: 'unique', name: '≤ Độc Nhất' }];
   const SORTS = [{ id: 'rarity', name: 'Phẩm chất ↓' }, { id: 'power', name: 'Lực chiến ↓' }, { id: 'new', name: 'Mới nhặt' }, { id: 'plus', name: 'Cường hoá ↓' }];
-  const MIN_RAR = [{ id: null, name: 'Mọi phẩm chất' }, { id: 'elite', name: '≥ Tinh Anh' }, { id: 'epic', name: '≥ Sử Thi' }, { id: 'legendary', name: '≥ Truyền Thuyết' }, { id: 'mythic', name: 'Thần Thoại' }];
+  // Bước 15: lọc theo 7 bậc phẩm chất
+  const MIN_RAR = [{ id: null, name: 'Mọi phẩm chất' }, { id: 'special', name: '≥ Đặc Biệt' }, { id: 'rare', name: '≥ Hiếm' }, { id: 'unique', name: '≥ Độc Nhất' }, { id: 'legend', name: '≥ Truyền Thuyết' }, { id: 'god', name: '≥ Thần Thoại' }, { id: 'genesis', name: 'Khởi Nguyên' }];
 
   const L = {
     panel: { x: 10, y: 8, w: 940, h: 524 },
@@ -371,13 +389,13 @@
         const f = FILTERS[this.filter].id;
         const ro = T.Gear.RARITY_ORDER;
         const minR = MIN_RAR[this.minRar].id;
-        let list = G.data.gear.filter((g) => !G.isEquipped(g.uid) && (f === 'all' || T.Gear.slotOf(g) === f) && (!minR || ro.indexOf(g.rarity) >= ro.indexOf(minR)));
+        let list = G.data.gear.filter((g) => !G.isEquipped(g.uid) && (f === 'all' || T.Gear.slotOf(g) === f) && (!minR || T.Gear.rank(g.rarity) >= T.Gear.rank(minR)));
         const s = SORTS[this.sort].id;
         const by = {
-          rarity: (a, b) => ro.indexOf(b.rarity) - ro.indexOf(a.rarity) || T.Gear.power(b) - T.Gear.power(a),
+          rarity: (a, b) => T.Gear.rank(b.rarity) - T.Gear.rank(a.rarity) || T.Gear.power(b) - T.Gear.power(a),
           power: (a, b) => T.Gear.power(b) - T.Gear.power(a),
           new: (a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || G.data.gear.indexOf(b) - G.data.gear.indexOf(a),
-          plus: (a, b) => (b.plus || 0) - (a.plus || 0) || ro.indexOf(b.rarity) - ro.indexOf(a.rarity),
+          plus: (a, b) => (b.plus || 0) - (a.plus || 0) || T.Gear.rank(b.rarity) - T.Gear.rank(a.rarity),
         }[s];
         return list.sort(by).map((g) => ({ kind: 'gear', g }));
       }
@@ -417,7 +435,7 @@
       else acts.push({ label: 'Tháo', kind: 'wood', run: () => { if (G.data.equipment[slot] === g.uid) G.unequip(slot); this.tip = null; } });
       if (slot === 'weapon' && !eq) acts.push({ label: 'V.khí phụ', kind: 'wood', disabled: !fitW.ok, why: fitW.ok ? null : `Không hợp nhánh: ${fitW.short}.`, run: () => { if (G.setAltWeapon(g.uid)) T.toast('Đã đặt làm vũ khí phụ'); this.tip = null; } });
       const sv = T.Gear.salvageValue(g);
-      const pricey = T.Gear.RARITY_ORDER.indexOf(g.rarity) >= 2 || (g.plus || 0) > 0;
+      const pricey = T.Gear.rank(g.rarity) >= T.Gear.rank('rare') || (g.plus || 0) > 0;
       acts.push({
         label: this.confirm === g.uid ? 'Chắc chắn?' : 'Phân giải', kind: 'brick', disabled: eq,
         run: () => {
@@ -460,8 +478,8 @@
     _quickSalvageList() {
       const G = T.GameState;
       const ro = T.Gear.RARITY_ORDER;
-      const max = ['common', 'elite', 'epic'][this.salvTier];
-      return G.data.gear.filter((g) => !G.isEquipped(g.uid) && ro.indexOf(g.rarity) <= ro.indexOf(max) && !(g.plus > 0));
+      const max = SALV_TIERS[this.salvTier].id;
+      return G.data.gear.filter((g) => !G.isEquipped(g.uid) && T.Gear.rank(g.rarity) <= T.Gear.rank(max) && !(g.plus > 0));
     }
 
     // ---------- Cập nhật ----------
@@ -866,7 +884,7 @@
         if (it.kind === 'gear') {
           cell(ctx, r, { tier: tierOf(it.g), selected: sel });
           gearIcon(ctx, it.g, r.x + 4, r.y + 4, r.w - 8);
-          if (it.g.rarity === 'mythic' && it.g.ilv) label(ctx, `LV${it.g.ilv}`, r.x + r.w / 2, r.y + r.h / 2, { size: 15, align: 'center', color: '#ff3a3a', stroke: '#2a0004', lw: 3 });
+          if (T.Gear.rank(it.g.rarity) >= 5 && it.g.ilv) label(ctx, `LV${it.g.ilv}`, r.x + r.w / 2, r.y + r.h / 2, { size: 15, align: 'center', color: it.g.rarity === 'genesis' ? '#F8FAFC' : '#FB7185', stroke: '#2a0004', lw: 3 });
           if (it.g.plus) label(ctx, `+${it.g.plus}`, r.x + r.w - 5, r.y + r.h - 9, { size: 11, align: 'right', color: '#fff' });
           if (T.Gear.isUpgrade(it.g)) {
             // mũi tên xanh lá "mạnh hơn"
@@ -921,6 +939,9 @@
         title = T.Gear.name(g); col = T.Gear.color(g);
         sub = `${T.Gear.rarity(g.rarity).name} · ${(T.DataTables.equipmentSlots()[T.Gear.slotOf(g)] || {}).name}${g.ilv ? ` · Lv${g.ilv}` : ''}`;
         lines.push({ t: T.Gear.statText(g).join(' · '), c: '#9af0b0' });
+        const eff = T.Gear.effectText(g); // Bước 15: hiệu ứng đặc biệt (Truyền Thuyết trở lên)
+        if (eff) lines.push({ t: `★ ${eff}`, c: T.Gear.color(g) });
+        lines.push({ t: `Cường hoá +${g.plus || 0} / tối đa +${T.Gear.enhanceMax(g)}`, c: '#94A3B8' });
         const cur = T.GameState.getGear(T.GameState.data.equipment[T.Gear.slotOf(g)]);
         if (!T.GameState.isEquipped(g.uid)) {
           const d = T.Gear.power(g) - T.Gear.power(cur);
@@ -999,9 +1020,8 @@
         MIN_RAR.forEach((s, i) => btn({ x: ix + (i % 3) * 164, y: iy + 142 + Math.floor(i / 3) * 44, w: 156, h: 38 }, s.name, i === this.minRar ? 'orange' : 'wood', () => { this.minRar = i; this.scrollT = 0; }, { size: 13 }));
         btn({ x: box.x + box.w - 200, y: box.y + box.h - 58, w: 180, h: 42 }, 'Xong', 'orange', () => this._closePopup(), { size: 16 });
       } else if (p.type === 'salvage') {
-        const tiers = ['Thường', '≤ Tinh Anh', '≤ Sử Thi'];
         label(ctx, 'Phân rã các món CHƯA MẶC, chưa cường hoá, phẩm chất:', ix, iy + 8, { size: 13, color: '#CBD5E1', stroke: false });
-        tiers.forEach((s, i) => btn({ x: ix + i * 166, y: iy + 24, w: 158, h: 40 }, s, i === this.salvTier ? 'orange' : 'wood', () => { this.salvTier = i; }, { size: 14 }));
+        SALV_TIERS.forEach((s, i) => btn({ x: ix + i * 124, y: iy + 24, w: 118, h: 40 }, s.name, i === this.salvTier ? 'orange' : 'wood', () => { this.salvTier = i; }, { size: 13, color: s.color }));
         const ls = this._quickSalvageList();
         let mag = 0, st = 0;
         for (const g of ls) { const v = T.Gear.salvageValue(g); mag += v.magicules; st += v.stones || 0; }

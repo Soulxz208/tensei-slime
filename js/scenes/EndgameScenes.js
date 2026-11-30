@@ -10,7 +10,7 @@
  *   Mỗi tầng: map Soul Knight ngẫu nhiên, chỉ số quái theo T.Endgame.scaleFor(tầng).
  *   Tầng chia hết cho 10 → phòng Boss có Thủ Hộ Mê Cung; vượt qua → mở checkpoint tầng kế tiếp
  *   và hỏi "Tiếp tục / Về Làng". Mỗi tầng vượt qua: ghi kỷ lục, thưởng, hồi 20% HP/MP.
- *   Tầng > 50: trang bị Thần Thoại (Đỏ) mang bộ Uy Áp Chân Long có thể rơi.
+ *   Tầng > 50: trang bị Thần Thoại mang bộ Uy Áp Chân Long có thể rơi · Thủ Hộ Zegion (35%) / Veldora Tầng 100 (chắc chắn): Khởi Nguyên.
  *
  * OCTAGRAM_RAID params: {}
  *   Đấu trường phòng thủ; mỗi "đợt" là 1 Ma Vương (endgame.json → raid.bosses). Chỉ số tăng theo vòng.
@@ -54,7 +54,9 @@
         { text: `Kỷ lục: Tầng ${L.best} · Quái ×${st.stage.monsterScale}`, done: st.floor <= L.best, optional: true },
       ];
       const mc = E().mythicChance(st.floor);
-      if (mc > 0) out.push({ text: `Thần Thoại (Đỏ): ${Math.round(mc * 100)}%/món${g ? ' · Thủ Hộ chắc chắn rơi' : ''}`, done: false, optional: true });
+      if (mc > 0) out.push({ text: `Thần Thoại: ${Math.round(mc * 100)}%/món${g ? ' · Thủ Hộ chắc chắn rơi' : ''}`, done: false, optional: true });
+      const gc = g ? E().genesisChance(g.monster, st.floor) : 0; // Bước 15: Khởi Nguyên
+      if (gc > 0) out.push({ text: `Khởi Nguyên: ${gc >= 1 ? 'chắc chắn rơi' : Math.round(gc * 100) + '%'} khi hạ Thủ Hộ`, done: false, optional: true });
       return out;
     },
     _afterEnter(params) {
@@ -78,7 +80,7 @@
         lines: () => [
           { t: `Checkpoint mới: có thể xuất phát lại từ Tầng ${next} ở Cổng Mê Cung.`, bold: true, color: '#ffe9a0', gap: 6 },
           `Kỷ lục: Tầng ${E().state().labyrinth.best} · Tầng kế tiếp: quái ×${E().scaleFor(next)}`,
-          E().mythicChance(next) > 0 ? { t: `Thần Thoại (Đỏ) rơi ${Math.round(E().mythicChance(next) * 100)}% mỗi món`, color: '#ff6a6a' } : '',
+          E().mythicChance(next) > 0 ? { t: `Thần Thoại rơi ${Math.round(E().mythicChance(next) * 100)}% mỗi món`, color: '#FB7185' } : '',
           `HP ${G.data.player.hp}/${G.getStats().maxHp} · MP ${G.data.player.mp}/${G.getStats().maxMp}`,
         ],
         buttons: () => [
@@ -125,10 +127,15 @@
         const g = E().rollMythic();
         if (g) st.effects.drop('gear', 1, a.x, a.y - 4, { gear: g });
       }
+      // Bước 15: Khởi Nguyên — Thủ Hộ Veldora (Tầng 100, chắc chắn) · Thủ Hộ Zegion (35%)
+      if (a.boss && Math.random() < E().genesisChance(a.refId, f)) {
+        const g = E().rollGenesis();
+        if (g) st.effects.drop('gear', 1, a.x + 10, a.y - 4, { gear: g });
+      }
       const dr = (T.DataTables.raw.forge || {}).drops || {};
       const n = a.boss ? dr.boss || 2 : Math.random() < (dr.normal || 0.12) + f * 0.001 ? 1 : 0;
       for (let i = 0; i < n; i++) {
-        const g = mc > 0 && Math.random() < mc ? E().rollMythic() : T.Gear.roll({ boost: a.boss ? 2.5 : 0.5 + f * 0.02, minRarity: a.boss ? 'epic' : f > 30 ? 'elite' : null });
+        const g = mc > 0 && Math.random() < mc ? E().rollMythic() : T.Gear.roll({ boost: a.boss ? 2.5 : 0.5 + f * 0.02, minRarity: a.boss ? 'unique' : f > 30 ? 'special' : null });
         if (g) st.effects.drop('gear', 1, a.x, a.y - 4, { gear: g });
       }
     },

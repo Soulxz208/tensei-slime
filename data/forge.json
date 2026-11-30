@@ -1,6 +1,6 @@
 {
   "_schema": {
-    "rarities": "Phẩm chất: màu nhãn rơi đồ, hệ số chỉ số, số ấn ký Khế Ước [min,max], trọng số rơi",
+    "rarities": "Bước 15 — 7 bậc chuẩn nguyên tác Tensura (thấp → cao): normal · special · rare · unique · legend · god · genesis. stats = số dòng chỉ số · sigils = [min,max] Khế Ước · mult = hệ số chỉ số · enhanceMax = cường hoá tối đa · bonus = hiệu ứng đặc biệt (cộng thêm) · weight = tỉ lệ rơi thường (0 = chỉ rơi từ nguồn đặc biệt). Save cũ: common→normal, elite→special, epic→unique, legendary→legend, mythic→god (GameState migrate v10).",
     "sets": "6 bộ Khế Ước Fatebound. tiers[\"2\"] kích hoạt khi đủ 2 món, tiers[\"3\"] khi đủ 3 món (mạnh hơn). Hiệu ứng code: js/systems/Gear.js + CombatSystem",
     "drops": "Tỉ lệ rơi trang bị: quái thường / boss / rương; rarityBoost dịch phẩm chất lên cao",
     "recipes": "Rèn bộ Boss tại Xưởng Rèn: tốn Mảnh Hồn Boss + Vàng → món Truyền Thuyết mang 1 Khế Ước CỐ ĐỊNH (không tẩy được) + 1 dòng phụ",
@@ -12,55 +12,111 @@
   },
   "version": 1,
   "rarities": {
-    "common": {
+    "normal": {
       "name": "Thường",
-      "color": "#f2f2f2",
+      "color": "#94A3B8",
       "mult": 1.0,
+      "stats": 1,
       "sigils": [
-        1,
-        1
+        0,
+        0
       ],
-      "weight": 60
+      "enhanceMax": 4,
+      "weight": 56
     },
-    "elite": {
-      "name": "Tinh Anh",
-      "color": "#5ae05a",
+    "special": {
+      "name": "Đặc Biệt",
+      "color": "#22C55E",
       "mult": 1.25,
+      "stats": 1,
       "sigils": [
         1,
         1
       ],
-      "weight": 27
+      "enhanceMax": 6,
+      "weight": 26
     },
-    "epic": {
-      "name": "Sử Thi",
-      "color": "#b070ff",
-      "mult": 1.6,
+    "rare": {
+      "name": "Hiếm",
+      "color": "#38BDF8",
+      "mult": 1.4,
+      "stats": 2,
       "sigils": [
         1,
+        1
+      ],
+      "enhanceMax": 8,
+      "weight": 11
+    },
+    "unique": {
+      "name": "Độc Nhất",
+      "color": "#818CF8",
+      "mult": 1.6,
+      "stats": 2,
+      "sigils": [
+        2,
         2
       ],
-      "weight": 9.5
+      "enhanceMax": 10,
+      "weight": 5
     },
-    "legendary": {
+    "legend": {
       "name": "Truyền Thuyết",
-      "color": "#ff9a2a",
+      "color": "#F59E0B",
       "mult": 2.0,
+      "stats": 3,
       "sigils": [
         2,
         2
       ],
-      "weight": 3
+      "enhanceMax": 10,
+      "weight": 2,
+      "glow": true,
+      "bonus": {
+        "crit": 0.03
+      },
+      "effect": "Hiệu ứng Truyền Thuyết: +3% Chí mạng"
     },
-    "mythic": {
+    "god": {
       "name": "Thần Thoại",
-      "color": "#ff3a3a",
+      "color": "#E11D48",
+      "border": "#FBBF24",
       "mult": 2.6,
+      "stats": 3,
       "sigils": [
         2,
-        2
+        3
       ],
-      "weight": 0
+      "enhanceMax": 10,
+      "weight": 0,
+      "glow": true,
+      "rareSets": true,
+      "bonus": {
+        "crit": 0.04,
+        "skillPower": 0.06
+      },
+      "effect": "Thần lực: +4% Chí mạng · +6% Sức mạnh kỹ năng"
+    },
+    "genesis": {
+      "name": "Khởi Nguyên",
+      "color": "#F8FAFC",
+      "border": "rainbow",
+      "mult": 3.2,
+      "stats": 4,
+      "sigils": [
+        3,
+        3
+      ],
+      "enhanceMax": 10,
+      "weight": 0,
+      "glow": true,
+      "rareSets": true,
+      "bonus": {
+        "crit": 0.05,
+        "skillPower": 0.08,
+        "attackSpeed": 0.05
+      },
+      "effect": "Khởi Nguyên: +5% Chí mạng · +8% Kỹ năng · +5% Tốc đánh"
     }
   },
   "sets": {
@@ -167,14 +223,17 @@
     "chest": 1,
     "bossRarityBoost": 2,
     "chestRarityBoost": 1,
-    "levelPerFloor": 1
+    "levelPerFloor": 1,
+    "godFromChapter": 6,
+    "godChance": 0.25,
+    "_note": "Thần Thoại: Boss Chương 6 (godChance) · Mê Cung tầng 50+ (endgame.json labyrinth.mythic) · Đột Kích Bát Tinh (endgame.json raid.godChance). Khởi Nguyên: endgame.json labyrinth.genesis (Tầng 100 / Thủ Hộ Zegion & Veldora)."
   },
   "recipes": {
     "leader_fang_blade": {
       "name": "Nanh Lang Vương",
       "base": "leader_fang_blade",
       "fixedSigil": "storm_twin_slash",
-      "rarity": "legendary",
+      "rarity": "legend",
       "cost": {
         "soul_direwolf_leader": 3,
         "gold": 300
@@ -184,7 +243,7 @@
       "name": "Áo Choàng Bờm Lang Vương",
       "base": "leader_mane_cloak",
       "fixedSigil": "gluttony_absorb",
-      "rarity": "legendary",
+      "rarity": "legend",
       "cost": {
         "soul_direwolf_leader": 2,
         "leader_mane": 1,
@@ -195,7 +254,7 @@
       "name": "Dây Chuyền Vảy Bão",
       "base": "storm_scale_necklace",
       "fixedSigil": "sage_aegis",
-      "rarity": "legendary",
+      "rarity": "legend",
       "cost": {
         "soul_tempest_serpent": 3,
         "gold": 350
@@ -205,7 +264,7 @@
       "name": "Mặt Nạ Mắt Xà Bão",
       "base": "serpent_eye_mask",
       "fixedSigil": "true_dragon_pressure",
-      "rarity": "legendary",
+      "rarity": "legend",
       "cost": {
         "soul_tempest_serpent": 2,
         "storm_scale": 1,
@@ -216,7 +275,7 @@
       "name": "Nhẫn Vương Miện Mê Cung",
       "base": "labyrinth_crown_ring",
       "fixedSigil": "black_flame_resonance",
-      "rarity": "mythic",
+      "rarity": "god",
       "cost": {
         "soul_labyrinth_guardian": 3,
         "gold": 1500
@@ -270,12 +329,14 @@
   },
   "salvage": {
     "magicules": {
-      "common": 5,
-      "elite": 12,
-      "epic": 30,
-      "legendary": 80,
-      "mythic": 200
+      "normal": 5,
+      "special": 12,
+      "rare": 20,
+      "unique": 30,
+      "legend": 80,
+      "god": 200,
+      "genesis": 500
     },
-    "stoneFrom": "epic"
+    "stoneFrom": "unique"
   }
 }

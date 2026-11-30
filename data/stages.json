@@ -524,7 +524,7 @@
             ],
             "grantGear": {
               "base": "anti_magic_mask",
-              "rarity": "mythic",
+              "rarity": "god",
               "fixed": "sage_aegis"
             },
             "unlockChapter": 3,

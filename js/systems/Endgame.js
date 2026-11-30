@@ -100,10 +100,20 @@
       if (!M.fromFloor || f <= M.fromFloor) return 0;
       return Math.min(0.5, (M.chance || 0) + (M.perFloor || 0) * (f - M.fromFloor));
     },
-    /** Trang bị Thần Thoại (Đỏ) mang bộ hiếm cố định. */
+    /** Trang bị Thần Thoại (god) mang bộ hiếm cố định. */
     rollMythic() {
       const M = this.lab().mythic || {};
-      return T.Gear.roll({ rarity: 'mythic', fixed: M.set || null });
+      return T.Gear.roll({ rarity: 'god', fixed: M.set || null });
+    },
+    /** Bước 15 — tỉ lệ rơi Khởi Nguyên (genesis) của Boss/Thủ Hộ Mê Cung (0 nếu không thuộc nguồn). */
+    genesisChance(refId, floor) {
+      const Gn = this.lab().genesis || {};
+      const c = (Gn.guardians || {})[refId] || 0;
+      return floor >= 100 ? Math.max(c, Gn.floor100Bonus || 0) : c;
+    },
+    rollGenesis() {
+      const M = this.lab().mythic || {};
+      return T.Gear.roll({ rarity: 'genesis', fixed: M.set || null });
     },
 
     // ================= Ultimate Skill =================

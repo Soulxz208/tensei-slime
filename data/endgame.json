@@ -227,7 +227,14 @@
       "guardianGuaranteed": true
     },
     "ultimateUnlockFloor": 50,
-    "clearTitle": "Chúa Tể Mê Cung Ramiris"
+    "clearTitle": "Chúa Tể Mê Cung Ramiris",
+    "genesis": {
+      "guardians": {
+        "veldora_tempest": 1.0,
+        "zegion": 0.35
+      },
+      "floor100Bonus": 1
+    }
   },
   "ultimates": {
     "raphael": {
@@ -389,7 +396,8 @@
       }
     ],
     "shardPerBoss": 1,
-    "leaderboardSize": 10
+    "leaderboardSize": 10,
+    "godChance": 0.3
   },
   "resources": [
     {

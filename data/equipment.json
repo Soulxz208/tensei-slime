@@ -37,7 +37,7 @@
     "tempest_katana": {
       "name": "Ma Cương Đao Tempest",
       "slot": "weapon",
-      "rarity": "legendary",
+      "rarity": "legend",
       "weaponSprite": "rimuru_tempest_katana",
       "formRestriction": "human",
       "stats": {
@@ -50,7 +50,7 @@
     "water_blade_crest": {
       "name": "Thủy Nhận Ma Pháp",
       "slot": "weapon",
-      "rarity": "epic",
+      "rarity": "unique",
       "weaponSprite": "rimuru_water_blade",
       "formRestriction": "slime",
       "stats": {
@@ -63,7 +63,7 @@
     "gobta_club": {
       "name": "Chùy Gỗ Quấn Băng",
       "slot": "weapon",
-      "rarity": "common",
+      "rarity": "normal",
       "weaponSprite": "gobta_wrapped_club",
       "formRestriction": "human",
       "stats": {
@@ -75,7 +75,7 @@
     "goblin_spear": {
       "name": "Giáo Săn Đầu Đá",
       "slot": "weapon",
-      "rarity": "common",
+      "rarity": "normal",
       "weaponSprite": "goblin_npc_spear",
       "formRestriction": "human",
       "stats": {
@@ -87,7 +87,7 @@
     "goblin_dagger": {
       "name": "Dao Găm Rừng Sâu",
       "slot": "weapon",
-      "rarity": "common",
+      "rarity": "normal",
       "weaponSprite": "goblin_npc_dagger",
       "formRestriction": "human",
       "stats": {
@@ -142,7 +142,7 @@
     "benimaru_odachi": {
       "name": "Hồng Liên Thái Đao",
       "slot": "weapon",
-      "rarity": "epic",
+      "rarity": "unique",
       "weaponSprite": "benimaru_guren_odachi",
       "formRestriction": "human",
       "stats": {
@@ -154,7 +154,7 @@
     "gorikimaru": {
       "name": "Cự Đao Gorikimaru",
       "slot": "weapon",
-      "rarity": "epic",
+      "rarity": "unique",
       "weaponSprite": "shion_gorikimaru",
       "formRestriction": "human",
       "stats": {
@@ -167,7 +167,7 @@
     "kurobe_hammer": {
       "name": "Thần Chùy Rèn Đao",
       "slot": "weapon",
-      "rarity": "uncommon",
+      "rarity": "special",
       "weaponSprite": "kurobe_forge_hammer",
       "formRestriction": "human",
       "stats": {
@@ -180,7 +180,7 @@
     "spider_silk_hood": {
       "name": "Mũ Trùm Tơ Nhện",
       "slot": "mask",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "def": 2
       },
@@ -189,7 +189,7 @@
     "spider_silk_robe": {
       "name": "Áo Choàng Tơ Nhện",
       "slot": "cloak",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "def": 4,
         "hpMax": 10
@@ -199,7 +199,7 @@
     "wolf_fur_boots": {
       "name": "Giày Lông Sói",
       "slot": "boots",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "spd": 0.1
       },
@@ -208,7 +208,7 @@
     "magicule_ring": {
       "name": "Nhẫn Tụ Ma Tố",
       "slot": "ring",
-      "rarity": "uncommon",
+      "rarity": "special",
       "stats": {
         "mpMax": 20,
         "magiculeGain": 0.1
@@ -228,7 +228,7 @@
     "goblin_war_mask": {
       "name": "Mặt Nạ Chiến Goblin",
       "slot": "mask",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "def": 2,
         "crit": 0.03
@@ -238,7 +238,7 @@
     "oni_horn_mask": {
       "name": "Mặt Nạ Sừng Quỷ",
       "slot": "mask",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "atk": 3,
         "def": 1
@@ -248,7 +248,7 @@
     "shadow_cloak": {
       "name": "Áo Choàng Ảnh",
       "slot": "cloak",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "def": 3,
         "spd": 0.06
@@ -258,7 +258,7 @@
     "dwarf_iron_boots": {
       "name": "Giày Sắt Người Lùn",
       "slot": "boots",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "def": 3,
         "hpMax": 10
@@ -268,7 +268,7 @@
     "ruby_ring": {
       "name": "Nhẫn Hồng Ngọc",
       "slot": "ring",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "atk": 3,
         "crit": 0.03
@@ -278,7 +278,7 @@
     "sage_pendant": {
       "name": "Dây Chuyền Hiền Giả",
       "slot": "necklace",
-      "rarity": "common",
+      "rarity": "normal",
       "stats": {
         "mpMax": 25,
         "skillPower": 0.08
@@ -288,7 +288,7 @@
     "leader_fang_blade": {
       "name": "Nanh Lang Vương",
       "slot": "weapon",
-      "rarity": "legendary",
+      "rarity": "legend",
       "weaponSprite": "souei_shadow_ninjato",
       "formRestriction": "human",
       "stats": {
@@ -303,7 +303,7 @@
     "leader_mane_cloak": {
       "name": "Áo Choàng Bờm Lang Vương",
       "slot": "cloak",
-      "rarity": "legendary",
+      "rarity": "legend",
       "stats": {
         "def": 6,
         "hpMax": 30,
@@ -315,7 +315,7 @@
     "storm_scale_necklace": {
       "name": "Dây Chuyền Vảy Bão",
       "slot": "necklace",
-      "rarity": "legendary",
+      "rarity": "legend",
       "stats": {
         "hpMax": 40,
         "def": 4,
@@ -327,7 +327,7 @@
     "serpent_eye_mask": {
       "name": "Mặt Nạ Mắt Xà Bão",
       "slot": "mask",
-      "rarity": "legendary",
+      "rarity": "legend",
       "stats": {
         "skillPower": 0.15,
         "crit": 0.06
@@ -338,7 +338,7 @@
     "labyrinth_crown_ring": {
       "name": "Nhẫn Vương Miện Mê Cung",
       "slot": "ring",
-      "rarity": "mythic",
+      "rarity": "god",
       "stats": {
         "atk": 10,
         "skillPower": 0.2,
@@ -350,7 +350,7 @@
     "anti_magic_mask": {
       "name": "Mặt Nạ Kháng Ma",
       "slot": "mask",
-      "rarity": "mythic",
+      "rarity": "god",
       "stats": {
         "def": 6,
         "mpMax": 30,

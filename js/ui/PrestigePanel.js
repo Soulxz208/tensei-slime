@@ -9,7 +9,7 @@
  *     hàng trên  3 thẻ Định Hướng Gốc (thẻ đứng vát chéo 45°, huy hiệu phát sáng, 2 thanh chỉ số mini, icon vũ khí)
  *     hàng dưới  6 lá bài Tiến Hoá Hợp Thành (màu riêng từng nhánh) — nhánh hợp với định hướng đang chọn sáng rực
  *                + tia năng lượng nối từ thẻ gốc; nhánh chưa đủ điều kiện / khoá Chương 5 phủ kính mờ + ổ khoá vàng
- *   Cột PHẢI (40%) — Khung Xem Trước: Rimuru cầm vũ khí đại diện + hào quang màu nhánh, hộp mô tả ngắn
+ *   Cột PHẢI (40%) — Khung Xem Trước: Rimuru (sprite) cầm vũ khí đại diện + hào quang màu nhánh, hộp mô tả ngắn
  *     (1 câu cốt lõi + kỹ năng đặc trưng + huy hiệu vũ khí) và nút lớn [Kích Hoạt Tiến Hoá] ở đáy.
  *   Kích hoạt: lóe vòng sáng Ma Tố xanh–vàng + "Ting!" (great_sage_ping) rồi đóng bảng.
  *
@@ -437,21 +437,10 @@
       ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
       chamfer(ctx, R.x + 1, R.y + 1, R.w - 2, R.h - 2, 13);
       ctx.strokeStyle = 'rgba(56,189,248,0.7)'; ctx.lineWidth = 1; ctx.stroke();
-      // sân khấu: Standing Portrait mờ + hào quang màu nhánh + Rimuru cầm vũ khí đại diện
+      // sân khấu: hào quang màu nhánh + Rimuru cầm vũ khí đại diện (Bước 15: bỏ ảnh Anime nền theo yêu cầu)
       const cx = R.x + R.w / 2, feet = R.y + 206;
       ctx.save();
       chamfer(ctx, R.x + 2, R.y + 2, R.w - 4, 222, 12); ctx.clip();
-      const por = T.AssetRegistry.getPortrait && T.AssetRegistry.getPortrait('rimuru_tempest');
-      if (por && (por.staticUrl || por.url)) {
-        this._pimg = this._pimg || Object.assign(new Image(), { src: por.staticUrl || por.url });
-        const im = this._pimg;
-        if (im.complete && im.naturalWidth) {
-          const h = 250, w = (im.naturalWidth / im.naturalHeight) * h;
-          ctx.globalAlpha = 0.22; ctx.imageSmoothingEnabled = true;
-          ctx.drawImage(im, cx - w / 2 + 70, R.y - 6, w, h);
-          ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = false;
-        }
-      }
       const aura = ctx.createRadialGradient(cx, feet - 52, 6, cx, feet - 52, 110);
       aura.addColorStop(0, hexA(col, 0.55 + 0.15 * pulse)); aura.addColorStop(0.5, hexA(col, 0.18)); aura.addColorStop(1, hexA(col, 0));
       ctx.fillStyle = aura; ctx.fillRect(R.x, R.y, R.w, 224);
