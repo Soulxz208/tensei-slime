@@ -26,8 +26,8 @@
       "wallTop": "jura_wall_hedge_top",
       "wallFront": "jura_wall_hedge_front",
       "water": null,
-      "void": "#0c1a0e",
-      "ambientDark": 0.18,
+      "void": "#1d2f2a",
+      "ambientDark": 0.03,
       "props": {
         "destructible": [
           "jura_prop_crate",
@@ -82,7 +82,7 @@
     },
     "village": {
       "name": "Làng Tempest",
-      "void": "#16301a",
+      "void": "#1d2f2a",
       "ambientDark": 0.0
     },
     "jura_burning": {
@@ -522,8 +522,8 @@
     "village_tree": {
       "kind": "prop",
       "size": [
-        32,
-        40
+        48,
+        56
       ],
       "footprint": [
         1,

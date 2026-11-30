@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-11-30T19:15:12.341Z",
+ "generatedAt": "2026-11-30T19:57:44.533Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -3145,7 +3145,9 @@ window.TENSURA_DATA_BUNDLE = {
     "zones.action": "stage_select | quest_board | forge | alchemy | companions | labyrinth | plaza (hồi đầy HP/MP + lưu) | storage (mở Túi) | dummy (xem Lực chiến)",
     "tiers": "Hình thái làng theo GameState.tempest.level: Làng Goblin → Thị Trấn Tempest",
     "zones.sprite": "Bước 8.3: công trình 2.5D 4 lớp (assets/packs/tempest_town): at = [px, py] góc trên-trái (1x); hitbox = collision_box_1x; cửa = giữa mép dưới hitbox; sign:false = không biển tên",
-    "groundStyle": "Bước 8.3: nền GroundArt \"village\" (cỏ loang · đá lát so le · gờ vỉa hè · sông + cầu)"
+    "groundStyle": "Bước 8.3: nền GroundArt \"village\" (cỏ loang · đá lát so le · gờ vỉa hè · sông + cầu)",
+    "stoneRects": "Bước 17: ô đường \"=\" lát đá sáng (x, y, w, h theo ô) — sân trước Dinh Thự Rimuru; đá còn lại chỉ ở lõi Quảng Trường \"o\"",
+    "F": "Bước 17: ô rừng rậm (đặc) — SunnyArt vẽ bức tường cây tán tròn chồng tán"
    },
    "version": 1,
    "tiers": [
@@ -3184,34 +3186,38 @@ window.TENSURA_DATA_BUNDLE = {
     "T": {
      "tile": "village_grass_0",
      "prop": "village_tree"
+    },
+    "F": {
+     "tile": "village_grass_0",
+     "solid": true
     }
    },
    "layout": [
     "############################################",
-    "#....T.......T.......................T.....#",
-    "#.T......T....................T..........T.#",
-    "#..............T...........................#",
-    "#..........................................#",
-    "#..T.......T.................T.............#",
-    "#..........................................#",
-    "#..........................................#",
-    "#............T...============..............#",
-    "#.T..............============....=======...#",
-    "#..................ooooooo.......=======...#",
-    "#.................ooooooooo......==........#",
-    "#.................ooooooooo......==........#",
-    "#....===.........ooooooooooo.....==........#",
-    "#...=============ooooooooooo=======........#",
-    "#...=============ooooooooooo=======........#",
-    "#.................ooooooooo......========..#",
-    "#.................ooooooooo......========..#",
-    "#.T.......T........ooooooo...T...==........#",
-    "#...............T....ooo.........==........#",
-    "#.....T..............===...T.....==........#",
-    "#.............T......===.........==........#",
-    "#....................===......T..==......T.#",
-    "#...T....T........T..===..T......==........#",
-    "#...........T........===.........========..#",
+    "#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#",
+    "#FT.FF...FFF..............FF..T..FFF..FFFTF#",
+    "#F.............T.........................FF#",
+    "#FF......................................FF#",
+    "#FFT.......T.................T...........FF#",
+    "#FF......................................FF#",
+    "#F.......................................FF#",
+    "#F...........T...============.............F#",
+    "#FT..............============....=======..F#",
+    "#F.................ooooooo.......=======..F#",
+    "#F................ooooooooo......==.......F#",
+    "#F................ooooooooo......==.......F#",
+    "#F...===.........ooooooooooo.....==.......F#",
+    "#F..=============ooooooooooo=======.......F#",
+    "#F..=============ooooooooooo=======.......F#",
+    "#F................ooooooooo......========.F#",
+    "#F................ooooooooo......========.F#",
+    "#FT.......T........ooooooo...T...==.......F#",
+    "#F..............T....ooo.........==.......F#",
+    "#F....T..............===...T.....==.......F#",
+    "#FF...........T......===.........==.......F#",
+    "#FF..................===......T..==......TF#",
+    "#FF.T....T........T..===..T......==.......F#",
+    "#F..........T........===.........========.F#",
     "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
     "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
     "#~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~#",
@@ -3254,8 +3260,8 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Quảng Trường Tượng Slime",
      "sprite": "tempest_slime_plaza",
      "at": [
-      308,
-      190
+      304,
+      184
      ],
      "action": "plaza",
      "unlock": null
@@ -3455,7 +3461,29 @@ window.TENSURA_DATA_BUNDLE = {
      }
     }
    ],
-   "groundStyle": "village"
+   "groundStyle": "village",
+   "stoneRects": [
+    [
+     17,
+     8,
+     12,
+     2
+    ]
+   ],
+   "fenceSegments": [
+    [
+     40,
+     92
+    ],
+    [
+     600,
+     140
+    ],
+    [
+     52,
+     300
+    ]
+   ]
   },
   "monsters": {
    "_schema": {
@@ -7254,8 +7282,8 @@ window.TENSURA_DATA_BUNDLE = {
      "wallTop": "jura_wall_hedge_top",
      "wallFront": "jura_wall_hedge_front",
      "water": null,
-     "void": "#0c1a0e",
-     "ambientDark": 0.18,
+     "void": "#1d2f2a",
+     "ambientDark": 0.03,
      "props": {
       "destructible": [
        "jura_prop_crate",
@@ -7310,7 +7338,7 @@ window.TENSURA_DATA_BUNDLE = {
     },
     "village": {
      "name": "Làng Tempest",
-     "void": "#16301a",
+     "void": "#1d2f2a",
      "ambientDark": 0
     },
     "jura_burning": {
@@ -7750,8 +7778,8 @@ window.TENSURA_DATA_BUNDLE = {
     "village_tree": {
      "kind": "prop",
      "size": [
-      32,
-      40
+      48,
+      56
      ],
      "footprint": [
       1,

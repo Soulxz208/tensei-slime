@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 16)
+# Tempest Chronicles — Tensura Action-RPG (Bước 17)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,23 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 17 — Trùng tu Thị Trấn Tempest & Rừng Jura: 16-bit JRPG nắng ấm
+
+`js/world/SunnyArt.js` — vẽ thủ tục 1 lần ra canvas offscreen (L0 nền + L1 bức tường rừng), mỗi frame chỉ `drawImage`:
+- **Cỏ nắng 3 sắc** `#7BD453` / `#5CB845` / `#3F913A` loang hữu cơ (nhiễu fbm, không ô bàn cờ), cụm cỏ chữ V,
+  bụi rậm xanh đậm có hoa vàng li ti, hoa dại, cọc rào gỗ nâu ấm (bờ Nam + `hub.json → fenceSegments`).
+- **Đường đất cam-be** `#E3A46B` viền `#C9844F`, mép uốn lượn, cỏ ăn lẹm vào rìa, sỏi nhỏ.
+  Đá lát sáng chỉ còn ở lõi Quảng Trường Tượng Slime và sân trước Dinh Thự (`hub.json → stoneRects`).
+- **Cây tán tròn hue-shifting 4 bậc** (nắng trên-trái): đỉnh `#B8EA62` → thân `#5CC249` → gầm `#246941` → viền & khe
+  `#1E1B38`, thân gỗ `#6E3B2E` rễ bám đất; 3 dáng cây + 2 dáng tán; bóng tán xanh chàm mờ đổ lệch xuống-phải.
+- **Bức tường rừng** chồng tán dọc rìa Bắc/Đông/Tây (ô `F` trong layout) — thay hàng rào cũ.
+- **Bờ sông Nam 2.5D**: cỏ rủ phủ vách đất `#7A3E36`/`#4A2331` sọc thớ dọc → viền bọt `#8BE0EB` → nước `#3B9CB5`;
+  cầu ván ngang vàng nắng `#F2C166`/`#C4833F` có cọc 2 bên.
+- **L3**: hạt nắng + lá nhỏ bay thưa. **Ải Rừng Jura** (theme `jura`: 1-4, 3-1…3-3, 4-1, 4-2, 5-1) dùng cùng bảng màu
+  (cỏ nắng + mảng đất, vách = rừng cây), bỏ lớp tối môi trường. Rừng cháy / hang / mê cung giữ nguyên.
+- **Quảng Trường Tượng Slime** mới (gói `tempest_slime_plaza_pack`, 96×92) — dời góc đặt để cửa giữ nguyên vị trí.
+- 8 công trình & bố cục chức năng giữ nguyên.
 
 ## Bước 16 — Chơi trên điện thoại (toàn màn hình, PWA), đội hình tam giác, chống Greybox
 

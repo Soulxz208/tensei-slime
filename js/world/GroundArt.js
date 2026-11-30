@@ -326,7 +326,9 @@
     /** Gọi từ GridMap.buildCaches(); trả về true nếu đã vẽ. */
     paint(g, map) {
       try {
-        if (map.groundStyle === 'village') return paintVillage(g, map);
+        const SA = T.SunnyArt; // Bước 17: Thị Trấn Tempest & Rừng Jura nắng ấm
+        if (map.groundStyle === 'village') return SA ? SA.paintVillage(g, map) : paintVillage(g, map);
+        if (map.groundStyle === 'jura' && SA) return SA.paintJura(g, map);
         return paintDungeon(g, map);
       } catch (e) {
         console.error('[GroundArt] lỗi vẽ nền → dùng nền ô cũ', e);
@@ -335,12 +337,17 @@
     },
     /** Phong cách nền theo chương / chủ đề. */
     styleFor(chapter, theme) {
+      if (theme === 'jura') return 'jura'; // Bước 17: Rừng Jura ngoài trời — phong cách 16-bit nắng ấm (1-4, 3-x, 4-x, 5-1)
       if (chapter === 1) return 'cave';
       if (chapter === 2) return 'ember';
       if (chapter === 3) return 'swamp';
       if (chapter === 4 || chapter === 5) return 'steppe';
       if (chapter >= 6) return 'marble';
       return { cave: 'cave', dwarf_mine: 'ember', jura_burning: 'ember', jura: 'swamp' }[theme] || 'marble';
+    },
+    /** Bước 17: L3 hạt nắng + lá bay (Làng & Rừng Jura). */
+    drawAmbient(ctx, map, t) {
+      if (T.SunnyArt && (map.groundStyle === 'village' || map.groundStyle === 'jura')) T.SunnyArt.drawAmbient(ctx, map, t);
     },
     /** Chi tiết động mỗi frame (chỉ các điểm trong khung nhìn). */
     drawDynamic(ctx, cam, map, t) {

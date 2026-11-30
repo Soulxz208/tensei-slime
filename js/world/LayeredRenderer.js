@@ -46,7 +46,8 @@
 
     drawProp(ctx, cam, prop, t) {
       const S = Config.WORLD_SCALE;
-      const img = T.TileArt.get(prop.sprite);
+      // Bước 17: cây Làng = cây tán tròn hue-shifting (3 dáng, chọn theo vị trí)
+      const img = prop.sprite === 'village_tree' && T.SunnyArt ? T.SunnyArt.tree((prop.tx * 7 + prop.ty * 3) % 3) : T.TileArt.get(prop.sprite);
       const w = img.width, h = img.height;
       const p = cam.toScreen(prop.x, prop.y);
       const x = Math.round(p.x - (w / 2) * S), y = Math.round(p.y - h * S);
@@ -151,6 +152,7 @@
       for (const b of sc.buildings || []) B.drawGlow(ctx, cam, b, t); // L3_glow_fx
       for (const v of vfx) v.draw(ctx);
       if (sc.effects) sc.effects.drawParticles(ctx, cam);
+      if (map.groundStyle && T.GroundArt && T.GroundArt.drawAmbient) T.GroundArt.drawAmbient(ctx, map, t); // Bước 17: hạt nắng, lá bay
       if (sc.guidePath) this.drawGuide(ctx, cam, sc.guidePath, t, sc.guideBoost || 0);
       this.drawLights(ctx, cam, sc, t);
       if (sc.drawTop) sc.drawTop(ctx, cam); // VFX phát sáng nằm trên lớp bóng tối

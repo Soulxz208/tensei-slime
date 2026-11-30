@@ -60,6 +60,8 @@
       map.wallFrontId = 'village_wall_fence_front';
       map.voidColor = (T.DataTables.theme('village') || {}).void || '#16301a';
       map.groundStyle = hub.groundStyle || null; // Bước 8.3: nền vẽ thủ tục 2.5D
+      map.stoneRects = hub.stoneRects || []; // Bước 17: đá lát sáng trước Dinh Thự
+      map.fenceSegments = hub.fenceSegments || [];
       const props = [];
       rows.forEach((line, y) => {
         [...line].forEach((ch, x) => {
@@ -95,7 +97,7 @@
         map.addProp(d.building === 'hut' ? tier.hut : d.building, d.at[0], d.at[1], { footprint: d.footprint, solid: true });
       }
       map.buildCaches();
-      map.miniFloor = '#6a8a5a';
+      map.miniFloor = '#5CB845';
       map.revealAll(); // Làng: không có sương mù
 
       const st = (this.st = { map, zones, buildings, actors: [], effects: new T.Effects(), vfx: new T.VFX(), camera: new T.Camera(), time: 0, interact: null, tier });
