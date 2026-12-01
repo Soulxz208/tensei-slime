@@ -292,14 +292,14 @@
       // lửa đen GIAM giữa quả cầu: lõi cầu đen viền đỏ–cam + 12 gai lửa toả từ tâm, đầu gai ≤ 0.9 bán kính kết giới
       const burn = clamp01((kk - 0.24) / 0.1);
       fx.fcore.visible = burn > 0 && r > 1;
-      fx.fcore.position.set(x, cy, z); fx.fcore.scale.setScalar(Math.max(0.01, r * 0.42 * burn * (0.92 + 0.08 * Math.sin(t * 14)))); fx.fcore.rotation.set(t * 1.3, t * 2.1, 0);
+      fx.fcore.position.set(x, cy, z); fx.fcore.scale.setScalar(Math.max(0.01, r * 0.62 * burn * (0.92 + 0.08 * Math.sin(t * 14)))); fx.fcore.rotation.set(t * 1.3, t * 2.1, 0);
       fx.flames.forEach((g, i) => {
-        const L = r * (0.6 + 0.3 * Math.abs(Math.sin(t * 9 + i * 1.7))) * burn;
+        const L = r * (0.85 + 0.12 * Math.abs(Math.sin(t * 9 + i * 1.7))) * burn; // gai vươn gần sát vòm tím
         g.visible = burn > 0 && r > 1;
         g.position.set(x, cy, z);
         Q.setFromUnitVectors(UP, V1.copy(fx.dirs[i]).applyAxisAngle(UP, t * 1.5));
         g.quaternion.copy(Q);
-        g.scale.set(r * 0.16 * (0.8 + 0.3 * Math.sin(t * 13 + i)), Math.max(0.01, Math.min(L, r * 0.9)), r * 0.16);
+        g.scale.set(r * 0.24 * (0.8 + 0.3 * Math.sin(t * 13 + i)), Math.max(0.01, Math.min(L, r * 0.97)), r * 0.24);
       });
       const hot = clamp01((kk - 0.62) / 0.16); fx.core.visible = hot > 0 && r > 1; fx.core.position.set(x, cy, z); fx.core.scale.setScalar(r * 1.6 * hot);
       fx.star.visible = col > 0 && col < 1; fx.star.position.set(x, cy, z); fx.star.scale.setScalar(R * 3 * (1 - col)); fx.star.material.opacity = 1 - col;
