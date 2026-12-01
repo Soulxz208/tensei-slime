@@ -658,6 +658,11 @@
         if (a.hidden) continue;
         const hp = a.showHp && a.hp < a.maxHp && a.hp > 0;
         const lab = a.showLabel && a.name;
+        if (a.kind === 'companion' && !a.temp && a.crage !== undefined) { // Bước 25: thanh Nộ riêng của thuộc hạ
+          const q = this.headOf(a), w = 30, x = Math.round(q.x - w / 2), y = Math.round(q.y - 6), full = a.crage >= 100;
+          ctx.fillStyle = 'rgba(11,21,38,0.8)'; ctx.fillRect(x - 1, y - 1, w + 2, 5);
+          ctx.fillStyle = full && Math.sin(t * 12) > 0 ? '#FDE68A' : '#F59E0B'; ctx.fillRect(x, y, Math.round(w * a.crage / 100), 3);
+        }
         if (!hp && !lab) continue;
         const p = this.headOf(a);
         if (hp) {

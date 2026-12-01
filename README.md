@@ -76,6 +76,14 @@ js/scenes/
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
 
+## Bước 25 — Thuộc hạ tự tung Ultimate · Hắc Viêm Ngục to bằng vòm · nút dịch vào giữa
+
+- Mỗi thuộc hạ có **Nộ riêng** (thanh vàng trên đầu): +9 mỗi đòn đánh, +3/giây khi đang giao chiến. Đầy 100 + có quái
+  trong 260px → **tự phóng Ultimate từ chính thuộc hạ tới quái gần nhất** (sát thương vùng 4× tại mục tiêu; Souei: giăng tơ
+  cả phòng). Nút Hợp Kích của Rimuru không còn kích hoạt chiêu của thuộc hạ.
+- Hắc Viêm Ngục 3D: lõi lửa đen + gai nở to bằng vòm kết giới tím.
+- Cụm nút Đánh / Kỹ năng / Dash / Bình máu / Hợp Kích dịch vào giữa (cảm ứng 48px, máy tính 28px).
+
 ## Bước 24 — Chu kỳ Ngày – Hoàng Hôn – Đêm (chỉ Thị Trấn Tempest) · sửa Hắc Viêm Ngục 3D
 
 - `src/daynight.js`: thời gian trôi tự động, 1 vòng 6 phút (Bình Minh → Ngày → Hoàng Hôn → Đêm), nội suy smoothstep mượt.

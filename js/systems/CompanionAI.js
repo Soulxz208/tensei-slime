@@ -73,6 +73,34 @@
       const hd = T.HDVFX && T.HDVFX.slashFrom(st, a, t.x, t.y - 6, { mirror: Math.random() < 0.5 }); // Bước 8.5: slash_<id>
       if (!hd) st.vfx.spawn('fx_slash_arc', { x: a.x, y: a.y - 8, ang: Math.atan2(t.y - a.y, t.x - a.x), r: 14, span: 1.8, color: a.color, width: 4, flip: Math.random() < 0.5 });
       st.combat.damageMonster(t, this._dmg(a), { source: 'companion', knock: 90, from: a });
+      this.gainRage(a, 9);
+    },
+
+    // ---------------- Bước 25: Nộ RIÊNG của thuộc hạ → tự tung Ultimate ----------------
+    gainRage(a, n) { if (!a.temp) a.crage = Math.min(100, (a.crage || 0) + n); },
+    /** Nộ đầy + có quái trong 260px → phóng Ultimate từ CHÍNH thuộc hạ tới quái gần nhất (độc lập kỹ năng Rimuru). */
+    _tryUlt(a, st) {
+      if (a.temp || (a.crage || 0) < 100 || !T.HDVFX || !st.combat) return false;
+      const HD = T.HDVFX, ch = HD.charOf(a);
+      if (!ch || !HD.ultId(ch)) return false;
+      const tg = st.combat.nearestMonster(a.x, a.y, 260);
+      if (!tg) return false;
+      a.crage = 0;
+      a.anim.face(tg.x - a.x, tg.y - a.y);
+      a.anim.attack();
+      const inst = HD.ultAt(st, ch, a, tg.x, tg.y - 8, { size: HD.SIZE.ultBig, burst: true });
+      if (st.effects) st.effects.text(a.x, a.y - 40, (a.name || '') + '!', a.color || '#ffd86b', true);
+      // sát thương vùng tại mục tiêu lúc chiêu bùng nổ (Tơ Thép của Souei tự xử lý cả phòng trong HDVFX)
+      if (ch !== 'souei') {
+        const dly = inst ? Math.max(0.3, (inst.dur || 1.4) * 0.45) : 0.4;
+        const x = tg.x, y = tg.y, dmg = Math.round(this._dmg(a) * 4 * (T.Naming.isNamed(a.refId) ? 1.4 : 1));
+        st.combat.after(dly, () => {
+          if (!st.combat) return;
+          for (const m of st.combat._monsters()) if (Math.hypot(m.x - x, m.y - y) < 70 + m.size[0] * 0.3) st.combat.damageMonster(m, dmg, { source: 'companion', big: true, crit: true, knock: 140, from: { x, y } });
+          st.combat.shake(4, 0.2);
+        });
+      }
+      return true;
     },
 
     update(a, dt, sc) {
@@ -82,7 +110,9 @@
       const b = a.brain;
       const cs = a.cstats;
       b.cd -= dt;
+      if (!a.temp && st.combat.nearestMonster(a.x, a.y, 260)) this.gainRage(a, dt * 3); // tích Nộ chậm khi đang giao chiến
       if (a.anim.isPlayingAttack()) return;
+      if (this._tryUlt(a, st)) return;
       // Dịch chuyển về nếu bị bỏ xa (khác phòng)
       if (Math.hypot(p.x - a.x, p.y - a.y) > 220) { a.x = p.x - 10; a.y = p.y + 6; return; }
 
@@ -116,6 +146,7 @@
             const L = Math.hypot(dx, dy) || 1;
             const vfx = cs.projectile || null;
             if (T.HDVFX) T.HDVFX.slashFrom(st, a, t.x, t.y - 6, { size: T.HDVFX.SIZE.slashSmall }); // Bước 8.5: chớp phát chiêu
+            this.gainRage(a, 9);
             st.combat.spawnProjectile({
               x: a.x, y: a.y - 10, vx: (dx / L) * 190, vy: (dy / L) * 190, life: 0.9,
               dmg: this._dmg(a), pierce: 1, knock: 80, source: 'companion', vfx,

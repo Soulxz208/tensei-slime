@@ -45,13 +45,14 @@
   // Bước 18: màn hình cảm ứng → bố cục NÚT TO (Đánh r58, kỹ năng r33, joystick r70) + joystick nổi (hiện ở chỗ chạm)
   const RIGHT_KEYS = ['atk', 'form', 'dash', 'unison', 'potion'];
   const DESK = {
-    ...Object.fromEntries(RIGHT_KEYS.map((k) => [k, { ...L[k] }])),
+    ...Object.fromEntries(RIGHT_KEYS.map((k) => [k, { ...L[k], x: L[k].x - 28 }])), // Bước 25: lệch vào giữa 28px
     skillR: L.skillR, skillAngles: L.skillAngles.slice(), skill: L.skill,
     joy: { cx: L.joy.cx, cy: L.joy.cy, radius: L.joy.radius, zone: { ...L.joy.zone } },
   };
   const TOUCH = {
-    atk: { x: 858, y: 446, r: 58 }, form: { x: 934, y: 292, r: 27 }, dash: { x: 770, y: 508, r: 28 },
-    unison: { x: 790, y: 248, r: 28 }, potion: { x: 662, y: 500, r: 28 },
+    // Bước 25: cả cụm dịch vào giữa 48px — không sát mép phải
+    atk: { x: 810, y: 446, r: 58 }, form: { x: 886, y: 292, r: 27 }, dash: { x: 722, y: 508, r: 28 },
+    unison: { x: 742, y: 248, r: 28 }, potion: { x: 614, y: 500, r: 28 },
     skillR: 124, skillAngles: [180, 212, 244, 276], skill: 33,
     joy: { cx: 126, cy: 402, radius: 70 },
   };

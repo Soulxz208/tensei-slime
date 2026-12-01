@@ -498,7 +498,7 @@
       });
       const R = 84;
       this.st.vfx.spawn('vfx_unison', { x: p.x, y: p.y - 8, r: R, color: un.color });
-      this._unisonHD(comps, p, R);
+      // Bước 25: chiêu Ultimate của thuộc hạ tách riêng — tự dùng khi Nộ RIÊNG của từng thuộc hạ đầy (CompanionAI)
       if (un.lightning) this.zones.push({ type: 'lightning', x: p.x, y: p.y - 8, radius: R * 0.7, color: un.color, t: 0, dur: 0.6 });
       for (const a of this._monsters()) {
         if (Math.hypot(a.x - p.x, a.y - p.y) > R + a.size[0] * 0.3) continue;
