@@ -19,7 +19,7 @@
     constructor() {
       this.sel = 0;
       this.drag = -1;
-      this.r = { rows: [], mute: null, close: null, mode: null };
+      this.r = { rows: [], mute: null, close: null };
     }
     _preview(key) {
       const A = T.Audio;
@@ -32,9 +32,8 @@
     }
     update(dt, I) {
       const A = T.Audio, m = I.mouse;
-      if (I.wasPressed('up')) this.sel = (this.sel + 4) % 5;
-      if (I.wasPressed('down')) this.sel = (this.sel + 1) % 5;
-      if ((I.wasPressed('Enter') || I.wasPressed('Space')) && this.sel === 4 && T.R3D) T.R3D.toggle();
+      if (I.wasPressed('up')) this.sel = (this.sel + 3) % 4;
+      if (I.wasPressed('down')) this.sel = (this.sel + 1) % 4;
       if (this.sel < 3 && (I.wasPressed('left') || I.wasPressed('right'))) {
         const k = ROWS[this.sel].key;
         this._set(k, A.settings[k] + (I.wasPressed('left') ? -0.05 : 0.05));
@@ -44,7 +43,6 @@
       if (m.clicked) {
         if (hit(this.r.close, m)) { T.UI.close(); return; }
         if (hit(this.r.mute, m)) { A.toggleMute(); this.sel = 3; }
-        if (hit(this.r.mode, m) && T.R3D) { T.R3D.toggle(); this.sel = 4; } // Bước 19: Chế độ 3D (HD-2D)
         this.r.rows.forEach((r, i) => { if (hit(r.hitbox, m)) { this.drag = i; this.sel = i; } });
       }
       if (this.drag >= 0) {
@@ -58,13 +56,13 @@
       const A = T.Audio, S = A.settings;
       ctx.fillStyle = 'rgba(2,6,18,0.62)';
       ctx.fillRect(0, 0, T.Config.VIEW_W, T.Config.VIEW_H);
-      const X = 250, Y = 78, W = 460, H = 384; // Bước 19: thêm hàng Chế độ 3D (HD-2D)
+      const X = 250, Y = 104, W = 460, H = 332;
       wood(ctx, X, Y, W, H);
       const g = ctx.createLinearGradient(X, 0, X + W, 0);
       g.addColorStop(0, 'rgba(2,132,199,0.55)'); g.addColorStop(1, 'rgba(2,132,199,0.05)');
       ctx.fillStyle = g;
       ctx.fillRect(X + 8, Y + 6, W - 16, 38);
-      label(ctx, `${S.muted ? '🔇' : '🔊'} Cài Đặt Âm Thanh & Đồ Hoạ`, X + 22, Y + 25, { size: 20, color: '#FFFFFF', stroke: '#0c4a6e', lw: 4 });
+      label(ctx, `${S.muted ? '🔇' : '🔊'} Cài Đặt Âm Thanh`, X + 22, Y + 25, { size: 20, color: '#FFFFFF', stroke: '#0c4a6e', lw: 4 });
       this.r.close = { x: X + W - 48, y: Y + 6, w: 38, h: 36 };
       closeX(ctx, this.r.close);
       this.r.rows = [];
@@ -93,11 +91,6 @@
         label(ctx, `${Math.round(v * 100)}%`, X + W - 30, y + 29, { size: 16, align: 'right', color: S.muted ? '#64748b' : '#FBBF24' });
         this.r.rows.push({ track, hitbox: { x: track.x - 12, y: y + 4, w: track.w + 24, h: 48 } });
       });
-      // Bước 19: công tắc đồ hoạ 3D HD-2D ⇄ 2D (lưu localStorage, thiếu WebGL → khoá 2D)
-      const R = T.R3D, on3d = !!(R && R.on());
-      this.r.mode = { x: X + 16, y: Y + H - 114, w: W - 32, h: 44 };
-      plank(ctx, this.r.mode, R && !R.ok ? 'Chế độ 3D (HD-2D): thiết bị không hỗ trợ WebGL' : `Chế độ 3D (HD-2D): ${on3d ? 'BẬT' : 'TẮT — đang 2D'}`, on3d ? 'primary' : 'wine', { size: 16 });
-      if (this.sel === 4) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2; ctx.strokeRect(this.r.mode.x - 2.5, this.r.mode.y - 2.5, this.r.mode.w + 5, this.r.mode.h + 5); }
       this.r.mute = { x: X + 16, y: Y + H - 62, w: W - 32, h: 44 };
       plank(ctx, this.r.mute, S.muted ? '🔈 Bật lại âm thanh' : '🔇 Tắt tiếng nhanh (Mute All)', S.muted ? 'primary' : 'wine', { size: 16 });
       if (this.sel === 3) { ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2; ctx.strokeRect(this.r.mute.x - 2.5, this.r.mute.y - 2.5, this.r.mute.w + 5, this.r.mute.h + 5); }

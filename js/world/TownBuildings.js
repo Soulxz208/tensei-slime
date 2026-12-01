@@ -76,42 +76,7 @@
         locked: false,
       };
     },
-    _draw(ctx, cam, b, layer, alpha = 1) {
-      const im = this._img(b.id, layer);
-      if (!im) return;
-      const S = Config.WORLD_SCALE;
-      const p = cam.toScreen(b.x0, b.y0);
-      const x = Math.round(p.x), y = Math.round(p.y);
-      if (x > Config.VIEW_W || y > Config.VIEW_H || x + b.w * S < 0 || y + b.h * S < 0) return;
-      ctx.save();
-      ctx.imageSmoothingEnabled = true; // CHỈ cho công trình HD — restore() trả lại false cho pixel art
-      ctx.imageSmoothingQuality = 'high';
-      ctx.globalAlpha *= alpha;
-      ctx.drawImage(im, x, y, b.w * S, b.h * S);
-      ctx.restore();
-    },
-    drawShadow(ctx, cam, b) { this._draw(ctx, cam, b, 'L0_shadow'); },
-    drawBase(ctx, cam, b) {
-      this._draw(ctx, cam, b, 'L1_base_wall');
-    },
-    drawRoof(ctx, cam, b) {
-      this._draw(ctx, cam, b, 'L2_roof_overlay');
-    },
-    drawGlow(ctx, cam, b, t) {
-      if (b.locked) return;
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      this._draw(ctx, cam, b, 'L3_glow_fx', 0.75 + 0.25 * Math.sin(t * 2.2 + b.x0 * 0.01));
-      ctx.restore();
-    },
-    /** Phủ tối công trình đang khoá (vẽ sau mái). */
-    drawLockedTint(ctx, cam, b) {
-      if (!b.locked) return;
-      const S = Config.WORLD_SCALE;
-      const p = cam.toScreen(b.col.x, b.y0 + 8);
-      ctx.fillStyle = 'rgba(8,12,24,0.35)';
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), b.col.w * S, (b.col.y + b.col.h - b.y0 - 8) * S);
-    },
+    // Bước 23: các hàm vẽ 2D (L0–L3) đã gỡ — chế độ 3D dùng src/buildings3d.js; file này chỉ còn định nghĩa + hitbox.
   };
 
   T.TownBuildings = TownBuildings;

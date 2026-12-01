@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 22)
+# Tempest Chronicles — Tensura Action-RPG (Bước 23 — 100% 3D HD-2D)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,26 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 23 — 100% 3D HD-2D · VFX 3D thật · Thao Ty Yêu Phược Trận
+
+- **Bỏ chế độ 2D**: game khởi động thẳng vào 3D HD-2D (Three.js). Gỡ bộ vẽ thế giới 2D trong `LayeredRenderer`
+  (chỉ còn điều phối + overlay: chấm dẫn đường, biển nổi, minimap), gỡ hàm vẽ 2D của `TownBuildings`, nút `3D⇄2D`
+  (Cài Đặt & Debug), tham số `?mode=`. Thiết bị không có WebGL → thông báo cần WebGL.
+  Canvas 2D vẫn dùng cho: texture nền / nhân vật + vũ khí động (offscreen), HUD Tempest Azure, Minimap, Túi đồ, Portrait,
+  Đại Hiền Giả, hộp thoại, Impact Frame.
+- **Dọn tải**: xoá 18MB spritesheet VFX cũ (`tensura_hd_vfx/sheets`) và ảnh nhà 2D (`tempest_town/*/*.png`) — chỉ giữ manifest
+  (metadata chiêu + hitbox công trình). Làng không còn tải ảnh nhà 2D.
+- **`src/vfx3d.js` — VFX kỹ năng 3D thật** (object pooling theo loại, PointLight động qua `R3D.flash`): vệt chém 3D nghiêng
+  theo góc đánh (màu riêng 14 nhân vật) + sao chữ thập; Beelzebuth / Thôn Phệ (cầu hắc ám 3D + 7 xúc tu 3D uốn cong + xoáy siết
+  + dòng hạt hút ngược + chữ thập trước tay); Hắc Viêm Ngục (vòm kết giới bán cầu 3D, lửa đen 3D giam trong vòm, lõi trắng,
+  sụp, khói + cháy xém); Megiddo (thấu kính 3D ở độ cao 110–150, tia trụ lõi trắng viền vàng, chớp + khói); Hắc Lôi / Tử Vong
+  Hắc Lôi (mây bão 3D + cột lốc 3D, sét ribbon ziczac lõi đen viền vàng–xanh ngọc, vòng điện); Drago Nova (cầu sao 3D + chữ thập
+  + chùm trụ khổng lồ + 2 vòng xung kích 3D); Thủy Nhận (lưỡi đao nước 3D dẹt lướt sát sàn + hạt nước, vỡ thành sương).
+  Các Ultimate còn lại (Shizue, Shuna, Geld, Gabiru, Gobta, Hakurou, Shion, Diablo) vẫn vẽ lớp vector chiếu theo camera 3D.
+- **Thao Ty Yêu Phược Trận (Souei)**: 36 sợi tơ thép 3D bạc–xanh chàm giăng từ tường này sang tường kia của CẢ PHÒNG
+  (độ cao 6–42) → khoá cứng mọi địch trong phòng 0.55s + vòng tơ quấn thân + tối cảnh 25% → loé trắng đồng loạt, sao chữ
+  thập, chém toàn bộ địch trong phòng (2.4× ATK) + rung camera → tan thành hạt bạc.
 
 ## Bước 22 — VFX theo mô tả Tensura Wiki + nút MAX & MỞ KHOÁ
 

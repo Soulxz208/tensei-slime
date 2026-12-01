@@ -28,8 +28,7 @@
   'use strict';
   const T = window.Tensura;
   const { Config } = T;
-  const KEY = 'tensura_render_mode';
-  const PITCH = (40 * Math.PI) / 180;
+    const PITCH = (40 * Math.PI) / 180;
   const FOV = 40;
   const KV = 1 / Math.cos(PITCH); // bù co ngắn chiều cao standee khi nhìn nghiêng
   const DIST = (Config.VIEW_H / Config.WORLD_SCALE / 2) / Math.tan((FOV / 2) * Math.PI / 180); // tâm màn: 1 đơn vị ≈ 3px như bản 2D
@@ -58,37 +57,22 @@
       return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
     } catch (e) { return false; }
   }
-  function readPref() {
-    try { const v = localStorage.getItem(KEY); return v ? v === '3d' : true; } catch (e) { return true; } // mặc định BẬT 3D
-  }
-  function writePref(on) { try { localStorage.setItem(KEY, on ? '3d' : '2d'); } catch (e) { /* bỏ qua */ } }
-
   const R3D = {
-    enabled: false, // người dùng chọn 3D
     ok: false, // Three.js + WebGL sẵn sàng
     failed: false,
     used: false, // frame này có vẽ thế giới 3D
     senseK: 0, // Cảm Nhận Ma Lực: 0..1 (tối thế giới, model vẫn sáng)
+    extraDim: 0, // VFX làm tối khung cảnh (Beelzebuth 30% · Thao Ty Yêu Phược Trận 25%)
+    _errs: 0,
     flashes: [],
     stats: { calls: 0, tris: 0, actors: 0 },
 
+    /** Bước 23: game chạy 100% 3D HD-2D (không còn chế độ 2D / nút chuyển). */
     init() {
-      const q = /[?&]mode=(2d|3d)/.exec(location.search);
-      if (q) writePref(q[1] === '3d');
-      this.enabled = readPref();
       this.ok = !!window.THREE && webglOK();
-      if (!this.ok) console.warn('[R3D] Không có Three.js / WebGL → chạy 2D');
+      if (!this.ok) console.error('[R3D] Thiết bị / trình duyệt không có WebGL — Tempest 3D cần WebGL');
     },
-    /** Đang dùng 3D (đã bật + hỗ trợ + chưa lỗi). */
-    on() { return this.enabled && this.ok && !this.failed; },
-    setEnabled(v) {
-      this.enabled = !!v;
-      writePref(this.enabled);
-      if (this.enabled && !this.ok) T.toast('Thiết bị không hỗ trợ WebGL — giữ chế độ 2D.', 2600);
-      else T.toast(this.enabled ? 'Chế độ 3D (HD-2D): BẬT' : 'Chế độ 2D cổ điển', 1800);
-      if (!this.on()) this._hide();
-    },
-    toggle() { this.setEnabled(!this.enabled); },
+    on() { return this.ok && !this.failed; },
 
     // ---------------------------------------------------------------- vòng đời mỗi frame
     beginFrame() { this.used = false; },
@@ -190,6 +174,7 @@
     _disposeWorld() {
       const w = this.world;
       if (!w) return;
+      if (T.VFX3D) T.VFX3D.clear();
       this.scene.remove(w.group);
       w.group.traverse((o) => {
         if (o.geometry && o.geometry !== this.unitPlane) o.geometry.dispose();
@@ -520,7 +505,7 @@
     _syncLights(sc, t, dt, cx, cz) {
       const w = this.world, mood = w.mood;
       const dark = sc.ambientDark || 0;
-      const sense = 1 - 0.55 * this.senseK;
+      const sense = (1 - 0.55 * this.senseK) * (1 - 0.3 * (this.extraDim || 0)); // Cảm Nhận Ma Lực · VFX làm tối cảnh
       this.ambient.intensity = mood.ambI * (1 - dark * 0.55) * sense;
       this.sun.intensity = mood.sunI * (1 - dark * 0.5) * sense;
       this.sun.position.set(cx - 140, 260, cz + 170);
@@ -599,6 +584,7 @@
         if (this.world.props3d) this.world.props3d.update(t, dt);
         this._syncActors(sc.actors || []);
         for (const e of this.world.doors) { e.d.anim = Math.max(0, Math.min(1, e.d.anim + (e.d.closed ? 0.12 : -0.12))); e.m.visible = e.d.anim > 0; e.m.scale.y = Math.max(0.01, e.d.anim); e.m.position.y = 11 * e.d.anim; }
+        if (T.VFX3D) T.VFX3D.update(sc, dt, t); // Bước 23: VFX kỹ năng 3D thật
         this._syncLights(sc, t, dt, cx, cz);
         this.renderer.render(this.scene, this.camera);
         const info = this.renderer.info.render;
@@ -611,11 +597,8 @@
         this._overlay(ctx, sc, LR, t);
         return true;
       } catch (e) {
-        console.error('[R3D] lỗi → chuyển về 2D', e);
-        this.failed = true;
-        this._hide();
-        if (sc.camera && sc.camera._r3d) { delete sc.camera.toScreen; delete sc.camera._r3d; }
-        T.toast('Chế độ 3D gặp lỗi trên thiết bị này — đã chuyển về 2D.', 3000);
+        console.error('[R3D] lỗi khung hình 3D', e);
+        if (++this._errs > 30) { this.failed = true; this._hide(); } // lỗi lặp liên tục → dừng và báo
         return false;
       }
     },

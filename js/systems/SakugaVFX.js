@@ -876,7 +876,7 @@
 
   const DUR = { slash: 0.3, ult: 1.45 };
   // Bước 22: thời lượng riêng (3 pha theo nguyên tác) — đã cộng 0.25s tụ lực
-  const ULT_DUR = { ult_rimuru_beelzebuth: 1.4, ult_benimaru_hell_flare: 2.05, ult_rimuru_megiddo: 1.85, ult_veldora_storm_blast: 1.85, ult_ranga_death_storm: 1.85, ult_milim_drago_nova: 1.85, ult_souei_steel_thread: 1.6, ult_hakurou_haze_slash: 1.5, ult_diablo_end_of_world: 1.85 };
+  const ULT_DUR = { ult_rimuru_beelzebuth: 1.4, ult_benimaru_hell_flare: 2.05, ult_rimuru_megiddo: 1.85, ult_veldora_storm_blast: 1.85, ult_ranga_death_storm: 1.85, ult_milim_drago_nova: 1.85, ult_souei_steel_thread: 1.75, ult_hakurou_haze_slash: 1.5, ult_diablo_end_of_world: 1.85 };
   const EXTRA_IDS = ['ult_rimuru_megiddo'];
 
   const Sakuga = {
@@ -893,6 +893,11 @@
     draw(ctx, v, p) {
       const id = v.hd;
       const pal = palOf(id);
+      if (v._3d) { // Bước 23: thân chiêu vẽ bằng VFX 3D — lớp 2D chỉ còn Impact Frame của Ultimate
+        const b = this.burstAt(id);
+        if (/^ult_/.test(id) && v.t >= b && v.t < b + IMPACT) impact(ctx, pal.glow);
+        return;
+      }
       ctx.save();
       if (v.alpha !== undefined) ctx.globalAlpha = v.alpha;
       if (/^slash_/.test(id)) {
@@ -990,6 +995,7 @@
   // Đạn kỹ năng: Thủy Nhận gương sắc + dải bọt trắng · Hắc Viêm cầu lửa đen
   const origProj = V.drawProjectile;
   V.drawProjectile = function (ctx, pj, p, S) {
+    if (pj._3d) return; // Bước 23: lưỡi đao nước 3D
     if (pj.vfx === 'vfx_water_blade') {
       // Bước 22 — Thủy Nhận (wiki: nước xoáy được phun ở vận tốc cao thành lưỡi mảnh có tính cắt): tia nước SIÊU MẢNH
       // áp suất cao trong suốt viền xanh ngọc–trắng, thẳng sắc như lưỡi laze (không vẽ cục nước tròn)
@@ -1026,6 +1032,7 @@
   };
   // Vùng kỹ năng: Megiddo laser trắng–vàng siêu mảnh · Hắc Lôi sét răng cưa lõi đen viền vàng–cyan
   Sakuga.zone = function (ctx, z, p, S) {
+    if (z._3d) return true; // Bước 23: vùng beam / lightning vẽ 3D
     const k = z.t / z.dur;
     if (z.type === 'beam') {
       // Bước 22: tia laser trắng–vàng SIÊU MẢNH từ giọt nước thấu kính phía trên, tức thời → chớp trắng + khói bốc

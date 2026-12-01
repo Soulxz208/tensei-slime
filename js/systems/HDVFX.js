@@ -270,6 +270,26 @@
       const R = T.R3D && T.R3D.on() ? T.R3D : null;
       if (!ult) { if (R && o.x !== undefined) R.flash(o.x, o.y, this.lightColor(id), 0.3, 1.2); return inst; }
       inst.burstAt = T.Sakuga.burstAt(id);
+      // Bước 23 — Thao Ty Yêu Phược Trận (Souei): giăng tơ TOÀN PHÒNG → khoá cứng mọi địch trong phòng 0.55s → cắt đồng loạt
+      if (/souei_steel_thread/.test(id) && o.st) {
+        const st = o.st, C = T.Sakuga.CHARGE;
+        const p = st.player, room = st.map && p ? st.map.roomAtTile(Math.floor(p.x / 16), Math.floor(p.y / 16)) : null;
+        const inRoom = (a) => room ? a.x >= room.x0 * 16 && a.x <= (room.x1 + 1) * 16 && a.y >= room.y0 * 16 && a.y <= (room.y1 + 1) * 16 : Math.hypot(a.x - inst.x, a.y - inst.y) < 220;
+        let cut = false;
+        inst.onTick = () => {
+          const tt = inst.t - C;
+          if (tt < 0.3 || !st.actors) return;
+          const mons = st.actors.filter((a) => a.kind === 'monster' && !a.dead && !a.hidden && inRoom(a));
+          if (tt < 0.9) for (const a of mons) { a.status = a.status || {}; a.status.stun = Math.max(a.status.stun || 0, 0.2); } // khoá cứng
+          else if (!cut && st.combat) {
+            cut = true;
+            const dmg = Math.round(T.GameState.getStats().atk * 2.4);
+            for (const a of mons) st.combat.damageMonster(a, dmg, { crit: true, big: true, knock: 40, from: { x: a.x, y: a.y - 20 } });
+            st.combat.shake(4, 0.2);
+            if (T.R3D && T.R3D.on()) T.R3D.flash(p.x, p.y, 0xe0f2fe, 0.4, 3);
+          }
+        };
+      }
       // Beelzebuth: kéo quái trong vùng vào tâm quả cầu (nhịp bủa vây + siết, 0.15–0.95s)
       if (/beelzebuth/.test(id) && o.st) {
         const st = o.st, cx = inst.x, cy = inst.y + 10, Rw = (inst.size || 250) / T.Config.WORLD_SCALE * 0.42;

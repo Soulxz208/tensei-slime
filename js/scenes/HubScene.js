@@ -30,7 +30,7 @@
     allowCombat: false, // Làng: kỹ năng bị khoá, chỉ dùng bình máu
 
     preload() {
-      if (T.TownBuildings) T.TownBuildings.preload();
+      // Bước 23: 3D HD-2D dựng nhà bằng mô hình khối (src/buildings3d.js) — không còn tải ảnh nhà 2D
       const ids = new Set(['rimuru_slime', 'rimuru_human', 'ranga']);
       const hub = T.DataTables.hub();
       for (const n of (hub && hub.npcs) || []) {

@@ -297,6 +297,7 @@
       for (const key in o) inst[key] = o[key];
       if (!inst.dur) inst.dur = def.dur;
       if (def.init) def.init(inst);
+      if (T.VFX3D) T.VFX3D.attach(inst); // Bước 23: hiệu ứng có bản 3D thật → vẽ trong cảnh Three.js
       this.list.push(inst);
       return inst;
     }
@@ -323,6 +324,7 @@
       if (layer === 'top' && T.HDVFX) T.HDVFX.warm(ctx);
       for (const v of this.list) {
         if ((v.layer || v.def.layer) !== layer) continue;
+        if (v._3d && v.name !== 'hd_vfx') continue; // đã vẽ 3D (hd_vfx: SakugaVFX chỉ giữ Impact Frame)
         const p = cam.toScreen(v.x, v.y);
         v._cam = cam; // Bước 21: VFX cần chiếu vị trí người tung (chiêu xuất phát từ caster)
         const spr = SPRITES[v.name];
