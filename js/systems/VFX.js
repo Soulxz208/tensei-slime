@@ -286,11 +286,16 @@
   class VFX {
     constructor() {
       this.list = [];
+      this.pool = []; // Bước 20: object pooling — instance hết hạn được tái dùng (giảm GC khi nhiều Ultimate)
     }
     spawn(name, o = {}) {
       const def = DEFS[name];
       if (!def) { console.warn('[VFX] không có hiệu ứng', name); return null; }
-      const inst = { name, def, t: 0, dur: o.dur || def.dur, seed: Math.random() * 6.28, ...o };
+      const inst = this.pool.pop() || {};
+      for (const key in inst) inst[key] = undefined;
+      inst.name = name; inst.def = def; inst.t = 0; inst.dur = o.dur || def.dur; inst.seed = Math.random() * 6.28;
+      for (const key in o) inst[key] = o[key];
+      if (!inst.dur) inst.dur = def.dur;
       if (def.init) def.init(inst);
       this.list.push(inst);
       return inst;
@@ -302,7 +307,14 @@
         // Bước 8.5: khoảnh khắc bùng nổ của Ultimate HD (rung camera + hit-stop)
         if (v.onBurst && !v._burst && v.t >= v.burstAt) { v._burst = true; v.onBurst(); }
       }
-      this.list = this.list.filter((v) => v.t < v.dur);
+      // nén mảng tại chỗ (không tạo mảng mới mỗi frame) + trả instance hết hạn về pool
+      let j = 0;
+      for (let i = 0; i < this.list.length; i++) {
+        const v = this.list[i];
+        if (v.t < v.dur) this.list[j++] = v;
+        else if (this.pool.length < 96) this.pool.push(v);
+      }
+      this.list.length = j;
     }
     /** layer: 'ground' | 'top' | 'ult' (Bước 8.5: Ultimate HD — L3 trên cùng). */
     draw(ctx, cam, layer) {

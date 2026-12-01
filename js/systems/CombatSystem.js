@@ -662,6 +662,7 @@
             pj.vy = Math.sin(cur) * sp;
           }
         }
+        if (pj.vfx === 'vfx_water_blade') { (pj._tr || (pj._tr = [])).push({ x: pj.x, y: pj.y }); if (pj._tr.length > 6) pj._tr.shift(); } // Bước 20: dải bọt
         pj.x += pj.vx * dt;
         pj.y += pj.vy * dt;
         const tx = Math.floor(pj.x / 16), ty = Math.floor((pj.y + 8) / 16);
@@ -671,6 +672,7 @@
           if (pj.hit.has(a)) continue;
           if (Math.hypot(a.x - pj.x, a.y - 8 - pj.y) > pj.B.radius + a.size[0] * 0.3) continue;
           pj.hit.add(a);
+          if (pj.vfx === 'vfx_water_blade') this.st.vfx.spawn('fx_water_splash', { x: a.x, y: a.y - 10, ang: Math.atan2(pj.vy, pj.vx) }); // Bước 20
           this.damageMonster(a, pj.dmg, { from: { x: pj.x - pj.vx, y: pj.y - pj.vy }, source: pj.source, knock: pj.knock, skill: pj.skill });
           this._applyStatus(a, pj.B.status, pj.dmg);
           if (--pj.pierce <= 0) { pj.dead = true; break; }
@@ -706,12 +708,13 @@
     // ---------------- Vẽ (L3) ----------------
     draw(ctx, cam) {
       const S = Config.WORLD_SCALE;
-      for (const pj of this.projectiles) T.VFX.drawProjectile(ctx, pj, cam.toScreen(pj.x, pj.y), S);
+      for (const pj of this.projectiles) { pj._cam = cam; T.VFX.drawProjectile(ctx, pj, cam.toScreen(pj.x, pj.y), S); }
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (const z of this.zones) {
         const p = cam.toScreen(z.x, z.y);
         const k = z.t / z.dur;
+        if (T.Sakuga && T.Sakuga.zone && T.Sakuga.zone(ctx, z, p, S)) continue; // Bước 20: Megiddo / Hắc Lôi sakuga
         ctx.globalAlpha = 1 - k;
         ctx.strokeStyle = z.color;
         ctx.fillStyle = z.color;

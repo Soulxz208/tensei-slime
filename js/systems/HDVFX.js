@@ -47,11 +47,20 @@
 
   const HDVFX = {
     SIZE,
-    ids() { return T.AssetRegistry.hdVfxIds ? T.AssetRegistry.hdVfxIds() : []; },
-    def(id) { return (T.AssetRegistry.getHdVfx && T.AssetRegistry.getHdVfx(id)) || null; },
+    // Bước 20: danh sách & thông số (nhân vật, có hướng, neo) vẫn đọc từ manifest; hình vẽ do SakugaVFX đảm nhận
+    ids() {
+      const base = T.AssetRegistry.hdVfxIds ? T.AssetRegistry.hdVfxIds() : [];
+      return T.Sakuga ? [...new Set([...base, ...T.Sakuga.extraIds])] : base;
+    },
+    def(id) {
+      const d = T.AssetRegistry.getHdVfx && T.AssetRegistry.getHdVfx(id);
+      if (d) return d;
+      if (id === 'ult_rimuru_megiddo' && T.Sakuga) return { id, character: 'rimuru', character_name: 'Rimuru Tempest', type: 'ultimate', directional: false, anchor_x: 0.5, anchor_y: 0.5, blend_mode: 'lighter' };
+      return null;
+    },
     isUlt(id) { return /^ult_/.test(id); },
     has(id) { return !!this.def(id); },
-    ready(id) { const e = cache.get(id); return !!(e && e.state === 'ready'); },
+    ready(id) { if (T.Sakuga && T.Sakuga.has(id)) return true; const e = cache.get(id); return !!(e && e.state === 'ready'); },
     stats() {
       let ready = 0, loading = 0;
       for (const e of cache.values()) { if (e.state === 'ready') ready++; else if (e.state === 'loading') loading++; }
@@ -99,6 +108,7 @@
     load(id) {
       const d = this.def(id);
       if (!d) return Promise.resolve(null);
+      if (T.Sakuga && T.Sakuga.has(id)) return Promise.resolve(true); // Bước 20: vẽ trực tiếp — không tải spritesheet
       let e = cache.get(id);
       if (e) { e.used = now(); return e.promise; }
       e = { id, def: d, state: 'loading', bmp: null, k: 1, used: now(), warm: false };
@@ -187,6 +197,7 @@
     },
     /** Nạp nền các vệt chém còn lại (nhẹ, ~0.8MB/sheet) khi trình duyệt rảnh. */
     preloadBackground() {
+      if (T.Sakuga) return; // Bước 20: không còn spritesheet để nạp nền
       if (bgStarted) return;
       bgStarted = true;
       const rest = this.ids().filter((id) => !this.isUlt(id) && !cache.has(id));
@@ -201,6 +212,7 @@
 
     /** Vẽ thử 1px gần trong suốt cho sheet mới sẵn sàng → GPU tải texture trước (tối đa 2 sheet/khung). */
     warm(ctx) {
+      if (T.Sakuga) return;
       let n = 0;
       for (const e of cache.values()) {
         if (e.state !== 'ready' || e.warm) continue;
@@ -221,6 +233,7 @@
      */
     spawn(vfx, id, o = {}) {
       if (!vfx || !id) return null;
+      if (T.Sakuga && T.Sakuga.has(id)) return this._spawnSakuga(vfx, id, o);
       const e = cache.get(id);
       if (!e || e.state !== 'ready') { this.load(id); return null; }
       e.used = now();
@@ -238,6 +251,30 @@
         inst.burstAt = dur * BURST_AT;
         inst.onBurst = () => { cb.shake(4, 0.18); cb.hitstop = Math.max(cb.hitstop || 0, 0.04); };
       }
+      return inst;
+    },
+    /**
+     * Bước 20: HD Anime Sakuga — instance vẽ trực tiếp. Ultimate: 0.25s tụ lực (Vòng Ma Trận) → bùng nổ:
+     * Impact Frame 35ms (vẽ trong SakugaVFX) + hit-stop 40ms + rung camera + chớp sáng 3D đúng màu.
+     * Giới hạn 4 Ultimate cùng lúc (cái cũ nhất kết thúc sớm) để giữ 60fps trên điện thoại.
+     */
+    _spawnSakuga(vfx, id, o) {
+      const ult = this.isUlt(id);
+      const dur = T.Sakuga.dur(id);
+      if (ult) {
+        const live = vfx.list.filter((v) => v.hd && this.isUlt(v.hd) && v.t < v.dur);
+        if (live.length >= 4) live[0].t = live[0].dur; // nhường chỗ
+      }
+      const inst = vfx.spawn('hd_vfx', { ...o, hd: id, dur, layer: ult ? 'ult' : 'top', size: o.size || (ult ? SIZE.ult : SIZE.slash) });
+      if (!inst) return null;
+      const R = T.R3D && T.R3D.on() ? T.R3D : null;
+      if (!ult) { if (R && o.x !== undefined) R.flash(o.x, o.y, this.lightColor(id), 0.3, 1.2); return inst; }
+      inst.burstAt = T.Sakuga.CHARGE;
+      const cb = o.combat;
+      inst.onBurst = () => {
+        if (cb && o.burst !== false) { cb.shake(5, 0.22); cb.hitstop = Math.max(cb.hitstop || 0, 0.04); }
+        if (R && inst.x !== undefined) R.flash(inst.x, inst.y, this.lightColor(id), 0.7, 3.4);
+      };
       return inst;
     },
     /** Bước 19: màu chớp sáng 3D theo kỹ năng. */
@@ -287,6 +324,7 @@
 
     /** Vẽ 1 instance (gọi từ VFX.draw). p = toạ độ màn hình. */
     draw(ctx, v, p) {
+      if (T.Sakuga && T.Sakuga.has(v.hd)) { T.Sakuga.draw(ctx, v, p); return; } // Bước 20
       const e = cache.get(v.hd);
       if (!e || e.state !== 'ready') return;
       const d = e.def;

@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 19)
+# Tempest Chronicles — Tensura Action-RPG (Bước 20)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,31 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 20 — HD Anime Sakuga VFX vẽ trực tiếp + Thị Trấn Tempest 3D khối thật
+
+**`js/systems/SakugaVFX.js`** — thay toàn bộ spritesheet VFX cũ (không còn tải ảnh VFX), vẽ vector 60fps, sắc nét ở 2D lẫn 3D:
+- Vệt chém lưỡi liềm **vát nhọn 2 đầu** (Bézier khép kín), lõi trắng, hào quang màu nguyên tố ('lighter'), 2–3 đường gió,
+  sao 4 cánh ở điểm chạm. Bảng màu riêng 14 nhân vật; kiểu riêng: Benimaru lõi đen viền đỏ–tím, Shion/Veldora/Ranga sét,
+  Hakurou kiếm bạc mảnh + lá trúc, Diablo 5 vuốt đen–đỏ máu, Milim cú đấm hồng neon + sao vàng, Gabiru mũi giáo.
+- Ultimate: 0.25s tụ lực với **Vòng Ma Trận** (lục giác + vòng cổ tự) xoay dưới đất → **Impact Frame 35ms** (chớp tương phản
+  + tia tốc độ hội tụ) + hit-stop 40ms + rung camera + chớp PointLight 3D đúng màu.
+- Chiêu chủ lực: Beelzebuth/Thôn Phệ (lốc đen viền tím điện + cyan hút dải năng lượng), **Megiddo** (`ult_rimuru_megiddo` mới:
+  thấu kính nước + laser trắng–vàng), Hắc Viêm Ngục (lồng cầu → lửa đen cel-shading + sóng xung kích), Hắc Lôi (sét răng cưa
+  lõi đen viền vàng–cyan + vòng điện mặt đất), Drago Nova (cầu sao hồng–vàng + chùm hủy diệt + 2 vòng xung kích),
+  Tơ Thép (lưới tơ bạc cắt đồng loạt), Thánh Quang Shuna (vòng hoa anh đào + cột sáng), Thuỷ Nhận (lưỡi gương + dải bọt
+  + `fx_water_splash` khi trúng), lửa / vệt chém kỹ năng cũ cũng đổi sang nét Sakuga.
+- Hiệu năng: hạt tính tất định từ seed (zero-GC), **object pooling** instance VFX + nén mảng tại chỗ, tối đa 4 Ultimate
+  cùng lúc. Nút Debug "Test VFX" bắn thử đủ 29 chiêu (28 + Megiddo) vào Hình Nhân Rơm.
+
+**`src/buildings3d.js`** (chỉ chế độ 3D; 2D giữ sprite cũ) — 6 công trình + 2 prop + rừng cây dựng khối 3D low-poly,
+texture pixel 64×64 NearestFilter (1 texel/px), bệ đá + bậc thang, mái 2 mặt dốc nhô hiên, đổ bóng thật, gộp hình khối
+theo vật liệu: Dinh Thự (2 tầng, mái chàm 2 tầng, sống vàng, huy hiệu Slime phát sáng, 2 lồng đèn có PointLight),
+Xưởng Rèn (thân đá, mái đỏ nâu, ống khói nhả khói, hiên gỗ, lò rèn rực lửa nhấp nháy, đe sắt, thùng nước, biển búa),
+Quảng Trường (hồ bát giác, 4 trụ tinh thể, 3 bậc, nước gợn, bệ cẩm thạch chữ thập vàng, tượng Slime bóng + 2 thác),
+Phòng Pha Chế (tường gỗ–kem, mái rêu, cửa sổ tròn khung đồng, quầy 3 bình Full Potion), 2 Cổng (trụ khắc cổ tự, vòm,
+tinh thể, xoáy AdditiveBlending quay + PointLight), Hình Nhân Rơm & Rương (rung lắc khi Rimuru chém gần),
+cây Rừng Jura 3D (thân gỗ + 5 cụm tán đa diện hue-shifting, InstancedMesh).
 
 ## Bước 19 — Chế độ đồ hoạ 3D HD-2D (Three.js r128) song song bản 2D
 

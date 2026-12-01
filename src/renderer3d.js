@@ -229,7 +229,13 @@
       outer.position.set(map.pxW / 2, -0.6, map.pxH / 2);
       group.add(outer);
 
-      if (FOREST.has(w.style) && T.SunnyArt) this._buildForest(map, w);
+      if (w.style === 'village' && T.Buildings3D && T.SunnyArt) {
+        // Bước 20: Làng — cây 3D thật (thân gỗ + cụm tán đa diện) cho bức tường rừng + cây trong làng
+        const trees = T.SunnyArt.forestTrees(map).map((t, i) => ({ x: t.x, y: t.y, s: (t.crown ? 1.05 : 0.95) + ((i * 37) % 10) / 30, r: i * 1.7 }));
+        for (const p of map.props) if (p.sprite === 'village_tree') trees.push({ x: p.x, y: p.y, s: 1.15, r: p.tx * 0.9 });
+        T.Buildings3D.forest(group, trees);
+        w.forest3d = true;
+      } else if (FOREST.has(w.style) && T.SunnyArt) this._buildForest(map, w);
       else this._buildRockWalls(map, w);
 
       // Cửa chặn phòng (song chắn ma pháp)
@@ -332,11 +338,20 @@
     },
 
     // ---------------------------------------------------------------- công trình Tempest
-    _syncBuildings(sc, t) {
+    _syncBuildings(sc, t, dt) {
       const THREE = window.THREE;
       const w = this.world;
+      const B3 = T.Buildings3D;
       for (const b of sc.buildings || []) {
         let e = w.buildings.get(b);
+        // Bước 20: công trình Tempest = mô hình khối 3D thật (src/buildings3d.js)
+        if (!e && B3 && B3.has(b.id)) {
+          const m = B3.build(b);
+          w.group.add(m.group);
+          e = { b3: m };
+          w.buildings.set(b, e);
+        }
+        if (e && e.b3) { e.b3.update(t, dt, sc); continue; }
         if (!e) {
           const B = T.TownBuildings;
           const base = B._img(b.id, 'L1_base_wall'), roof = B._img(b.id, 'L2_roof_overlay');
@@ -395,6 +410,7 @@
       const THREE = window.THREE;
       const seen = new Set();
       for (const p of map.props) {
+        if (this.world.forest3d && p.sprite === 'village_tree') continue; // đã là cây 3D
         seen.add(p);
         const src = p.sprite === 'village_tree' && T.SunnyArt ? T.SunnyArt.tree((p.tx * 7 + p.ty * 3) % 3) : T.TileArt.get(p.sprite);
         let e = this.propMeshes.get(p);
@@ -508,6 +524,8 @@
         } catch (e) { /* bỏ qua */ }
       }
       for (const b of sc.buildings || []) {
+        const e3 = this.world.buildings.get(b);
+        if (e3 && e3.b3) { if (!b.locked) for (const L of e3.b3.lights(t)) cand.push({ ...L, pri: 2 }); continue; }
         const c = BUILD_LIGHT[b.id];
         if (!c || b.locked) continue;
         cand.push({ x: b.x0 + b.w / 2, y: b.col.y + b.col.h + 6, h: 34, color: c, i: 1.1 + 0.25 * Math.sin(t * 3 + b.x0), d: 150, pri: 2 });
@@ -563,7 +581,7 @@
         this.camera.position.set(cx, Math.sin(PITCH) * DIST, cz + Math.cos(PITCH) * DIST);
         this.camera.lookAt(cx, 0, cz);
         this.camera.updateMatrixWorld();
-        this._syncBuildings(sc, t);
+        this._syncBuildings(sc, t, dt);
         this._syncProps(map);
         this._syncActors(sc.actors || []);
         for (const e of this.world.doors) { e.d.anim = Math.max(0, Math.min(1, e.d.anim + (e.d.closed ? 0.12 : -0.12))); e.m.visible = e.d.anim > 0; e.m.scale.y = Math.max(0.01, e.d.anim); e.m.position.y = 11 * e.d.anim; }
@@ -617,7 +635,11 @@
       // biển tên công trình: đặt trên đỉnh phần đứng của nhà
       for (const s of sc.signs || []) {
         const b = (sc.buildings || []).find((bb) => Math.abs(bb.x0 + bb.w / 2 - s.x) < 1 && Math.abs(bb.y0 - 2 - s.y) < 1);
-        if (b) {
+        const e3 = b && this.world.buildings.get(b);
+        if (e3 && e3.b3) {
+          const p = this.project(b.col.x + b.col.w / 2, b.col.y + b.col.h / 2, e3.b3.top + 8);
+          LR.drawSign(ctx, { toScreen: () => p }, s, t);
+        } else if (b) {
           const front = b.col.y + b.col.h;
           const p = this.project(b.x0 + b.w / 2, front, (front - b.y0) * KV + 4);
           LR.drawSign(ctx, { toScreen: () => p }, s, t);
