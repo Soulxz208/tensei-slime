@@ -266,8 +266,12 @@
   KINDS.hellflare = {
     create(fx) {
       fx.orb = new THREE.Group(); const oc = new THREE.Mesh(RES.sphere, solid('#06020D')), orim = new THREE.Mesh(RES.sphere, add('#B026FF', 0.7, THREE.BackSide)); orim.scale.setScalar(1.25); fx.orb.add(oc, orim); fx.g.add(fx.orb);
-      fx.dome = new THREE.Mesh(RES.dome, add('#B026FF', 0.16)); fx.domeRim = new THREE.Mesh(RES.dome, add('#FF2D55', 0.45, THREE.BackSide)); fx.g.add(fx.dome, fx.domeRim);
-      flameParts(fx, NF);
+      fx.dome = new THREE.Mesh(RES.sphere, add('#B026FF', 0.16)); fx.domeRim = new THREE.Mesh(RES.sphere, add('#FF2D55', 0.45, THREE.BackSide)); fx.g.add(fx.dome, fx.domeRim);
+      // Bước 24: lửa đen nằm GIỮA quả cầu — lõi cầu lửa đen + gai lửa toả ra từ tâm (không mọc từ mặt đất)
+      fx.fcore = new THREE.Group(); const cc = new THREE.Mesh(RES.ico, solid('#06020D')), cr = new THREE.Mesh(RES.ico, add('#FF2D55', 0.7, THREE.BackSide)), cr2 = new THREE.Mesh(RES.ico, add('#FF8A3D', 0.3, THREE.BackSide));
+      cr.scale.setScalar(1.15); cr2.scale.setScalar(1.32); fx.fcore.add(cc, cr, cr2); fx.g.add(fx.fcore);
+      flameParts(fx, 12);
+      fx.dirs = []; for (let i = 0; i < 12; i++) { const u = rnd(i, 21) * 2 - 1, a = rnd(i, 22) * TAU, r = Math.sqrt(1 - u * u); fx.dirs.push(new THREE.Vector3(r * Math.cos(a), u, r * Math.sin(a))); }
       fx.core = sprite(RES.glow, '#ffffff', 1); fx.g.add(fx.core);
       fx.scorch = new THREE.Mesh(RES.disc, new THREE.MeshBasicMaterial({ color: 0x120806, transparent: true, opacity: 0.6, depthWrite: false })); fx.g.add(fx.scorch);
       fx.smoke = []; for (let i = 0; i < 6; i++) { const s = sprite(RES.smoke, '#ffffff', 0.8, false); fx.g.add(s); fx.smoke.push(s); }
@@ -282,20 +286,23 @@
       const kt = clamp01(kk / 0.18); fx.orb.visible = t > C && kk < 0.2;
       fx.orb.position.set(s.x + (x - s.x) * ease(kt), 16 + Math.sin(kt * Math.PI) * 18, s.y + (z - s.y) * ease(kt)); fx.orb.scale.setScalar(3 + R * 0.2 * kt);
       const dome = clamp01((kk - 0.15) / 0.12), col = clamp01((kk - 0.78) / 0.12), r = R * ease(dome) * (1 - ease(col));
+      const cy = R * 0.95; // tâm quả cầu kết giới lơ lửng (đáy chạm sàn)
       fx.dome.visible = fx.domeRim.visible = r > 0.5;
-      fx.dome.position.set(x, 0, z); fx.domeRim.position.set(x, 0, z); fx.dome.scale.setScalar(Math.max(0.01, r)); fx.domeRim.scale.setScalar(Math.max(0.01, r * 1.02));
-      // lửa đen GIAM trong vòm (đỉnh lửa ≤ bán kính vòm)
+      fx.dome.position.set(x, cy, z); fx.domeRim.position.set(x, cy, z); fx.dome.scale.setScalar(Math.max(0.01, r)); fx.domeRim.scale.setScalar(Math.max(0.01, r * 1.02));
+      // lửa đen GIAM giữa quả cầu: lõi cầu đen viền đỏ–cam + 12 gai lửa toả từ tâm, đầu gai ≤ 0.9 bán kính kết giới
       const burn = clamp01((kk - 0.24) / 0.1);
+      fx.fcore.visible = burn > 0 && r > 1;
+      fx.fcore.position.set(x, cy, z); fx.fcore.scale.setScalar(Math.max(0.01, r * 0.42 * burn * (0.92 + 0.08 * Math.sin(t * 14)))); fx.fcore.rotation.set(t * 1.3, t * 2.1, 0);
       fx.flames.forEach((g, i) => {
-        const a = (i / NF) * TAU + rnd(i, 2), d = r * 0.42 * rnd(i, 5);
-        const h = r * (0.55 + 0.35 * Math.abs(Math.sin(t * 9 + i * 1.7))) * burn;
+        const L = r * (0.6 + 0.3 * Math.abs(Math.sin(t * 9 + i * 1.7))) * burn;
         g.visible = burn > 0 && r > 1;
-        g.position.set(x + Math.cos(a) * d, 0, z + Math.sin(a) * d);
-        g.scale.set(r * 0.28 * (0.8 + 0.3 * Math.sin(t * 13 + i)), Math.max(0.01, Math.min(h, Math.sqrt(Math.max(0, r * r - d * d)) * 0.95)), r * 0.28);
-        g.rotation.y = t * 2 + i;
+        g.position.set(x, cy, z);
+        Q.setFromUnitVectors(UP, V1.copy(fx.dirs[i]).applyAxisAngle(UP, t * 1.5));
+        g.quaternion.copy(Q);
+        g.scale.set(r * 0.16 * (0.8 + 0.3 * Math.sin(t * 13 + i)), Math.max(0.01, Math.min(L, r * 0.9)), r * 0.16);
       });
-      const hot = clamp01((kk - 0.62) / 0.16); fx.core.visible = hot > 0 && r > 1; fx.core.position.set(x, r * 0.4, z); fx.core.scale.setScalar(r * 1.6 * hot);
-      fx.star.visible = col > 0 && col < 1; fx.star.position.set(x, R * 0.5, z); fx.star.scale.setScalar(R * 3 * (1 - col)); fx.star.material.opacity = 1 - col;
+      const hot = clamp01((kk - 0.62) / 0.16); fx.core.visible = hot > 0 && r > 1; fx.core.position.set(x, cy, z); fx.core.scale.setScalar(r * 1.6 * hot);
+      fx.star.visible = col > 0 && col < 1; fx.star.position.set(x, cy, z); fx.star.scale.setScalar(R * 3 * (1 - col)); fx.star.material.opacity = 1 - col;
       // cháy xém + khói đen
       const sk = clamp01((kk - 0.8) / 0.2);
       fx.scorch.visible = kk > 0.8; fx.scorch.position.set(x, 0.35, z); fx.scorch.scale.setScalar(R * 0.95); fx.scorch.material.opacity = 0.6 * (1 - sk * 0.5);

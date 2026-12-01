@@ -76,6 +76,15 @@ js/scenes/
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
 
+## Bước 24 — Chu kỳ Ngày – Hoàng Hôn – Đêm (chỉ Thị Trấn Tempest) · sửa Hắc Viêm Ngục 3D
+
+- `src/daynight.js`: thời gian trôi tự động, 1 vòng 6 phút (Bình Minh → Ngày → Hoàng Hôn → Đêm), nội suy smoothstep mượt.
+  Ngày: nắng #FFF4D6 cường độ 1.15, sương xanh nhạt, đèn tắt. Hoàng Hôn: nắng #FF8A4C hạ thấp (bóng đổ dài), sương tím–cam.
+  Đêm: ánh trăng #6085B8 cường độ 0.42, mọi đèn Làng bật sáng rực (2 đèn lồng Dinh Thự, lò rèn, tượng Slime, quầy Vesta,
+  2 cổng; 8 PointLight dùng chung) + 24 đom đóm Ma Tố vàng–xanh. Nhân vật dịu theo ánh trăng.
+  Icon Mặt Trời / Hoàng Hôn / Mặt Trăng cạnh trái Minimap (chỉ ở Làng). Debug "🌗 Pha kế" để test. Ải & Mê Cung không đổi.
+- Hắc Viêm Ngục 3D: kết giới là quả cầu trọn vẹn; lửa đen là lõi cầu + 12 gai lửa toả từ TÂM quả cầu (không còn mọc từ mặt đất).
+
 ## Bước 23 — 100% 3D HD-2D · VFX 3D thật · Thao Ty Yêu Phược Trận
 
 - **Bỏ chế độ 2D**: game khởi động thẳng vào 3D HD-2D (Three.js). Gỡ bộ vẽ thế giới 2D trong `LayeredRenderer`

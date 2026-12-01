@@ -34,7 +34,7 @@
   const DIST = (Config.VIEW_H / Config.WORLD_SCALE / 2) / Math.tan((FOV / 2) * Math.PI / 180); // tâm màn: 1 đơn vị ≈ 3px như bản 2D
   const ALPHA_TEST = 0.45;
   const FOREST = new Set(['village', 'jura', 'burning']);
-  const N_POINT = 6;
+  const N_POINT = 8; // Bước 24: đêm ở Làng cần đủ 2 đèn lồng + lò rèn + tượng + Vesta + 2 cổng
 
   // Ánh sáng & sương mù theo vùng
   const MOOD = {
@@ -490,6 +490,8 @@
         const op = a.alpha !== undefined ? a.alpha : 1;
         e.mat.transparent = op < 1;
         e.mat.opacity = op;
+        const tint = this.actorTint === undefined ? 1 : this.actorTint; // Bước 24: nhân vật dịu theo ánh trăng
+        e.mat.color.setRGB(tint, tint, Math.min(1, tint * 1.1));
         e.mat.alphaTest = op < 1 ? 0.05 : ALPHA_TEST;
       }
       for (const [a, e] of this.actorMeshes) if (!seen.has(a)) { this._disposeActor(e); this.actorMeshes.delete(a); }
@@ -510,6 +512,19 @@
       this.sun.intensity = mood.sunI * (1 - dark * 0.5) * sense;
       this.sun.position.set(cx - 140, 260, cz + 170);
       this.sun.target.position.set(cx, 0, cz);
+      // Bước 24: Chu kỳ Ngày – Hoàng Hôn – Đêm CHỈ ở Thị Trấn Tempest (ải / Mê Cung giữ ánh sáng cố định theo Chương)
+      let lantern = 1;
+      this.actorTint = 1;
+      if (w.style === 'village' && T.DayNight) {
+        const d = T.DayNight.sample();
+        this.sun.color.setHex(d.sun); this.sun.intensity = d.sunI * sense;
+        this.ambient.color.setHex(d.amb); this.ambient.intensity = d.ambI * sense;
+        this.sun.position.set(cx + d.pos[0], d.pos[1], cz + d.pos[2]); // hoàng hôn hạ thấp → bóng đổ dài
+        this.scene.fog.color.setHex(d.fog); this.scene.fog.density = d.fogD; this.scene.background.setHex(d.bg);
+        lantern = 0.06 + d.lantern * 1.55; // ngày tắt · đêm bật sáng rực
+        this.actorTint = d.actor;
+        w.flyK = d.fly;
+      }
       const cand = [];
       for (const f of this.flashes) cand.push({ x: f.x, y: f.y, h: 26, color: f.color, i: f.power * (f.life / f.max), d: 170, pri: 3 });
       if (sc.lights) {
@@ -523,7 +538,7 @@
       }
       for (const b of sc.buildings || []) {
         const e3 = this.world.buildings.get(b);
-        if (e3 && e3.b3) { if (!b.locked) for (const L of e3.b3.lights(t)) cand.push({ ...L, pri: 2 }); continue; }
+        if (e3 && e3.b3) { if (!b.locked) for (const L of e3.b3.lights(t)) cand.push({ ...L, i: L.i * lantern, d: L.d * (0.8 + 0.25 * lantern), pri: 2 }); continue; }
         const c = BUILD_LIGHT[b.id];
         if (!c || b.locked) continue;
         cand.push({ x: b.x0 + b.w / 2, y: b.col.y + b.col.h + 6, h: 34, color: c, i: 1.1 + 0.25 * Math.sin(t * 3 + b.x0), d: 150, pri: 2 });
@@ -540,6 +555,35 @@
       });
       for (const f of this.flashes) f.life -= dt;
       this.flashes = this.flashes.filter((f) => f.life > 0);
+    },
+
+    /** Bước 24: 24 đom đóm Ma Tố vàng–xanh bay chậm quanh khung nhìn (chỉ hiện khi đêm xuống). */
+    _fireflies(t, cx, cz) {
+      const THREE = window.THREE, w = this.world, N = 24;
+      if (!w.flies) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+        const col = new Float32Array(N * 3);
+        for (let i = 0; i < N; i++) { const c = i % 3 ? [1, 0.88, 0.35] : [0.4, 0.95, 0.85]; col.set(c, i * 3); }
+        g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        const tex = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const rg = x.createRadialGradient(16, 16, 0, 16, 16, 16); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.35, 'rgba(255,255,255,0.5)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = rg; x.fillRect(0, 0, 32, 32); return c; })());
+        w.flies = new THREE.Points(g, new THREE.PointsMaterial({ size: 9, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+        w.flies.frustumCulled = false;
+        w.group.add(w.flies);
+      }
+      const k = w.flyK || 0;
+      w.flies.visible = k > 0.02;
+      if (!w.flies.visible) return;
+      const a = w.flies.geometry.attributes.position.array, R = (i, s) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+      for (let i = 0; i < N; i++) {
+        // ô lưới cố định quanh camera (cuộn theo camera) + bay lượn chậm
+        const bx = (R(i, 1) - 0.5) * 420, bz = (R(i, 2) - 0.5) * 260;
+        const x = cx + ((bx - cx % 420 + 630) % 420) - 210 + Math.sin(t * 0.6 + i) * 14;
+        const z = cz + ((bz - cz % 260 + 390) % 260) - 130 + Math.cos(t * 0.5 + i * 1.3) * 10;
+        a.set([x, 10 + R(i, 3) * 26 + Math.sin(t * 1.1 + i * 2) * 5, z], i * 3);
+      }
+      w.flies.geometry.attributes.position.needsUpdate = true;
+      w.flies.material.opacity = k * (0.75 + 0.25 * Math.sin(t * 3));
     },
 
     // ---------------------------------------------------------------- chiếu toạ độ
@@ -585,6 +629,7 @@
         this._syncActors(sc.actors || []);
         for (const e of this.world.doors) { e.d.anim = Math.max(0, Math.min(1, e.d.anim + (e.d.closed ? 0.12 : -0.12))); e.m.visible = e.d.anim > 0; e.m.scale.y = Math.max(0.01, e.d.anim); e.m.position.y = 11 * e.d.anim; }
         if (T.VFX3D) T.VFX3D.update(sc, dt, t); // Bước 23: VFX kỹ năng 3D thật
+        if (this.world.style === 'village') this._fireflies(t, cx, cz);
         this._syncLights(sc, t, dt, cx, cz);
         this.renderer.render(this.scene, this.camera);
         const info = this.renderer.info.render;

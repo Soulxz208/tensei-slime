@@ -33,6 +33,7 @@
 
       const buttons = [
         ['⭐ MAX & MỞ KHOÁ', () => this.unlockAll()], // Bước 22: Lv.100 + mở toàn bộ tính năng để test
+        ['🌗 Pha kế', () => T.DayNight && T.DayNight.next()], // Bước 24: chuyển Ngày → Hoàng Hôn → Đêm (chỉ để test)
         ['🏘 Làng', () => this.jump('VILLAGE_HUB', {})],
         ['🐉 1-0 Hang', () => this.jump('DUNGEON_RUN', { stageId: '1-0', floor: 1 })],
         ['🌲 1-4 Làng', () => this.jump('DUNGEON_RUN', { stageId: '1-4', floor: 1 })],

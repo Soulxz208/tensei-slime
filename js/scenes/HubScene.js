@@ -335,6 +335,7 @@
         location: `${T.GameState.data.title ? T.GameState.data.title + ' · ' : ''}${this.tier().name} · Tempest Lv.${T.GameState.data.tempest.level}`,
         objective: obj ? `🎯 ${obj.name}` : null,
         minimap: { map: st.map, player: st.player, markers },
+        dayPhase: T.DayNight ? T.DayNight.phase() : null, // Bước 24: icon thời điểm cạnh Minimap
         extraButtons: [
           { action: 'journal', icon: 'scroll', label: 'Nhật Ký Cốt Truyện', dot: !!(obj && obj.state === 'claim') },
           { action: 'prestige', icon: 'star', label: T.Prestige.label() || 'Tiến Hoá', dot: T.Prestige.pending() || T.Prestige.canAscend() },

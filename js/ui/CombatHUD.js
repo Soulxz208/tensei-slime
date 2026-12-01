@@ -457,6 +457,30 @@
     },
 
     // ===================== TRÊN-PHẢI: MINIMAP =====================
+    /** Bước 24: icon nhỏ Mặt Trời / Hoàng Hôn / Mặt Trăng (vector, khung Tempest Azure) cạnh trái Minimap. */
+    _dayIcon(ctx, x, y, ph) {
+      ctx.save();
+      circle(ctx, x, y, 13, '#0B1526', 'rgba(56,189,248,0.8)', 1.5);
+      circle(ctx, x, y, 10.5, null, 'rgba(56,189,248,0.25)', 1);
+      if (ph === 'day') {
+        ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 6.5, y + Math.sin(a) * 6.5); ctx.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); ctx.stroke(); }
+        circle(ctx, x, y, 4.6, '#FDE68A', '#F59E0B', 1.2);
+      } else if (ph === 'dusk') {
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 11, y - 11, 22, 12.5); ctx.clip();
+        circle(ctx, x, y + 2, 6, '#FB923C', '#EA580C', 1.2);
+        ctx.strokeStyle = '#FDBA74'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        for (const a of [-2.6, -2.0, -1.57, -1.14, -0.55]) { ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 8, y + 2 + Math.sin(a) * 8); ctx.lineTo(x + Math.cos(a) * 10, y + 2 + Math.sin(a) * 10); ctx.stroke(); }
+        ctx.restore();
+        ctx.strokeStyle = '#F472B6'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 8, y + 2.5); ctx.lineTo(x + 8, y + 2.5); ctx.stroke(); // đường chân trời
+      } else {
+        ctx.fillStyle = '#CBD5E1'; ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0B1526'; ctx.beginPath(); ctx.arc(x + 3, y - 2, 5.5, 0, Math.PI * 2); ctx.fill(); // trăng khuyết
+        ctx.fillStyle = '#7DD3FC'; ctx.fillRect(x + 5, y + 4, 1.5, 1.5); ctx.fillRect(x - 7, y - 6, 1.2, 1.2);
+      }
+      ctx.restore();
+    },
+
     _minimap(ctx, o) {
       const mm = o.minimap;
       const bw = L.mini.w, bh = L.mini.h;
@@ -476,6 +500,7 @@
       const dots = [[bx + bw / 2, by - 4, '#FBBF24', 2.6], [bx + bw + 4, by + bh / 2, '#7DD3FC', 1.8], [bx + bw / 2, by + bh + 4, '#7DD3FC', 1.8], [bx - 4, by + bh / 2, '#7DD3FC', 1.8]];
       for (const [dx, dy, c, rr] of dots) circle(ctx, dx, dy, rr, c, INK, 1);
       ctx.restore();
+      if (o.dayPhase) this._dayIcon(ctx, bx - 22, by + 14, o.dayPhase); // Bước 24: thời điểm trong ngày (chỉ Làng)
       if (o.location) {
         let loc = noEmoji(o.location);
         ctx.font = `bold 11px ${FONT}`;
