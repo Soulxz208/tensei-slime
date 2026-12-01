@@ -76,6 +76,20 @@ js/scenes/
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
 
+## Bước 27 — Ma Vương & Bát Tinh, Falmuth, Con Rối Clayman, Portrait đợt 2
+
+- Gói `assets/packs/octagram_models` (master_manifest, ảnh 1x): hinata, razen, falmuth_soldier, clayman_normal,
+  clayman_awakened, clayman_puppet, ramiris, guy_crimson, luminous, leon, dino, apito, zegion — thay greybox của các Boss / lính.
+  (Gói 53 model: 41 model còn lại đã có trong game, không chép trùng.)
+- Gói `assets/packs/portraits_wave2`: Standing Portrait thở cho Hinata, Shizue, Benimaru, Shuna, Souei, Shion, Hakurou, Milim.
+- Chiêu Boss theo Tensura Wiki (patternNames + VFX Sakuga riêng, vfxChar = chính Boss):
+  Guy Crimson (Calamity Claw · Napalm Burst · Death Streak — chùm sáng đen xuyên vật chất · Nodens), Luminous (Embrace Drain ·
+  Sanctuary Disintegration · Holy Field), Leon (Melt Breaker · Hundred Breaker · Hundred Prison · Light Speed Slash),
+  Dino (Caliburn · Mana Bullet · Deep Bullet · Astaroth), Hinata (Melt Slash · Holy Field · Disintegration), Clayman
+  (Demon Marionette — tơ rối tím), Razen (ma pháp không gian / triệu hồi), Apito (Độc Châm · Lethal Attack · Proserpina ·
+  Ultraspeed Action), Zegion (Crumbling Wings · Dimension Ray · Multidimensional Barrier), Ramiris (Small World).
+- Ifrit: Boss ải 2-3 có sẵn (dùng model Tinh Linh Lửa phóng 48px + VFX của Shizue) — chưa có sprite Ifrit riêng trong các gói.
+
 ## Bước 26 — Tỉ lệ & hướng vũ khí · Veldora dạng người · tối ưu hiệu năng
 
 - Vũ khí vẽ ở 0.6–0.78× (trước 1× khung 24px — quá to so với thân 32px); tư thế nghỉ nghiêng xuống. Móng vuốt / găng

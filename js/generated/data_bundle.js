@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-12-01T09:33:48.190Z",
+ "generatedAt": "2026-12-01T14:18:02.141Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -707,7 +707,8 @@ window.TENSURA_DATA_BUNDLE = {
      "named": true,
      "modelId": "shizue",
      "portrait": "assets/portraits/shizue.webp",
-     "color": "#c85a4a"
+     "color": "#c85a4a",
+     "portraitId": "shizue_izawa"
     },
     "great_sage": {
      "name": "Đại Hiền Giả",
@@ -810,7 +811,8 @@ window.TENSURA_DATA_BUNDLE = {
       }
      },
      "unnamedModelId": "benimaru_ogre",
-     "unnamedName": "Đại Quỷ (chưa đặt tên)"
+     "unnamedName": "Đại Quỷ (chưa đặt tên)",
+     "portraitId": "benimaru"
     },
     "shuna": {
      "name": "Shuna",
@@ -837,7 +839,8 @@ window.TENSURA_DATA_BUNDLE = {
       }
      },
      "unnamedModelId": "shuna_ogre",
-     "unnamedName": "Đại Quỷ (chưa đặt tên)"
+     "unnamedName": "Đại Quỷ (chưa đặt tên)",
+     "portraitId": "shuna"
     },
     "shion": {
      "name": "Shion",
@@ -863,7 +866,8 @@ window.TENSURA_DATA_BUNDLE = {
       }
      },
      "unnamedModelId": "shion_ogre",
-     "unnamedName": "Đại Quỷ (chưa đặt tên)"
+     "unnamedName": "Đại Quỷ (chưa đặt tên)",
+     "portraitId": "shion"
     },
     "souei": {
      "name": "Souei",
@@ -889,7 +893,8 @@ window.TENSURA_DATA_BUNDLE = {
       }
      },
      "unnamedModelId": "souei_ogre",
-     "unnamedName": "Đại Quỷ (chưa đặt tên)"
+     "unnamedName": "Đại Quỷ (chưa đặt tên)",
+     "portraitId": "souei"
     },
     "hakurou": {
      "name": "Hakurou",
@@ -916,7 +921,8 @@ window.TENSURA_DATA_BUNDLE = {
       }
      },
      "unnamedModelId": "hakurou_ogre",
-     "unnamedName": "Đại Quỷ (chưa đặt tên)"
+     "unnamedName": "Đại Quỷ (chưa đặt tên)",
+     "portraitId": "hakurou"
     },
     "kurobe": {
      "name": "Kurobe",
@@ -958,7 +964,8 @@ window.TENSURA_DATA_BUNDLE = {
        "name": "Drago Nova",
        "color": "#f07aa8"
       }
-     }
+     },
+     "portraitId": "milim_nava"
     },
     "diablo": {
      "name": "Diablo",
@@ -1129,15 +1136,16 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Hinata Sakaguchi",
      "title": "Thánh Kỵ Sĩ Trưởng",
      "named": false,
-     "modelId": null,
+     "modelId": "hinata",
      "portrait": null,
-     "color": "#d8d8f0"
+     "color": "#d8d8f0",
+     "portraitId": "hinata_sakaguchi"
     },
     "razen": {
      "name": "Razen",
      "title": "Đại Pháp Sư Falmuth",
      "named": false,
-     "modelId": null,
+     "modelId": "razen",
      "portrait": null,
      "color": "#5a4a9a"
     },
@@ -1145,7 +1153,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Clayman",
      "title": "Ma Vương Rối",
      "named": false,
-     "modelId": null,
+     "modelId": "clayman_normal",
      "portrait": null,
      "color": "#a04a8a"
     },
@@ -1153,7 +1161,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Ramiris",
      "title": "Ma Vương Tiểu Tiên",
      "named": false,
-     "modelId": null,
+     "modelId": "ramiris",
      "portrait": null,
      "color": "#9ae0ff"
     },
@@ -1161,7 +1169,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Zegion",
      "title": "Ma Trùng Chân Vương",
      "named": false,
-     "modelId": null,
+     "modelId": "zegion",
      "portrait": null,
      "color": "#2a6a5a"
     },
@@ -1169,7 +1177,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Apito",
      "title": "Nữ Hoàng Ong",
      "named": false,
-     "modelId": null,
+     "modelId": "apito",
      "portrait": null,
      "color": "#f0c030"
     },
@@ -1201,7 +1209,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Guy Crimson",
      "title": "Ma Vương Hắc Ám",
      "named": false,
-     "modelId": null,
+     "modelId": "guy_crimson",
      "portrait": null,
      "color": "#c8203a"
     },
@@ -1209,7 +1217,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Luminous Valentine",
      "title": "Ma Vương Ma Cà Rồng",
      "named": false,
-     "modelId": null,
+     "modelId": "luminous",
      "portrait": null,
      "color": "#e8e0ff"
     },
@@ -1217,7 +1225,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Leon Cromwell",
      "title": "Ma Vương Bạch Kim",
      "named": false,
-     "modelId": null,
+     "modelId": "leon",
      "portrait": null,
      "color": "#f0e0a0"
     },
@@ -1233,7 +1241,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Dino",
      "title": "Ma Vương Đọa Thiên Sứ",
      "named": false,
-     "modelId": null,
+     "modelId": "dino",
      "portrait": null,
      "color": "#7a8ab0"
     },
@@ -4266,7 +4274,7 @@ window.TENSURA_DATA_BUNDLE = {
     "hinata": {
      "name": "Hinata Sakaguchi",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "hinata",
      "spriteSize": 32,
      "greyboxColor": "#e8e8f8",
      "stats": {
@@ -4293,15 +4301,16 @@ window.TENSURA_DATA_BUNDLE = {
       "triple"
      ],
      "patternNames": {
-      "charge": "Thánh Kiếm Đột",
-      "slam": "Thánh Hồn Trảm",
-      "triple": "Disintegration"
-     }
+      "charge": "Thánh Tốc Đột",
+      "slam": "Melt Slash",
+      "triple": "Thánh Kiếm Liên Trảm"
+     },
+     "vfxChar": "hinata"
     },
     "falmuth_soldier": {
      "name": "Binh Sĩ Falmuth",
      "kind": "normal",
-     "spriteId": null,
+     "spriteId": "falmuth_soldier",
      "spriteSize": 32,
      "greyboxColor": "#8a8a9a",
      "stats": {
@@ -4325,7 +4334,7 @@ window.TENSURA_DATA_BUNDLE = {
     "falmuth_knight": {
      "name": "Hiệp Sĩ Falmuth",
      "kind": "elite",
-     "spriteId": null,
+     "spriteId": "falmuth_soldier",
      "spriteSize": 32,
      "greyboxColor": "#b8b8c8",
      "stats": {
@@ -4349,7 +4358,7 @@ window.TENSURA_DATA_BUNDLE = {
     "falmuth_mage": {
      "name": "Pháp Sư Hoàng Gia",
      "kind": "normal",
-     "spriteId": null,
+     "spriteId": "falmuth_soldier",
      "spriteSize": 32,
      "greyboxColor": "#6a5aa8",
      "stats": {
@@ -4374,7 +4383,7 @@ window.TENSURA_DATA_BUNDLE = {
     "razen": {
      "name": "Đại Pháp Sư Razen",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "razen",
      "spriteSize": 48,
      "greyboxColor": "#5a4a9a",
      "stats": {
@@ -4402,10 +4411,10 @@ window.TENSURA_DATA_BUNDLE = {
       "nova"
      ],
      "patternNames": {
-      "triple": "Thánh Quang Đạn",
-      "fire_ring": "Kết Giới Tịnh Hóa",
-      "slam": "Nguyên Tố Cầu",
-      "nova": "Bộc Liệt Ma Pháp"
+      "triple": "Mental Crush",
+      "fire_ring": "Triệu Hồi Ma Trận",
+      "slam": "Ma Pháp Hỏa Thương",
+      "nova": "Kết Giới Không Gian"
      },
      "phase2": {
       "at": 0.4,
@@ -4420,12 +4429,13 @@ window.TENSURA_DATA_BUNDLE = {
       },
       "announce": "Razen chiếm xác — triệu hồi pháp sư hộ vệ!",
       "speed": 1.3
-     }
+     },
+     "vfxChar": "razen"
     },
     "clayman_puppet": {
      "name": "Con Rối Clayman",
      "kind": "normal",
-     "spriteId": null,
+     "spriteId": "clayman_puppet",
      "spriteSize": 32,
      "greyboxColor": "#8a5a7a",
      "stats": {
@@ -4474,7 +4484,7 @@ window.TENSURA_DATA_BUNDLE = {
     "clayman": {
      "name": "Clayman Thức Tỉnh",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "clayman_awakened",
      "spriteSize": 48,
      "greyboxColor": "#a04a8a",
      "stats": {
@@ -4502,10 +4512,11 @@ window.TENSURA_DATA_BUNDLE = {
       "nova"
      ],
      "patternNames": {
-      "slam": "Dây Rối Ám",
-      "triple": "Vũ Điệu Rối",
+      "slam": "Ma Ty Trảm",
+      "triple": "Con Rối Liên Kích",
       "charge": "Mặt Nạ Cười",
-      "nova": "Ma Lực Bạo Phát"
+      "nova": "Demon Marionette",
+      "fire_ring": "Vũ Điệu Con Rối"
      },
      "phase2": {
       "at": 0.5,
@@ -4521,7 +4532,8 @@ window.TENSURA_DATA_BUNDLE = {
       },
       "announce": "Clayman Thức Tỉnh — Ngũ Ngón Rối Hỗn Mang!",
       "speed": 1.4
-     }
+     },
+     "vfxChar": "clayman"
     },
     "undead_knight": {
      "name": "Kỵ Sĩ Tử Linh",
@@ -4873,7 +4885,7 @@ window.TENSURA_DATA_BUNDLE = {
     "apito": {
      "name": "Nữ Hoàng Ong Apito",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "apito",
      "spriteSize": 48,
      "greyboxColor": "#f0c030",
      "stats": {
@@ -4899,9 +4911,9 @@ window.TENSURA_DATA_BUNDLE = {
       "nova"
      ],
      "patternNames": {
-      "triple": "Kim Châm Liên Xạ",
-      "charge": "Ong Chúa Đột Kích",
-      "nova": "Độc Phấn"
+      "triple": "Lethal Attack",
+      "charge": "Ultraspeed Action",
+      "nova": "Proserpina — Ma Trùng Chi Phối"
      },
      "phase2": {
       "at": 0.5,
@@ -4918,12 +4930,13 @@ window.TENSURA_DATA_BUNDLE = {
       "announce": "Apito gọi đàn Ong Chiến Binh!",
       "speed": 1.4
      },
-     "projectileColor": "#ffe060"
+     "projectileColor": "#ffe060",
+     "vfxChar": "apito"
     },
     "zegion": {
      "name": "Zegion — Ma Trùng Chân Vương",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "zegion",
      "spriteSize": 48,
      "greyboxColor": "#2a6a5a",
      "stats": {
@@ -4950,10 +4963,10 @@ window.TENSURA_DATA_BUNDLE = {
       "fire_ring"
      ],
      "patternNames": {
-      "slam": "Thứ Nguyên Trảm",
+      "slam": "Crumbling Wings",
       "charge": "Ma Trùng Thuấn Bộ",
-      "nova": "Mộng Ảo Chi Vương",
-      "fire_ring": "Ngục Giới Chi Môn"
+      "nova": "Dimension Ray",
+      "fire_ring": "Multidimensional Barrier"
      },
      "phase2": {
       "at": 0.5,
@@ -4966,7 +4979,8 @@ window.TENSURA_DATA_BUNDLE = {
       ],
       "announce": "Zegion giải phóng \"Mộng Ảo Chi Vương (Mephisto)\"!",
       "speed": 1.5
-     }
+     },
+     "vfxChar": "zegion"
     },
     "beretta": {
      "name": "Ma Khôi Beretta",
@@ -5120,7 +5134,7 @@ window.TENSURA_DATA_BUNDLE = {
     "guy_crimson": {
      "name": "Ma Vương Guy Crimson",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "guy_crimson",
      "spriteSize": 48,
      "greyboxColor": "#c8203a",
      "stats": {
@@ -5147,10 +5161,10 @@ window.TENSURA_DATA_BUNDLE = {
       "slam"
      ],
      "patternNames": {
-      "fire_ring": "Ice Age",
-      "nova": "Hắc Ám Bạo Phát",
-      "triple": "Băng Thương",
-      "slam": "Ma Vương Trảm"
+      "fire_ring": "Nodens — Abyss",
+      "nova": "Death Streak",
+      "triple": "Napalm Burst",
+      "slam": "Calamity Claw"
      },
      "phase2": {
       "at": 0.5,
@@ -5168,12 +5182,13 @@ window.TENSURA_DATA_BUNDLE = {
       "speed": 1.4
      },
      "raid": true,
-     "projectileColor": "#8ad0ff"
+     "projectileColor": "#8ad0ff",
+     "vfxChar": "guy_crimson"
     },
     "luminous": {
      "name": "Ma Vương Luminous Valentine",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "luminous",
      "spriteSize": 48,
      "greyboxColor": "#e8e0ff",
      "stats": {
@@ -5199,9 +5214,9 @@ window.TENSURA_DATA_BUNDLE = {
       "fire_ring"
      ],
      "patternNames": {
-      "nova": "Thánh Hắc Thập Tự",
-      "triple": "Huyết Thương",
-      "fire_ring": "Vòng Tử Vong"
+      "nova": "Sanctuary Disintegration",
+      "triple": "Huyết Hồng Liên Kích",
+      "fire_ring": "Holy Field"
      },
      "phase2": {
       "at": 0.5,
@@ -5219,12 +5234,13 @@ window.TENSURA_DATA_BUNDLE = {
       "speed": 1.3
      },
      "raid": true,
-     "projectileColor": "#ff4a7a"
+     "projectileColor": "#ff4a7a",
+     "vfxChar": "luminous"
     },
     "leon": {
      "name": "Ma Vương Leon Cromwell",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "leon",
      "spriteSize": 48,
      "greyboxColor": "#f0e0a0",
      "stats": {
@@ -5251,8 +5267,8 @@ window.TENSURA_DATA_BUNDLE = {
      ],
      "patternNames": {
       "charge": "Bạch Kim Kiếm Đột",
-      "triple": "Thánh Quang Tam Liên",
-      "slam": "Bạch Kim Trảm"
+      "triple": "Hundred Breaker",
+      "slam": "Melt Breaker"
      },
      "phase2": {
       "at": 0.5,
@@ -5266,7 +5282,8 @@ window.TENSURA_DATA_BUNDLE = {
       "speed": 1.55
      },
      "raid": true,
-     "projectileColor": "#fff0a0"
+     "projectileColor": "#fff0a0",
+     "vfxChar": "leon"
     },
     "dagruel": {
      "name": "Ma Vương Dagruel",
@@ -5317,7 +5334,7 @@ window.TENSURA_DATA_BUNDLE = {
     "dino": {
      "name": "Ma Vương Dino",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "dino",
      "spriteSize": 48,
      "greyboxColor": "#7a8ab0",
      "stats": {
@@ -5343,9 +5360,9 @@ window.TENSURA_DATA_BUNDLE = {
       "nova"
      ],
      "patternNames": {
-      "slam": "Lười Biếng Trảm",
-      "triple": "Đọa Thiên Tam Kích",
-      "nova": "Đọa Thiên Quang"
+      "slam": "Caliburn Trảm",
+      "triple": "Mana Bullet",
+      "nova": "Deep Bullet"
      },
      "phase2": {
       "at": 0.5,
@@ -5363,7 +5380,8 @@ window.TENSURA_DATA_BUNDLE = {
       "speed": 1.4
      },
      "raid": true,
-     "projectileColor": "#c0d0ff"
+     "projectileColor": "#c0d0ff",
+     "vfxChar": "dino"
     }
    }
   },

@@ -56,6 +56,11 @@
       const d = T.AssetRegistry.getHdVfx && T.AssetRegistry.getHdVfx(id);
       if (d) return d;
       if (id === 'ult_rimuru_megiddo' && T.Sakuga) return { id, character: 'rimuru', character_name: 'Rimuru Tempest', type: 'ultimate', directional: false, anchor_x: 0.5, anchor_y: 0.5, blend_mode: 'lighter' };
+      // Bước 27: chiêu Sakuga của Ma Vương / nhân vật mới (không có trong manifest cũ)
+      if (T.Sakuga && T.Sakuga.has(id) && T.Sakuga.extraIds.includes(id)) {
+        const ch = (T.Sakuga.charOfId && T.Sakuga.charOfId(id)) || id.replace(/^(slash|ult)_/, '');
+        return { id, character: ch, character_name: ch, type: /^ult_/.test(id) ? 'ultimate' : 'basic_slash', directional: T.Sakuga.fromCaster(id), anchor_x: 0.5, anchor_y: 0.5, blend_mode: 'lighter' };
+      }
       return null;
     },
     isUlt(id) { return /^ult_/.test(id); },

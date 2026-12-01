@@ -1,0 +1,886 @@
+{
+ "project": "Tempest — Ma Vương & Bát Tinh, Falmuth, Con Rối Clayman (Bước 27)",
+ "total_models": 13,
+ "models": [
+  {
+   "id": "hinata",
+   "display_name": "Hinata Sakaguchi",
+   "group": "Thánh Giáo Hội & Falmuth",
+   "pack_folder": "models/hinata",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/hinata/1x/front/idle/frame_00.png",
+      "models/hinata/1x/front/idle/frame_01.png",
+      "models/hinata/1x/front/idle/frame_02.png",
+      "models/hinata/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/hinata/1x/back/idle/frame_00.png",
+      "models/hinata/1x/back/idle/frame_01.png",
+      "models/hinata/1x/back/idle/frame_02.png",
+      "models/hinata/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/hinata/1x/front/walk/frame_00.png",
+      "models/hinata/1x/front/walk/frame_01.png",
+      "models/hinata/1x/front/walk/frame_02.png",
+      "models/hinata/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/hinata/1x/back/walk/frame_00.png",
+      "models/hinata/1x/back/walk/frame_01.png",
+      "models/hinata/1x/back/walk/frame_02.png",
+      "models/hinata/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/hinata/1x/front/attack/frame_00.png",
+      "models/hinata/1x/front/attack/frame_01.png",
+      "models/hinata/1x/front/attack/frame_02.png",
+      "models/hinata/1x/front/attack/frame_03.png",
+      "models/hinata/1x/front/attack/frame_04.png",
+      "models/hinata/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/hinata/1x/back/attack/frame_00.png",
+      "models/hinata/1x/back/attack/frame_01.png",
+      "models/hinata/1x/back/attack/frame_02.png",
+      "models/hinata/1x/back/attack/frame_03.png",
+      "models/hinata/1x/back/attack/frame_04.png",
+      "models/hinata/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "razen",
+   "display_name": "Razen",
+   "group": "Thánh Giáo Hội & Falmuth",
+   "pack_folder": "models/razen",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/razen/1x/front/idle/frame_00.png",
+      "models/razen/1x/front/idle/frame_01.png",
+      "models/razen/1x/front/idle/frame_02.png",
+      "models/razen/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/razen/1x/back/idle/frame_00.png",
+      "models/razen/1x/back/idle/frame_01.png",
+      "models/razen/1x/back/idle/frame_02.png",
+      "models/razen/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/razen/1x/front/walk/frame_00.png",
+      "models/razen/1x/front/walk/frame_01.png",
+      "models/razen/1x/front/walk/frame_02.png",
+      "models/razen/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/razen/1x/back/walk/frame_00.png",
+      "models/razen/1x/back/walk/frame_01.png",
+      "models/razen/1x/back/walk/frame_02.png",
+      "models/razen/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/razen/1x/front/attack/frame_00.png",
+      "models/razen/1x/front/attack/frame_01.png",
+      "models/razen/1x/front/attack/frame_02.png",
+      "models/razen/1x/front/attack/frame_03.png",
+      "models/razen/1x/front/attack/frame_04.png",
+      "models/razen/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/razen/1x/back/attack/frame_00.png",
+      "models/razen/1x/back/attack/frame_01.png",
+      "models/razen/1x/back/attack/frame_02.png",
+      "models/razen/1x/back/attack/frame_03.png",
+      "models/razen/1x/back/attack/frame_04.png",
+      "models/razen/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "falmuth_soldier",
+   "display_name": "Falmuth Soldier",
+   "group": "Thánh Giáo Hội & Falmuth",
+   "pack_folder": "models/falmuth_soldier",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/falmuth_soldier/1x/front/idle/frame_00.png",
+      "models/falmuth_soldier/1x/front/idle/frame_01.png",
+      "models/falmuth_soldier/1x/front/idle/frame_02.png",
+      "models/falmuth_soldier/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/falmuth_soldier/1x/back/idle/frame_00.png",
+      "models/falmuth_soldier/1x/back/idle/frame_01.png",
+      "models/falmuth_soldier/1x/back/idle/frame_02.png",
+      "models/falmuth_soldier/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/falmuth_soldier/1x/front/walk/frame_00.png",
+      "models/falmuth_soldier/1x/front/walk/frame_01.png",
+      "models/falmuth_soldier/1x/front/walk/frame_02.png",
+      "models/falmuth_soldier/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/falmuth_soldier/1x/back/walk/frame_00.png",
+      "models/falmuth_soldier/1x/back/walk/frame_01.png",
+      "models/falmuth_soldier/1x/back/walk/frame_02.png",
+      "models/falmuth_soldier/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/falmuth_soldier/1x/front/attack/frame_00.png",
+      "models/falmuth_soldier/1x/front/attack/frame_01.png",
+      "models/falmuth_soldier/1x/front/attack/frame_02.png",
+      "models/falmuth_soldier/1x/front/attack/frame_03.png",
+      "models/falmuth_soldier/1x/front/attack/frame_04.png",
+      "models/falmuth_soldier/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/falmuth_soldier/1x/back/attack/frame_00.png",
+      "models/falmuth_soldier/1x/back/attack/frame_01.png",
+      "models/falmuth_soldier/1x/back/attack/frame_02.png",
+      "models/falmuth_soldier/1x/back/attack/frame_03.png",
+      "models/falmuth_soldier/1x/back/attack/frame_04.png",
+      "models/falmuth_soldier/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "clayman_normal",
+   "display_name": "Clayman (Dạng Thường)",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/clayman_normal",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_normal/1x/front/idle/frame_00.png",
+      "models/clayman_normal/1x/front/idle/frame_01.png",
+      "models/clayman_normal/1x/front/idle/frame_02.png",
+      "models/clayman_normal/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/clayman_normal/1x/back/idle/frame_00.png",
+      "models/clayman_normal/1x/back/idle/frame_01.png",
+      "models/clayman_normal/1x/back/idle/frame_02.png",
+      "models/clayman_normal/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_normal/1x/front/walk/frame_00.png",
+      "models/clayman_normal/1x/front/walk/frame_01.png",
+      "models/clayman_normal/1x/front/walk/frame_02.png",
+      "models/clayman_normal/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/clayman_normal/1x/back/walk/frame_00.png",
+      "models/clayman_normal/1x/back/walk/frame_01.png",
+      "models/clayman_normal/1x/back/walk/frame_02.png",
+      "models/clayman_normal/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/clayman_normal/1x/front/attack/frame_00.png",
+      "models/clayman_normal/1x/front/attack/frame_01.png",
+      "models/clayman_normal/1x/front/attack/frame_02.png",
+      "models/clayman_normal/1x/front/attack/frame_03.png",
+      "models/clayman_normal/1x/front/attack/frame_04.png",
+      "models/clayman_normal/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/clayman_normal/1x/back/attack/frame_00.png",
+      "models/clayman_normal/1x/back/attack/frame_01.png",
+      "models/clayman_normal/1x/back/attack/frame_02.png",
+      "models/clayman_normal/1x/back/attack/frame_03.png",
+      "models/clayman_normal/1x/back/attack/frame_04.png",
+      "models/clayman_normal/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "clayman_awakened",
+   "display_name": "Clayman (Thức Tỉnh)",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/clayman_awakened",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_awakened/1x/front/idle/frame_00.png",
+      "models/clayman_awakened/1x/front/idle/frame_01.png",
+      "models/clayman_awakened/1x/front/idle/frame_02.png",
+      "models/clayman_awakened/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/clayman_awakened/1x/back/idle/frame_00.png",
+      "models/clayman_awakened/1x/back/idle/frame_01.png",
+      "models/clayman_awakened/1x/back/idle/frame_02.png",
+      "models/clayman_awakened/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_awakened/1x/front/walk/frame_00.png",
+      "models/clayman_awakened/1x/front/walk/frame_01.png",
+      "models/clayman_awakened/1x/front/walk/frame_02.png",
+      "models/clayman_awakened/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/clayman_awakened/1x/back/walk/frame_00.png",
+      "models/clayman_awakened/1x/back/walk/frame_01.png",
+      "models/clayman_awakened/1x/back/walk/frame_02.png",
+      "models/clayman_awakened/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/clayman_awakened/1x/front/attack/frame_00.png",
+      "models/clayman_awakened/1x/front/attack/frame_01.png",
+      "models/clayman_awakened/1x/front/attack/frame_02.png",
+      "models/clayman_awakened/1x/front/attack/frame_03.png",
+      "models/clayman_awakened/1x/front/attack/frame_04.png",
+      "models/clayman_awakened/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/clayman_awakened/1x/back/attack/frame_00.png",
+      "models/clayman_awakened/1x/back/attack/frame_01.png",
+      "models/clayman_awakened/1x/back/attack/frame_02.png",
+      "models/clayman_awakened/1x/back/attack/frame_03.png",
+      "models/clayman_awakened/1x/back/attack/frame_04.png",
+      "models/clayman_awakened/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ramiris",
+   "display_name": "Ramiris",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/ramiris",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/ramiris/1x/front/idle/frame_00.png",
+      "models/ramiris/1x/front/idle/frame_01.png",
+      "models/ramiris/1x/front/idle/frame_02.png",
+      "models/ramiris/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/ramiris/1x/back/idle/frame_00.png",
+      "models/ramiris/1x/back/idle/frame_01.png",
+      "models/ramiris/1x/back/idle/frame_02.png",
+      "models/ramiris/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/ramiris/1x/front/walk/frame_00.png",
+      "models/ramiris/1x/front/walk/frame_01.png",
+      "models/ramiris/1x/front/walk/frame_02.png",
+      "models/ramiris/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/ramiris/1x/back/walk/frame_00.png",
+      "models/ramiris/1x/back/walk/frame_01.png",
+      "models/ramiris/1x/back/walk/frame_02.png",
+      "models/ramiris/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/ramiris/1x/front/attack/frame_00.png",
+      "models/ramiris/1x/front/attack/frame_01.png",
+      "models/ramiris/1x/front/attack/frame_02.png",
+      "models/ramiris/1x/front/attack/frame_03.png",
+      "models/ramiris/1x/front/attack/frame_04.png",
+      "models/ramiris/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/ramiris/1x/back/attack/frame_00.png",
+      "models/ramiris/1x/back/attack/frame_01.png",
+      "models/ramiris/1x/back/attack/frame_02.png",
+      "models/ramiris/1x/back/attack/frame_03.png",
+      "models/ramiris/1x/back/attack/frame_04.png",
+      "models/ramiris/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "guy_crimson",
+   "display_name": "Guy Crimson",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/guy_crimson",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/guy_crimson/1x/front/idle/frame_00.png",
+      "models/guy_crimson/1x/front/idle/frame_01.png",
+      "models/guy_crimson/1x/front/idle/frame_02.png",
+      "models/guy_crimson/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/guy_crimson/1x/back/idle/frame_00.png",
+      "models/guy_crimson/1x/back/idle/frame_01.png",
+      "models/guy_crimson/1x/back/idle/frame_02.png",
+      "models/guy_crimson/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/guy_crimson/1x/front/walk/frame_00.png",
+      "models/guy_crimson/1x/front/walk/frame_01.png",
+      "models/guy_crimson/1x/front/walk/frame_02.png",
+      "models/guy_crimson/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/guy_crimson/1x/back/walk/frame_00.png",
+      "models/guy_crimson/1x/back/walk/frame_01.png",
+      "models/guy_crimson/1x/back/walk/frame_02.png",
+      "models/guy_crimson/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/guy_crimson/1x/front/attack/frame_00.png",
+      "models/guy_crimson/1x/front/attack/frame_01.png",
+      "models/guy_crimson/1x/front/attack/frame_02.png",
+      "models/guy_crimson/1x/front/attack/frame_03.png",
+      "models/guy_crimson/1x/front/attack/frame_04.png",
+      "models/guy_crimson/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/guy_crimson/1x/back/attack/frame_00.png",
+      "models/guy_crimson/1x/back/attack/frame_01.png",
+      "models/guy_crimson/1x/back/attack/frame_02.png",
+      "models/guy_crimson/1x/back/attack/frame_03.png",
+      "models/guy_crimson/1x/back/attack/frame_04.png",
+      "models/guy_crimson/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "luminous",
+   "display_name": "Luminous Valentine",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/luminous",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/luminous/1x/front/idle/frame_00.png",
+      "models/luminous/1x/front/idle/frame_01.png",
+      "models/luminous/1x/front/idle/frame_02.png",
+      "models/luminous/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/luminous/1x/back/idle/frame_00.png",
+      "models/luminous/1x/back/idle/frame_01.png",
+      "models/luminous/1x/back/idle/frame_02.png",
+      "models/luminous/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/luminous/1x/front/walk/frame_00.png",
+      "models/luminous/1x/front/walk/frame_01.png",
+      "models/luminous/1x/front/walk/frame_02.png",
+      "models/luminous/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/luminous/1x/back/walk/frame_00.png",
+      "models/luminous/1x/back/walk/frame_01.png",
+      "models/luminous/1x/back/walk/frame_02.png",
+      "models/luminous/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/luminous/1x/front/attack/frame_00.png",
+      "models/luminous/1x/front/attack/frame_01.png",
+      "models/luminous/1x/front/attack/frame_02.png",
+      "models/luminous/1x/front/attack/frame_03.png",
+      "models/luminous/1x/front/attack/frame_04.png",
+      "models/luminous/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/luminous/1x/back/attack/frame_00.png",
+      "models/luminous/1x/back/attack/frame_01.png",
+      "models/luminous/1x/back/attack/frame_02.png",
+      "models/luminous/1x/back/attack/frame_03.png",
+      "models/luminous/1x/back/attack/frame_04.png",
+      "models/luminous/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "leon",
+   "display_name": "Leon Cromwell",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/leon",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/leon/1x/front/idle/frame_00.png",
+      "models/leon/1x/front/idle/frame_01.png",
+      "models/leon/1x/front/idle/frame_02.png",
+      "models/leon/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/leon/1x/back/idle/frame_00.png",
+      "models/leon/1x/back/idle/frame_01.png",
+      "models/leon/1x/back/idle/frame_02.png",
+      "models/leon/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/leon/1x/front/walk/frame_00.png",
+      "models/leon/1x/front/walk/frame_01.png",
+      "models/leon/1x/front/walk/frame_02.png",
+      "models/leon/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/leon/1x/back/walk/frame_00.png",
+      "models/leon/1x/back/walk/frame_01.png",
+      "models/leon/1x/back/walk/frame_02.png",
+      "models/leon/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/leon/1x/front/attack/frame_00.png",
+      "models/leon/1x/front/attack/frame_01.png",
+      "models/leon/1x/front/attack/frame_02.png",
+      "models/leon/1x/front/attack/frame_03.png",
+      "models/leon/1x/front/attack/frame_04.png",
+      "models/leon/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/leon/1x/back/attack/frame_00.png",
+      "models/leon/1x/back/attack/frame_01.png",
+      "models/leon/1x/back/attack/frame_02.png",
+      "models/leon/1x/back/attack/frame_03.png",
+      "models/leon/1x/back/attack/frame_04.png",
+      "models/leon/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dino",
+   "display_name": "Dino",
+   "group": "Ma Vương & Bát Tinh (Octagram)",
+   "pack_folder": "models/dino",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/dino/1x/front/idle/frame_00.png",
+      "models/dino/1x/front/idle/frame_01.png",
+      "models/dino/1x/front/idle/frame_02.png",
+      "models/dino/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/dino/1x/back/idle/frame_00.png",
+      "models/dino/1x/back/idle/frame_01.png",
+      "models/dino/1x/back/idle/frame_02.png",
+      "models/dino/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/dino/1x/front/walk/frame_00.png",
+      "models/dino/1x/front/walk/frame_01.png",
+      "models/dino/1x/front/walk/frame_02.png",
+      "models/dino/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/dino/1x/back/walk/frame_00.png",
+      "models/dino/1x/back/walk/frame_01.png",
+      "models/dino/1x/back/walk/frame_02.png",
+      "models/dino/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/dino/1x/front/attack/frame_00.png",
+      "models/dino/1x/front/attack/frame_01.png",
+      "models/dino/1x/front/attack/frame_02.png",
+      "models/dino/1x/front/attack/frame_03.png",
+      "models/dino/1x/front/attack/frame_04.png",
+      "models/dino/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/dino/1x/back/attack/frame_00.png",
+      "models/dino/1x/back/attack/frame_01.png",
+      "models/dino/1x/back/attack/frame_02.png",
+      "models/dino/1x/back/attack/frame_03.png",
+      "models/dino/1x/back/attack/frame_04.png",
+      "models/dino/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "apito",
+   "display_name": "Apito (Abito)",
+   "group": "Mê Cung & Côn Trùng",
+   "pack_folder": "models/apito",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/apito/1x/front/idle/frame_00.png",
+      "models/apito/1x/front/idle/frame_01.png",
+      "models/apito/1x/front/idle/frame_02.png",
+      "models/apito/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/apito/1x/back/idle/frame_00.png",
+      "models/apito/1x/back/idle/frame_01.png",
+      "models/apito/1x/back/idle/frame_02.png",
+      "models/apito/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/apito/1x/front/walk/frame_00.png",
+      "models/apito/1x/front/walk/frame_01.png",
+      "models/apito/1x/front/walk/frame_02.png",
+      "models/apito/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/apito/1x/back/walk/frame_00.png",
+      "models/apito/1x/back/walk/frame_01.png",
+      "models/apito/1x/back/walk/frame_02.png",
+      "models/apito/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/apito/1x/front/attack/frame_00.png",
+      "models/apito/1x/front/attack/frame_01.png",
+      "models/apito/1x/front/attack/frame_02.png",
+      "models/apito/1x/front/attack/frame_03.png",
+      "models/apito/1x/front/attack/frame_04.png",
+      "models/apito/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/apito/1x/back/attack/frame_00.png",
+      "models/apito/1x/back/attack/frame_01.png",
+      "models/apito/1x/back/attack/frame_02.png",
+      "models/apito/1x/back/attack/frame_03.png",
+      "models/apito/1x/back/attack/frame_04.png",
+      "models/apito/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zegion",
+   "display_name": "Zegion",
+   "group": "Mê Cung & Côn Trùng",
+   "pack_folder": "models/zegion",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/zegion/1x/front/idle/frame_00.png",
+      "models/zegion/1x/front/idle/frame_01.png",
+      "models/zegion/1x/front/idle/frame_02.png",
+      "models/zegion/1x/front/idle/frame_03.png"
+     ],
+     "back_1x": [
+      "models/zegion/1x/back/idle/frame_00.png",
+      "models/zegion/1x/back/idle/frame_01.png",
+      "models/zegion/1x/back/idle/frame_02.png",
+      "models/zegion/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "frame_count": 4,
+     "front_1x": [
+      "models/zegion/1x/front/walk/frame_00.png",
+      "models/zegion/1x/front/walk/frame_01.png",
+      "models/zegion/1x/front/walk/frame_02.png",
+      "models/zegion/1x/front/walk/frame_03.png"
+     ],
+     "back_1x": [
+      "models/zegion/1x/back/walk/frame_00.png",
+      "models/zegion/1x/back/walk/frame_01.png",
+      "models/zegion/1x/back/walk/frame_02.png",
+      "models/zegion/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 6,
+     "front_1x": [
+      "models/zegion/1x/front/attack/frame_00.png",
+      "models/zegion/1x/front/attack/frame_01.png",
+      "models/zegion/1x/front/attack/frame_02.png",
+      "models/zegion/1x/front/attack/frame_03.png",
+      "models/zegion/1x/front/attack/frame_04.png",
+      "models/zegion/1x/front/attack/frame_05.png"
+     ],
+     "back_1x": [
+      "models/zegion/1x/back/attack/frame_00.png",
+      "models/zegion/1x/back/attack/frame_01.png",
+      "models/zegion/1x/back/attack/frame_02.png",
+      "models/zegion/1x/back/attack/frame_03.png",
+      "models/zegion/1x/back/attack/frame_04.png",
+      "models/zegion/1x/back/attack/frame_05.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "clayman_puppet",
+   "display_name": "Con Rối Của Clayman",
+   "group": "Walpurgis",
+   "pack_folder": "models/clayman_puppet",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_idle_front_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_front_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_front_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_front_3.png"
+     ],
+     "back_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_idle_back_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_back_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_back_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_idle_back_3.png"
+     ]
+    },
+    "walk": {
+     "fps": 9,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_walk_front_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_front_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_front_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_front_3.png"
+     ],
+     "back_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_walk_back_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_back_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_back_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_walk_back_3.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "frame_count": 4,
+     "front_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_attack_front_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_front_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_front_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_front_3.png"
+     ],
+     "back_1x": [
+      "models/clayman_puppet/1x/clayman_puppet_attack_back_0.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_back_1.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_back_2.png",
+      "models/clayman_puppet/1x/clayman_puppet_attack_back_3.png"
+     ]
+    }
+   }
+  }
+ ]
+}

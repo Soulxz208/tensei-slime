@@ -1,0 +1,272 @@
+{
+  "pack_name": "Tensura Standing Portraits — Wave 2 Lite Pack (Hinata → Milim)",
+  "series": "Tensei shitara Slime Datta Ken",
+  "loop_duration_ms": 2400,
+  "background": "transparent_100pct",
+  "characters": [
+    {
+      "character_id": "hinata_sakaguchi",
+      "display_name": "Hinata Sakaguchi (Dáng Chiến Đấu)",
+      "folder": "hinata_sakaguchi",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "hinata_sakaguchi/hinata_breathing_2400ms.webp",
+        "width": 448,
+        "height": 600,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "hinata_sakaguchi/hinata_static_clean.webp",
+        "width": 560,
+        "height": 750
+      },
+      "spritesheet_webp": {
+        "file": "hinata_sakaguchi/hinata_breathing_sheet_24f.webp",
+        "frame_width": 224,
+        "frame_height": 300,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "shizue_izawa",
+      "display_name": "Shizue Izawa (Dáng Chiến Đấu)",
+      "folder": "shizue_izawa",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "shizue_izawa/shizue_breathing_2400ms.webp",
+        "width": 448,
+        "height": 600,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "shizue_izawa/shizue_static_clean.webp",
+        "width": 560,
+        "height": 750
+      },
+      "spritesheet_webp": {
+        "file": "shizue_izawa/shizue_breathing_sheet_24f.webp",
+        "frame_width": 224,
+        "frame_height": 300,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "benimaru",
+      "display_name": "Benimaru (Dáng Chiến Đấu)",
+      "folder": "benimaru",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "benimaru/benimaru_breathing_2400ms.webp",
+        "width": 448,
+        "height": 600,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "benimaru/benimaru_static_clean.webp",
+        "width": 560,
+        "height": 750
+      },
+      "spritesheet_webp": {
+        "file": "benimaru/benimaru_breathing_sheet_24f.webp",
+        "frame_width": 224,
+        "frame_height": 300,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "shuna",
+      "display_name": "Shuna (Thi Triển Phép Thuật)",
+      "folder": "shuna",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "shuna/shuna_breathing_2400ms.webp",
+        "width": 400,
+        "height": 596,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "shuna/shuna_static_clean.webp",
+        "width": 500,
+        "height": 745
+      },
+      "spritesheet_webp": {
+        "file": "shuna/shuna_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 298,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "souei",
+      "display_name": "Souei (Ám Ảnh Nhẫn Giả)",
+      "folder": "souei",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "souei/souei_breathing_2400ms.webp",
+        "width": 400,
+        "height": 596,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "souei/souei_static_clean.webp",
+        "width": 500,
+        "height": 745
+      },
+      "spritesheet_webp": {
+        "file": "souei/souei_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 298,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "shion",
+      "display_name": "Shion (Đại Đao Gorikimaru)",
+      "folder": "shion",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "shion/shion_breathing_2400ms.webp",
+        "width": 348,
+        "height": 650,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "shion/shion_static_clean.webp",
+        "width": 536,
+        "height": 1000
+      },
+      "spritesheet_webp": {
+        "file": "shion/shion_breathing_sheet_24f.webp",
+        "frame_width": 174,
+        "frame_height": 325,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "hakurou",
+      "display_name": "Hakurou (Kiếm Thánh Lão Sư)",
+      "folder": "hakurou",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "hakurou/hakurou_breathing_2400ms.webp",
+        "width": 400,
+        "height": 602,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "hakurou/hakurou_static_clean.webp",
+        "width": 540,
+        "height": 813
+      },
+      "spritesheet_webp": {
+        "file": "hakurou/hakurou_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 301,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    },
+    {
+      "character_id": "milim_nava",
+      "display_name": "Milim Nava (Ma Vương Bạo Quân)",
+      "folder": "milim_nava",
+      "anchor_normalized": {
+        "x": 0.5,
+        "y": 0.99
+      },
+      "animated_webp": {
+        "file": "milim_nava/milim_breathing_2400ms.webp",
+        "width": 400,
+        "height": 624,
+        "frames": 24,
+        "fps": 10,
+        "frame_duration_ms": 100,
+        "loop_duration_ms": 2400
+      },
+      "static_webp": {
+        "file": "milim_nava/milim_static_clean.webp",
+        "width": 470,
+        "height": 734
+      },
+      "spritesheet_webp": {
+        "file": "milim_nava/milim_breathing_sheet_24f.webp",
+        "frame_width": 200,
+        "frame_height": 312,
+        "cols": 6,
+        "rows": 4,
+        "frames": 24,
+        "fps": 10,
+        "loop_duration_ms": 2400
+      }
+    }
+  ]
+}

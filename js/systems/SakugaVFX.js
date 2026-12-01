@@ -47,7 +47,21 @@
     diablo: { glow: '#DC2626', edge: '#7F1D1D', core: '#FECACA', body: '#050203' },
     milim: { glow: '#FF4FD8', edge: '#FDE047', core: '#FFFFFF', body: '#500724' },
   };
-  const palOf = (id) => PAL[String(id).replace(/^(slash|ult)_/, '').split('_')[0]] || PAL.rimuru;
+  // Bước 27: Ma Vương & nhân vật mới (bảng màu theo Tensura Wiki)
+  Object.assign(PAL, {
+    guy_crimson: { glow: '#E11D48', edge: '#FDA4AF', core: '#FFFFFF', body: '#0A0204' }, // Death Streak: ánh sáng đen xuyên mọi vật chất
+    luminous: { glow: '#C4B5FD', edge: '#F5F3FF', core: '#FFFFFF', body: '#1E0B2E', leaf: '#FB7185' }, // Thánh–Huyết: bạc tím + hoa hồng máu
+    leon: { glow: '#FDE68A', edge: '#FFFBEB', core: '#FFFFFF', body: '#78350F' }, // Surya — Bạch Kim Quang
+    dino: { glow: '#34D399', edge: '#D1FAE5', core: '#FFFFFF', body: '#052E16' }, // Astaroth — Đọa Thiên
+    hinata: { glow: '#93C5FD', edge: '#EFF6FF', core: '#FFFFFF', body: '#1E3A8A', leaf: '#E0F2FE' }, // Melt Slash — Thánh Quang
+    clayman: { glow: '#C026D3', edge: '#F5D0FE', core: '#FFFFFF', body: '#3B0764' }, // Demon Marionette — tơ rối tím
+    razen: { glow: '#818CF8', edge: '#E0E7FF', core: '#FFFFFF', body: '#1E1B4B' }, // Ma Pháp Không Gian / Triệu Hồi
+    apito: { glow: '#FACC15', edge: '#FEF9C3', core: '#FFFFFF', body: '#422006' }, // Độc Châm — Lethal Attack
+    zegion: { glow: '#2DD4BF', edge: '#CCFBF1', core: '#FFFFFF', body: '#042F2E' }, // Dimension Ray — Thủy & Lôi
+    ramiris: { glow: '#A7F3D0', edge: '#FDF4FF', core: '#FFFFFF', body: '#064E3B', leaf: '#F0ABFC' }, // Tiểu Thế Giới — tinh linh
+  });
+  const PAL_KEYS = () => Object.keys(PAL).sort((a, b) => b.length - a.length);
+  const palOf = (id) => { const s = String(id).replace(/^(slash|ult)_/, ''); const k = PAL_KEYS().find((q) => s === q || s.startsWith(q + '_')); return PAL[k] || PAL.rimuru; };
 
   // ===================================================================== NÉT VẼ CƠ BẢN
   /**
@@ -379,7 +393,7 @@
     }
     ctx.restore();
   }
-  const SLASH_STYLE = { benimaru: 'black', diablo: 'claws', hakurou: 'thin', milim: 'punch', gabiru: 'thrust', shion: 'bolt', souei: 'thin', veldora: 'bolt', ranga: 'bolt' };
+  const SLASH_STYLE = { guy_crimson: 'claws', luminous: 'thin', leon: 'thin', dino: 'crescent', hinata: 'thin', clayman: 'thin', razen: 'bolt', apito: 'thrust', zegion: 'bolt', ramiris: 'crescent', benimaru: 'black', diablo: 'claws', hakurou: 'thin', milim: 'punch', gabiru: 'thrust', shion: 'bolt', souei: 'thin', veldora: 'bolt', ranga: 'bolt' };
 
   // ===================================================================== ULTIMATE
   /** Khung chung: tụ lực (Vòng Ma Trận) → Impact Frame → thân chiêu (k: 0..1 sau tụ lực). */
@@ -864,6 +878,22 @@
     ult_gobta_shadow_tempest: ['giant_slash', 'crescent'], ult_veldora_storm_blast: 'black_lightning',
     ult_diablo_end_of_world: 'despair', ult_milim_drago_nova: 'drago_nova',
   };
+  /** Bước 27 — chùm tia đặc (Death Streak của Guy / Deep Bullet của Dino / Dimension Ray của Zegion): lõi tối viền neon màu riêng. */
+  ULTS.darkbeam = (ctx, x, y, R, k, t, v, pal) => {
+    const ang = v.ang || 0, ca = Math.cos(ang), sa = Math.sin(ang);
+    const ch = k < 0.3 ? ease(k / 0.3) : 1 - clamp01((k - 0.35) / 0.2);
+    if (ch > 0) { crossFlare(ctx, x, y, R * 1.6 * ch, pal.glow, ch, 0.04); ctx.save(); ctx.beginPath(); ctx.arc(x, y, R * 0.16 * ch + 2, 0, TAU); neon(ctx, pal.body, pal.glow, pal.edge, 2); ctx.restore(); }
+    const bm = clamp01((k - 0.3) / 0.6);
+    if (bm > 0 && bm < 1) {
+      const L = R * 3.6 * ease(bm * 2.5), wv = R * 0.32 * (1 - bm * 0.6) + 3;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0, -wv * 0.5); ctx.lineTo(L, -wv * 0.42); ctx.lineTo(L + wv, 0); ctx.lineTo(L, wv * 0.42); ctx.lineTo(0, wv * 0.5); ctx.closePath();
+      neon(ctx, pal.body, pal.glow, pal.edge, wv * 0.22);
+      ctx.restore();
+      shock(ctx, x + ca * L, y + sa * L, R * (0.2 + bm * 0.8), 4, pal.glow, 1 - bm, 0.6);
+      crossFlare(ctx, x + ca * L, y + sa * L, R * 0.8 * (1 - bm), pal.edge, 1 - bm);
+    }
+  };
   ULTS.chaos = (ctx, x, y, R, k, t, v, pal) => { // Bạo Thực Geld: xoáy ăn mòn vàng–lục
     const g = k < 0.15 ? ease(k / 0.15) : 1 - clamp01((k - 0.75) / 0.25);
     ctx.save(); ctx.globalAlpha *= g; vortex(ctx, x, y, R * 0.75, t, v.seed, ['#0A1402', '#A3E635', '#FDE047'], 0.55, 7); ctx.restore();
@@ -877,7 +907,14 @@
   const DUR = { slash: 0.3, ult: 1.45 };
   // Bước 22: thời lượng riêng (3 pha theo nguyên tác) — đã cộng 0.25s tụ lực
   const ULT_DUR = { ult_rimuru_beelzebuth: 1.4, ult_benimaru_hell_flare: 2.05, ult_rimuru_megiddo: 1.85, ult_veldora_storm_blast: 1.85, ult_ranga_death_storm: 1.85, ult_milim_drago_nova: 1.85, ult_souei_steel_thread: 1.75, ult_hakurou_haze_slash: 1.5, ult_diablo_end_of_world: 1.85 };
-  const EXTRA_IDS = ['ult_rimuru_megiddo'];
+  const NEW_ULTS = {
+    ult_guy_crimson_death_streak: 'darkbeam', ult_luminous_sanctuary: 'holy', ult_leon_hundred_prison: ['giant_slash', 'thin'],
+    ult_dino_deep_bullet: 'darkbeam', ult_hinata_melt_slash: 'haze', ult_clayman_marionette: 'steel_thread',
+    ult_razen_magic_circle: 'flare_circle', ult_apito_lethal_attack: ['giant_slash', 'thrust'], ult_zegion_dimension_ray: 'darkbeam',
+    ult_ramiris_small_world: 'holy',
+  };
+  Object.assign(ULT_OF, NEW_ULTS);
+  const EXTRA_IDS = ['ult_rimuru_megiddo', ...Object.keys(PAL).filter((c) => !['rimuru', 'benimaru', 'shizue', 'shion', 'souei', 'shuna', 'hakurou', 'ranga', 'geld', 'gabiru', 'gobta', 'veldora', 'diablo', 'milim'].includes(c)).map((c) => 'slash_' + c), ...Object.keys(NEW_ULTS)];
 
   const Sakuga = {
     CHARGE, PAL, palOf,
@@ -888,7 +925,8 @@
     /** Khoảnh khắc bùng nổ (hit-stop + rung + chớp sáng 3D). */
     burstAt(id) { return id === 'ult_rimuru_beelzebuth' ? 0.15 : CHARGE; },
     /** Chiêu phóng từ người tung (chùm tia) — còn lại nổ tại mục tiêu. */
-    fromCaster(id) { return /drago_nova/.test(id); },
+    charOfId(id) { const t = String(id).replace(/^(slash|ult)_/, ''); return PAL_KEYS().find((q) => t === q || t.startsWith(q + '_')) || null; },
+    fromCaster(id) { return /drago_nova|death_streak|deep_bullet|dimension_ray/.test(id); },
     /** Vẽ 1 instance hd_vfx tại p (toạ độ màn hình). */
     draw(ctx, v, p) {
       const id = v.hd;

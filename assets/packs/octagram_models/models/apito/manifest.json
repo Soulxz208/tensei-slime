@@ -1,0 +1,1 @@
+{"character": "apito", "display_name": "Apito (Abito)", "frame_size_native": [32, 32], "fps": {"idle": 6, "walk": 8, "attack": 11}, "neutral_hand_positions_1x": {"left_hand": [6, 20], "right_hand": [22, 20]}, "attack_right_hand_positions_1x": [[21, 21], [22, 16], [24, 18], [25, 20], [24, 21], [23, 20]]}

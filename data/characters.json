@@ -56,7 +56,8 @@
       "named": true,
       "modelId": "shizue",
       "portrait": "assets/portraits/shizue.webp",
-      "color": "#c85a4a"
+      "color": "#c85a4a",
+      "portraitId": "shizue_izawa"
     },
     "great_sage": {
       "name": "Đại Hiền Giả",
@@ -159,7 +160,8 @@
         }
       },
       "unnamedModelId": "benimaru_ogre",
-      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+      "unnamedName": "Đại Quỷ (chưa đặt tên)",
+      "portraitId": "benimaru"
     },
     "shuna": {
       "name": "Shuna",
@@ -186,7 +188,8 @@
         }
       },
       "unnamedModelId": "shuna_ogre",
-      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+      "unnamedName": "Đại Quỷ (chưa đặt tên)",
+      "portraitId": "shuna"
     },
     "shion": {
       "name": "Shion",
@@ -212,7 +215,8 @@
         }
       },
       "unnamedModelId": "shion_ogre",
-      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+      "unnamedName": "Đại Quỷ (chưa đặt tên)",
+      "portraitId": "shion"
     },
     "souei": {
       "name": "Souei",
@@ -238,7 +242,8 @@
         }
       },
       "unnamedModelId": "souei_ogre",
-      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+      "unnamedName": "Đại Quỷ (chưa đặt tên)",
+      "portraitId": "souei"
     },
     "hakurou": {
       "name": "Hakurou",
@@ -265,7 +270,8 @@
         }
       },
       "unnamedModelId": "hakurou_ogre",
-      "unnamedName": "Đại Quỷ (chưa đặt tên)"
+      "unnamedName": "Đại Quỷ (chưa đặt tên)",
+      "portraitId": "hakurou"
     },
     "kurobe": {
       "name": "Kurobe",
@@ -307,7 +313,8 @@
           "name": "Drago Nova",
           "color": "#f07aa8"
         }
-      }
+      },
+      "portraitId": "milim_nava"
     },
     "diablo": {
       "name": "Diablo",
@@ -478,15 +485,16 @@
       "name": "Hinata Sakaguchi",
       "title": "Thánh Kỵ Sĩ Trưởng",
       "named": false,
-      "modelId": null,
+      "modelId": "hinata",
       "portrait": null,
-      "color": "#d8d8f0"
+      "color": "#d8d8f0",
+      "portraitId": "hinata_sakaguchi"
     },
     "razen": {
       "name": "Razen",
       "title": "Đại Pháp Sư Falmuth",
       "named": false,
-      "modelId": null,
+      "modelId": "razen",
       "portrait": null,
       "color": "#5a4a9a"
     },
@@ -494,7 +502,7 @@
       "name": "Clayman",
       "title": "Ma Vương Rối",
       "named": false,
-      "modelId": null,
+      "modelId": "clayman_normal",
       "portrait": null,
       "color": "#a04a8a"
     },
@@ -502,7 +510,7 @@
       "name": "Ramiris",
       "title": "Ma Vương Tiểu Tiên",
       "named": false,
-      "modelId": null,
+      "modelId": "ramiris",
       "portrait": null,
       "color": "#9ae0ff"
     },
@@ -510,7 +518,7 @@
       "name": "Zegion",
       "title": "Ma Trùng Chân Vương",
       "named": false,
-      "modelId": null,
+      "modelId": "zegion",
       "portrait": null,
       "color": "#2a6a5a"
     },
@@ -518,7 +526,7 @@
       "name": "Apito",
       "title": "Nữ Hoàng Ong",
       "named": false,
-      "modelId": null,
+      "modelId": "apito",
       "portrait": null,
       "color": "#f0c030"
     },
@@ -550,7 +558,7 @@
       "name": "Guy Crimson",
       "title": "Ma Vương Hắc Ám",
       "named": false,
-      "modelId": null,
+      "modelId": "guy_crimson",
       "portrait": null,
       "color": "#c8203a"
     },
@@ -558,7 +566,7 @@
       "name": "Luminous Valentine",
       "title": "Ma Vương Ma Cà Rồng",
       "named": false,
-      "modelId": null,
+      "modelId": "luminous",
       "portrait": null,
       "color": "#e8e0ff"
     },
@@ -566,7 +574,7 @@
       "name": "Leon Cromwell",
       "title": "Ma Vương Bạch Kim",
       "named": false,
-      "modelId": null,
+      "modelId": "leon",
       "portrait": null,
       "color": "#f0e0a0"
     },
@@ -582,7 +590,7 @@
       "name": "Dino",
       "title": "Ma Vương Đọa Thiên Sứ",
       "named": false,
-      "modelId": null,
+      "modelId": "dino",
       "portrait": null,
       "color": "#7a8ab0"
     },
