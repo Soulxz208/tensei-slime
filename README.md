@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 21)
+# Tempest Chronicles — Tensura Action-RPG (Bước 22)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,21 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 22 — VFX theo mô tả Tensura Wiki + nút MAX & MỞ KHOÁ
+
+- **Debug → `⭐ MAX & MỞ KHOÁ`** (hoặc mở game với `?unlockall=1`): Lv.100, hoàn thành Chương 1–6 (mở Mê Cung 100 tầng,
+  Đột Kích), mọi cờ cốt truyện / công trình Làng, toàn bộ kỹ năng, 13 đồng hành + Đặt Tên tất cả, Làng Tempest tối đa,
+  999.999 Vàng / Ma Tố, 99 bình máu, trang bị đủ 7 phẩm chất. (Định Hướng Tiến Hoá để bạn tự chọn.)
+- VFX làm lại theo wiki (`SakugaVFX.js`):
+  · Hắc Viêm Ngục: cầu lửa đen bay tới → vòm kết giới trong suốt → lửa đen viền đỏ–tím GIAM trong vòm → lõi trắng → sụp, để lại vòng khói + đất cháy xém.
+  · Megiddo: hàng chục giọt nước thấu kính nhỏ loé chữ thập → tia trắng–vàng siêu mảnh tức thời, gần thẳng đứng → chớp + khói tại điểm chạm.
+  · Hắc Lôi (Veldora) / Tử Vong Hắc Lôi (Ranga: 3 cột lốc): mây bão đen xoáy + cột lốc đen–xanh đậm → sét lõi đen viền vàng–xanh ngọc, chớp trắng mặt đất.
+  · Drago Nova: cầu tinh tú hồng–tím–trắng, 4 tia chữ thập cực dài xoay → chùm hồng–trắng lõi vàng + 2 vòng xung kích + chớp màn hình.
+  · Thủy Nhận: tia nước siêu mảnh áp suất cao (vệt xoáy chạy dọc) → vỡ thành sương bọt trắng mảnh. Tơ Thép (Rimuru): sợi tơ bạc mảnh.
+  · Tơ Thép (Souei): ~28 sợi tơ bạc đan chéo → khoá 0.3s → loé trắng đồng loạt, đứt đôi.
+  · Hakurou: tàn ảnh sương → 1 đường cắt bạc siêu mảnh xuyên ngang → lá bay chậm. Shion: nhát bổ dọc tím đen viền đỏ + vết nứt sét trên đất.
+  · Diablo: vòng ma trận + ngũ giác tinh đỏ máu–đen → 5 vệt vuốt xé lần lượt → bóng tối sụp nổ.
 
 ## Bước 21 — VFX chuẩn clip anime (khối đặc + viền neon + Cross-Flare) & môi trường ải 3D
 

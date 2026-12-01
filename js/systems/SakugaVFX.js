@@ -512,54 +512,99 @@
         if (kd > 0.6 && !v._sucked) { v._sucked = true; if (T.R3D && T.R3D.on() && v.src) T.R3D.flash(v.src.x, v.src.y, 0xc026d3, 0.45, 3); }
       }
     },
-    // Thần Chi Nộ Megiddo: giọt nước thấu kính trên cao loé chữ thập trắng → loạt laser TRẮNG lõi VÀNG thẳng đứng xuyên sàn
+    // Thần Chi Nộ Megiddo (wiki: giọt nước thành THẤU KÍNH LỒI hội tụ ánh mặt trời thành tia hẹp cực nóng; giọt nhỏ làm gương lái tia)
+    //   P1 hàng chục giọt nước trong suốt lơ lửng phía trên chiến trường, mỗi giọt loé chữ thập trắng khi hội tụ ánh sáng
+    //   P2 mỗi giọt bắn xuống 1 tia laser trắng–vàng SIÊU MẢNH thẳng tắp, xuất hiện tức thời → chớp trắng + khói bốc tại điểm chạm
     megiddo(ctx, x, y, R, k, t, v) {
-      const sky = y - R * 1.5;
-      for (let i = 0; i < 10; i++) {
-        const tx = x + (rnd(v.seed, i) - 0.5) * R * 1.7, ty = y + (rnd(v.seed, i + 10) - 0.5) * R * 0.5;
-        const lx = tx, ly = sky + (rnd(v.seed, i + 20) - 0.5) * R * 0.25;
-        const fire = clamp01(k * 2.2 - rnd(v.seed, i + 30) * 0.8); // từng thấu kính bắn lệch nhịp
-        // thấu kính: giọt nước đặc, viền sáng
-        ctx.save(); ctx.globalAlpha *= 1 - clamp01((k - 0.75) / 0.25);
-        ctx.beginPath(); ctx.ellipse(lx, ly, 8, 5, 0, 0, TAU);
-        neon(ctx, '#7DD3FC', '#38BDF8', '#FFFFFF', 1.5);
-        ctx.fillStyle = '#E0F2FE'; ctx.beginPath(); ctx.ellipse(lx - 2.5, ly - 1.5, 2.6, 1.3, 0, 0, TAU); ctx.fill();
+      const N = 26, sky = y - R * 1.55;
+      for (let i = 0; i < N; i++) {
+        const gx = x + (rnd(v.seed, i + 200) - 0.5) * R * 1.4; // điểm đích dưới đất
+        const lx = gx + (rnd(v.seed, i) - 0.5) * R * 0.3, ly = sky + (rnd(v.seed, i + 40) - 0.5) * R * 0.5; // thấu kính ngay phía trên
+        const appear = clamp01(k / 0.25 - rnd(v.seed, i + 80) * 0.6);
+        if (appear <= 0) continue;
+        const fade = 1 - clamp01((k - 0.85) / 0.15);
+        const rr = (3 + rnd(v.seed, i + 120) * 4) * appear; // giọt nhỏ trong suốt
+        ctx.save(); ctx.globalAlpha *= fade;
+        ctx.fillStyle = 'rgba(186,230,253,0.28)'; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(lx, ly, rr, rr * 0.8, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(lx - rr * 0.4, ly - rr * 0.45, 1.5, 1.5);
         ctx.restore();
-        if (fire <= 0) { crossFlare(ctx, lx, ly, 18 * (0.5 + 0.5 * Math.sin(t * 40 + i)), '#E0F2FE', 0.9); continue; }
-        if (fire >= 1) continue;
-        const a = 1 - fire;
-        crossFlare(ctx, lx, ly, 30 * a, '#FFFFFF', a);
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= a;
-        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tx - 3.5, ly, 7, ty - ly); // tia trắng
-        ctx.fillStyle = '#FDE047'; ctx.fillRect(tx - 1.2, ly, 2.4, ty - ly); // lõi vàng
-        ctx.globalAlpha *= 0.85; ctx.fillStyle = '#FFFBEB'; ctx.beginPath(); ctx.ellipse(tx, ty, 26 * a + 6, 10 * a + 3, 0, 0, TAU); ctx.fill(); // cột chớp ở chân
-        ctx.restore();
-        crossFlare(ctx, tx, ty, 34 * a, '#FDE047', a);
+        const fireAt = 0.3 + rnd(v.seed, i + 160) * 0.45; // bắn lệch nhịp, tia sống ~0.06 (≈ 3–4 khung)
+        const focus = clamp01(1 - Math.abs(k - (fireAt - 0.05)) / 0.06);
+        if (focus > 0) crossFlare(ctx, lx, ly, 16 * focus + 4, '#E0F2FE', focus, 0.05);
+        const kb = (k - fireAt) / 0.06;
+        if (kb >= 0 && kb < 1) {
+          const tx = gx, ty = y + (rnd(v.seed, i + 240) - 0.5) * R * 0.45;
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= 1 - kb * 0.5;
+          ctx.lineCap = 'butt';
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(tx, ty); ctx.stroke();
+          ctx.strokeStyle = '#FFFBEB'; ctx.lineWidth = 1.3; ctx.stroke();
+          ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 0.6; ctx.stroke(); // lõi vàng siêu mảnh
+          ctx.restore();
+          crossFlare(ctx, tx, ty, 22, '#FFFFFF', 1 - kb);
+        }
+        // chớp trắng + khói bốc lên tại điểm chạm
+        const ks = (k - fireAt - 0.04) / 0.4;
+        if (ks > 0 && ks < 1) {
+          const tx = gx, ty = y + (rnd(v.seed, i + 240) - 0.5) * R * 0.45;
+          ctx.save();
+          ctx.globalAlpha *= (1 - ks) * 0.85;
+          ctx.fillStyle = ks < 0.15 ? '#FFFFFF' : 'rgba(148,148,160,0.55)';
+          for (let q = 0; q < 3; q++) { ctx.beginPath(); ctx.arc(tx + (q - 1) * 4, ty - ks * 26 - q * 4, 3 + ks * 7, 0, TAU); ctx.fill(); }
+          ctx.restore();
+        }
       }
     },
-    // Hắc Viêm Ngục: lồng cầu bán trong suốt → khối lửa ĐEN TUYỀN viền đỏ–cam–tím neon cuộn trào + chữ thập đỏ + sóng xung kích
+    // Hắc Viêm Ngục (wiki: cầu lửa đen nhỏ lớn dần khi bay → thành VÒM kết giới; lửa đen bị giam bên trong)
+    //   P1 cầu lửa đen bay từ người tung tới mục tiêu → nở thành vòm kết giới cầu trong suốt đỏ–tím
+    //   P2 lửa đen tuyền viền đỏ–tím bùng phủ kín BÊN TRONG vòm (cắt theo vòm, không tràn ra ngoài)
+    //   P3 lõi rực trắng → vòm thu sụp → vòng khói đen + mặt đất cháy xém
     hell_flare(ctx, x, y, R, k, t, v, pal) {
-      const cage = clamp01(k / 0.25), boom = clamp01((k - 0.25) / 0.75);
-      if (k < 0.3) {
-        ctx.save(); ctx.globalAlpha *= 1 - clamp01((k - 0.22) / 0.08);
-        ctx.beginPath(); ctx.arc(x, y - R * 0.25, R * 0.55 * ease(cage), 0, TAU);
-        ctx.globalAlpha *= 0.5; ctx.fillStyle = 'rgba(176,38,255,0.25)'; ctx.fill(); ctx.globalAlpha *= 2;
-        neon(ctx, null, '#B026FF', '#FF2D55', 2);
-        ctx.restore();
+      const Rd = R * 0.62, cy = y - Rd * 0.55;
+      const sp = v.src && v._cam ? v._cam.toScreen(v.src.x, v.src.y - 14) : { x: x - R, y: cy };
+      // P1a: cầu lửa đen bay tới
+      if (k < 0.18) {
+        const u = ease(k / 0.18), bx = sp.x + (x - sp.x) * u, by = sp.y + (cy - sp.y) * u, br = 4 + Rd * 0.18 * u;
+        blobPath(ctx, bx, by, br, v.seed, t, 10, 0.3); neon(ctx, '#06020D', '#B026FF', '#FF2D55', 2);
       }
-      if (boom > 0) {
-        const fade = 1 - clamp01((boom - 0.65) / 0.35), grow = ease(boom * 1.6);
-        ctx.save(); ctx.globalAlpha *= fade;
-        for (let i = 0; i < 7; i++) {
-          const an = (i / 7) * TAU + rnd(v.seed, i), d = R * 0.42 * grow * (0.5 + rnd(v.seed, i + 3) * 0.5);
-          darkFlame(ctx, x + Math.cos(an) * d, y + Math.sin(an) * d * 0.45, R * 0.5, R * (0.55 + rnd(v.seed, i + 6) * 0.45) * grow, t, v.seed + i, i % 2 ? '#FF2D55' : '#B026FF', '#FF8A3D');
+      const dome = clamp01((k - 0.15) / 0.12), collapse = clamp01((k - 0.78) / 0.12);
+      const r = Rd * ease(dome) * (1 - ease(collapse));
+      // mặt đất cháy xém + vòng khói đen (P3, còn lại tới hết)
+      if (k > 0.8) {
+        const s = clamp01((k - 0.8) / 0.2);
+        ctx.save(); ctx.globalAlpha *= 0.55 * (1 - s * 0.4); ctx.fillStyle = '#120806';
+        ctx.beginPath(); ctx.ellipse(x, y, Rd * 0.95, Rd * 0.4, 0, 0, TAU); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.globalAlpha *= (1 - s); ctx.strokeStyle = 'rgba(20,14,18,0.85)'; ctx.lineWidth = 10 * (1 - s) + 3;
+        ctx.beginPath(); ctx.ellipse(x, y - s * 10, Rd * (0.9 + s * 0.8), Rd * (0.38 + s * 0.3), 0, 0, TAU); ctx.stroke(); ctx.restore();
+      }
+      if (r <= 1) return;
+      // P2: lửa đen giam trong vòm (clip theo hình cầu)
+      if (k > 0.24) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(x, cy, r, 0, TAU); ctx.clip();
+        ctx.fillStyle = '#06020D'; ctx.globalAlpha *= clamp01((k - 0.24) / 0.08); ctx.fillRect(x - r, cy - r, r * 2, r * 2);
+        for (let i = 0; i < 9; i++) {
+          const fx = x + (rnd(v.seed, i) - 0.5) * r * 1.8, fy = cy + r * (0.2 + rnd(v.seed, i + 9) * 0.8);
+          darkFlame(ctx, fx, fy, r * 0.55, r * (0.9 + rnd(v.seed, i + 3) * 0.6), t, v.seed + i, i % 2 ? '#FF2D55' : '#B026FF', '#FF8A3D');
         }
-        darkFlame(ctx, x, y + 4, R * 0.8, R * 1.35 * grow, t, v.seed + 99, '#FF2D55', '#FFB020');
+        // P3a: lõi rực trắng
+        const hot = clamp01((k - 0.62) / 0.16);
+        if (hot > 0) {
+          const g = ctx.createRadialGradient(x, cy, 1, x, cy, r);
+          g.addColorStop(0, `rgba(255,255,255,${hot})`); g.addColorStop(0.35, `rgba(255,180,220,${hot * 0.7})`); g.addColorStop(1, 'rgba(176,38,255,0)');
+          ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - r, cy - r, r * 2, r * 2);
+        }
         ctx.restore();
-        if (boom < 0.35) crossFlare(ctx, x, y - R * 0.5, R * 1.3 * (1 - boom / 0.35), '#FF2D55', 1 - boom / 0.35, 0.04);
-        shock(ctx, x, y, R * (0.4 + boom * 1.1), 6, '#FF2D55', (1 - boom) * 1.2);
-        shock(ctx, x, y, R * (0.25 + boom * 0.8), 2, '#FFB020', 1 - boom);
       }
+      // vòm kết giới trong suốt
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x, cy, r, 0, TAU);
+      ctx.fillStyle = 'rgba(176,38,255,0.10)'; ctx.fill();
+      neon(ctx, null, '#B026FF', '#FF2D55', 1.6);
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, cy, r * 0.86, Math.PI * 1.15, Math.PI * 1.45); ctx.stroke(); // ánh phản chiếu
+      ctx.restore();
+      if (collapse > 0 && collapse < 1) crossFlare(ctx, x, cy, R * 1.2 * (1 - collapse), '#FFFFFF', 1 - collapse);
     },
     // Vòng lửa Ifrit (Shizue): cột lửa cel quanh vòng tròn
     flare_circle(ctx, x, y, R, k, t, v, pal) {
@@ -573,69 +618,201 @@
       ctx.restore();
       shock(ctx, x, y, R * (0.5 + k * 0.6), 3, pal.glow, 1 - k);
     },
-    // Hắc Lôi (Veldora / Ranga): cột sét răng cưa lõi ĐEN TUYỀN viền vàng–xanh ngọc giật từ trời + chớp trắng cả phòng
-    black_lightning(ctx, x, y, R, k, t, v, pal) {
-      const fl = Math.floor(t * 30);
-      if (k < 0.08) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,255,255,${0.85 * (1 - k / 0.08)})`; ctx.fillRect(0, 0, T.Config.VIEW_W, T.Config.VIEW_H); ctx.restore(); }
-      const g = 1 - clamp01((k - 0.7) / 0.3);
+    // Hắc Lôi / Tử Vong Hắc Lôi (wiki: Black Lightning = dạng suy yếu Dark Lightning của Veldora; Death Storm = bão lốc xoáy + cột sét)
+    //   P1 mây bão đen kịt xoáy trên đầu mục tiêu + cột lốc xoáy gió đen–xanh đậm
+    //   P2 nhiều tia sét răng cưa LÕI ĐEN viền vàng–xanh ngọc giật xuống, chớp trắng mặt đất, tia điện lan quanh
+    black_lightning(ctx, x, y, R, k, t, v, pal, style) {
+      const cyc = y - R * 1.7, fl = Math.floor(t * 30);
+      const g = k < 0.12 ? ease(k / 0.12) : 1 - clamp01((k - 0.82) / 0.18);
       ctx.save(); ctx.globalAlpha *= g;
-      for (let i = 0; i < 4; i++) {
-        const ox = (rnd(v.seed + fl, i) - 0.5) * R * 0.6;
-        boltPath(ctx, x + ox * 0.3, y - R * 2.4, x + ox, y, v.seed + fl * 7 + i, 12, 0.16);
-        ctx.lineJoin = 'miter';
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = '#22D3EE'; ctx.globalAlpha = g * 0.35; ctx.lineWidth = (i ? 9 : 16); ctx.stroke();
-        ctx.strokeStyle = '#FACC15'; ctx.globalAlpha = g; ctx.lineWidth = (i ? 5 : 9); ctx.stroke();
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.strokeStyle = '#05070D'; ctx.lineWidth = (i ? 2.2 : 4); ctx.stroke(); // lõi đen tuyền
+      // cột lốc xoáy (Death Storm của Ranga: 3 cột)
+      const cols = style === 'storm' ? [-0.55, 0, 0.55] : [0];
+      for (const off of cols) {
+        const bx = x + off * R, h = y - cyc;
+        ctx.save();
+        ctx.beginPath();
+        const N = 10;
+        for (let i = 0; i <= N; i++) { const u = i / N, w = R * (0.06 + 0.32 * u * u); const sw = Math.sin(t * 9 + u * 6 + off * 3) * R * 0.05; ctx[i ? 'lineTo' : 'moveTo'](bx - w + sw, y - u * h); }
+        for (let i = N; i >= 0; i--) { const u = i / N, w = R * (0.06 + 0.32 * u * u); const sw = Math.sin(t * 9 + u * 6 + off * 3) * R * 0.05; ctx.lineTo(bx + w + sw, y - u * h); }
+        ctx.closePath();
+        neon(ctx, 'rgba(11,18,32,0.88)', '#155E75', '#0E7490', 2);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(14,116,144,0.55)'; ctx.lineWidth = 3; // dải gió xoắn
+        for (let b = 0; b < 7; b++) { const yy = y - ((t * 120 + b * h / 7) % h); ctx.beginPath(); ctx.moveTo(bx - R * 0.5, yy + 6); ctx.lineTo(bx + R * 0.5, yy - 6); ctx.stroke(); }
+        ctx.restore();
       }
+      // mây bão đen kịt xoáy
+      ctx.save(); ctx.translate(x, cyc); ctx.rotate(t * 1.2);
+      blobPath(ctx, 0, 0, R * 0.85, v.seed, t, 14, 0.22, 0.42); neon(ctx, '#05070D', '#164E63', '#0E7490', 2.5);
+      blobPath(ctx, R * 0.1, -2, R * 0.5, v.seed + 3, t, 10, 0.25, 0.4); neon(ctx, '#0B1220', '#155E75', '#22D3EE', 1.5);
       ctx.restore();
-      for (let i = 0; i < 6; i++) { const an = (i / 6) * TAU + rnd(fl, i), r = R * (0.3 + k * 0.7); bolt(ctx, x, y, x + Math.cos(an) * r, y + Math.sin(an) * r * 0.5, v.seed + fl + i * 3, 1.8, ['#22D3EE', '#FACC15', '#05070D'], 5); }
-      crossFlare(ctx, x, y, R * 0.9 * (1 - k), '#FACC15', g);
-      shock(ctx, x, y, R * (0.3 + k * 0.8), 4, '#FACC15', g);
-      shock(ctx, x, y, R * (0.2 + k * 0.6), 2, '#22D3EE', g);
+      ctx.restore();
+      // P2: sét
+      if (k > 0.3 && k < 0.88) {
+        const kk = (k - 0.3) / 0.58;
+        if (kk < 0.08) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,255,255,${0.75 * (1 - kk / 0.08)})`; ctx.fillRect(0, 0, T.Config.VIEW_W, T.Config.VIEW_H); ctx.restore(); }
+        const nb = style === 'storm' ? 6 : 4;
+        for (let i = 0; i < nb; i++) {
+          if (rnd(fl, i) < 0.3) continue; // giật nhấp nháy
+          const ox = (rnd(v.seed + fl, i) - 0.5) * R * (style === 'storm' ? 1.4 : 0.7);
+          boltPath(ctx, x + ox * 0.4, cyc + 8, x + ox, y, v.seed + fl * 7 + i, 12, 0.15);
+          ctx.save(); ctx.lineJoin = 'miter';
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = '#22D3EE'; ctx.globalAlpha *= 0.35; ctx.lineWidth = i ? 9 : 15; ctx.stroke();
+          ctx.globalAlpha /= 0.35; ctx.strokeStyle = '#FACC15'; ctx.lineWidth = i ? 5 : 8; ctx.stroke();
+          ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = '#05070D'; ctx.lineWidth = i ? 2 : 3.5; ctx.stroke();
+          ctx.restore();
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(255,255,255,0.7)';
+          ctx.beginPath(); ctx.ellipse(x + ox, y, 22, 8, 0, 0, TAU); ctx.fill(); ctx.restore(); // chớp trắng mặt đất
+        }
+        for (let i = 0; i < 6; i++) { const an = (i / 6) * TAU + rnd(fl, i), r = R * (0.25 + kk * 0.7); bolt(ctx, x, y, x + Math.cos(an) * r, y + Math.sin(an) * r * 0.45, v.seed + fl + i * 3, 1.4, ['#22D3EE', '#FACC15', '#05070D'], 5); }
+        shock(ctx, x, y, R * (0.3 + kk * 0.8), 3, '#FACC15', 1 - kk);
+      }
     },
-    // Drago Nova (Milim): cầu sao hồng–vàng loé chữ thập 4 cánh CỰC LỚN → chùm tia hủy diệt + 2 vòng xung kích nằm ngang
+    // Drago Nova (Milim — Tinh Tú ma pháp): P1 quả cầu tinh tú hồng–tím–trắng chói giữa 2 tay, 4 tia chữ thập CỰC DÀI xoay toả
+    //   P2 chùm tia hủy diệt khổng lồ hồng–trắng lõi vàng + 2 vòng xung kích đồng tâm + chớp sáng màn hình
     drago_nova(ctx, x, y, R, k, t, v, pal) {
       const ang = v.ang || 0, ca = Math.cos(ang), sa = Math.sin(ang);
-      const orb = k < 0.3 ? ease(k / 0.3) : 1 - clamp01((k - 0.3) / 0.25);
+      const orb = k < 0.38 ? ease(k / 0.38) : 1 - clamp01((k - 0.42) / 0.3);
       if (orb > 0) {
+        const r = R * 0.24 * orb + 2;
         ctx.save();
-        ctx.beginPath(); ctx.arc(x, y, R * 0.26 * orb + 2, 0, TAU);
-        const g = ctx.createRadialGradient(x, y, 1, x, y, R * 0.26 * orb + 2);
-        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, '#FDE047'); g.addColorStop(1, '#FF4FD8');
-        neon(ctx, g, '#FF4FD8', '#FFFFFF', 3);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, TAU);
+        const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.45, '#FBCFE8'); g.addColorStop(0.8, '#F472B6'); g.addColorStop(1, '#A855F7');
+        neon(ctx, g, '#E879F9', '#FFFFFF', 3);
         ctx.restore();
-        crossFlare(ctx, x, y, R * 2.2 * orb, '#FF4FD8', orb, 0.035);
-        crossFlare(ctx, x, y, R * 1.2 * orb, '#FDE047', orb, 0.05);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 0.7);
+        crossFlare(ctx, 0, 0, R * 2.8 * orb, '#F472B6', orb, 0.03); // 4 tia chữ thập cực dài xoay
+        ctx.rotate(Math.PI / 4);
+        crossFlare(ctx, 0, 0, R * 1.2 * orb, '#C084FC', orb * 0.7, 0.03);
+        ctx.restore();
       }
-      const bm = clamp01((k - 0.25) / 0.6);
+      const bm = clamp01((k - 0.38) / 0.55);
       if (bm > 0 && bm < 1) {
-        const L = R * 3.4 * ease(bm * 2), wv = R * 0.36 * (1 - bm) + 5;
+        if (bm < 0.06) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,228,246,${0.8 * (1 - bm / 0.06)})`; ctx.fillRect(0, 0, T.Config.VIEW_W, T.Config.VIEW_H); ctx.restore(); }
+        const L = R * 3.8 * ease(bm * 2.5), wv = R * 0.48 * (1 - bm * 0.7) + 4;
         ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-        ctx.beginPath(); ctx.moveTo(0, -wv * 0.6); ctx.lineTo(L, -wv * 0.5); ctx.lineTo(L + wv, 0); ctx.lineTo(L, wv * 0.5); ctx.lineTo(0, wv * 0.6); ctx.closePath();
-        neon(ctx, '#FFE4F6', '#FF4FD8', '#FDE047', wv * 0.25);
-        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, -wv * 0.15, L, wv * 0.3);
+        ctx.beginPath(); ctx.moveTo(0, -wv * 0.55); ctx.lineTo(L, -wv * 0.5); ctx.quadraticCurveTo(L + wv, 0, L, wv * 0.5); ctx.lineTo(0, wv * 0.55); ctx.closePath();
+        neon(ctx, '#FFE4F6', '#F472B6', '#FFFFFF', wv * 0.22);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, -wv * 0.22, L, wv * 0.44);
+        ctx.fillStyle = '#FDE047'; ctx.fillRect(0, -wv * 0.07, L, wv * 0.14); // lõi vàng
         ctx.restore();
-        const ex = x + ca * L * 0.9, ey = y + sa * L * 0.9;
-        shock(ctx, ex, ey, R * (0.3 + bm * 1.0), 5, '#FF4FD8', 1 - bm, 0.32); // 2 vòng xung kích nằm ngang
-        shock(ctx, ex, ey, R * (0.15 + bm * 0.7), 3, '#FDE047', 1 - bm, 0.32);
-        crossFlare(ctx, ex, ey, R * 0.9 * (1 - bm), '#FDE047', 1 - bm);
+        shock(ctx, x, y, R * (0.3 + bm * 1.1), 5, '#F472B6', 1 - bm, 0.85); // 2 vòng xung kích đồng tâm
+        shock(ctx, x, y, R * (0.15 + bm * 0.75), 3, '#FDE047', 1 - bm, 0.85);
+        crossFlare(ctx, x + ca * L, y + sa * L, R * 0.7 * (1 - bm), '#FFFFFF', 1 - bm);
       }
     },
-    // Tơ Thép (Souei): lưới tơ bạc căng ngang màn hình loé sáng rồi cắt đồng loạt
+    // Tơ Thép (Souei): hàng chục sợi tơ bạc siêu mảnh căng đan chéo khắp vùng → khoá 0.3s → loé trắng đồng loạt cắt ngang
     steel_thread(ctx, x, y, R, k, t, v, pal) {
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-      const pull = ease(k / 0.35), cut = clamp01((k - 0.45) / 0.15), fade = 1 - clamp01((k - 0.6) / 0.4);
-      for (let i = 0; i < 12; i++) {
-        const an = (i / 12) * Math.PI + rnd(v.seed, i) * 0.2, L = R * 2.4 * pull;
-        const ox = Math.cos(an) * L, oy = Math.sin(an) * L * 0.55;
-        ctx.globalAlpha = fade * (cut > 0 && cut < 1 ? 1 : 0.75);
-        ctx.strokeStyle = cut > 0 ? '#FFFFFF' : pal.edge; ctx.lineWidth = cut > 0 && cut < 1 ? 2.2 : 1;
-        ctx.beginPath(); ctx.moveTo(x - ox, y - oy); ctx.lineTo(x + ox, y + oy); ctx.stroke();
+      const N = 28, ext = clamp01(k / 0.25), lock = k >= 0.25 && k < 0.5, cut = clamp01((k - 0.5) / 0.08), fade = 1 - clamp01((k - 0.62) / 0.38);
+      ctx.save(); ctx.lineCap = 'round';
+      for (let i = 0; i < N; i++) {
+        const an = rnd(v.seed, i) * Math.PI, ox = (rnd(v.seed, i + 30) - 0.5) * R * 1.4, oy = (rnd(v.seed, i + 60) - 0.5) * R * 0.6;
+        const L = R * 2.6 * ease(ext * (1.2 - rnd(v.seed, i + 90) * 0.4));
+        const cx = x + ox, cy = y + oy, dx = Math.cos(an) * L / 2, dy = Math.sin(an) * L / 2 * 0.55;
+        const vib = lock ? Math.sin(t * 60 + i) * 0.6 : 0;
+        const split = cut > 0 ? (k - 0.5) * 40 : 0;
+        ctx.globalAlpha = fade;
+        for (const s of cut > 0 ? [-1, 1] : [0]) {
+          const ex = s * split * Math.cos(an + 1.57), ey = s * split * Math.sin(an + 1.57) * 0.5;
+          ctx.beginPath(); ctx.moveTo(cx - dx + ex, cy - dy + ey + vib); ctx.lineTo(cx + dx + ex, cy + dy + ey - vib);
+          if (cut > 0 && cut < 1) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.6; ctx.stroke(); }
+          else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = 'rgba(226,232,240,0.9)'; ctx.lineWidth = 0.8; ctx.stroke(); }
+        }
       }
-      if (cut > 0 && cut < 1) { star4(ctx, x, y, R * 0.7, '#FFFFFF', 0.3); for (let i = 0; i < 5; i++) star4(ctx, x + (rnd(v.seed, i) - 0.5) * R, y + (rnd(v.seed, i + 5) - 0.5) * R * 0.5, 14, pal.edge, i); }
       ctx.restore();
+      if (cut > 0 && cut < 1) { crossFlare(ctx, x, y, R * 1.4, '#E2E8F0', 1 - cut); for (let i = 0; i < 6; i++) star4(ctx, x + (rnd(v.seed, i + 7) - 0.5) * R * 1.2, y + (rnd(v.seed, i + 8) - 0.5) * R * 0.5, 10, '#FFFFFF', i); }
+    },
+    // Hakurou — Thiên Địa Nhất Kiếm: tan thành tàn ảnh sương mờ → 1 đường cắt bạc SIÊU MẢNH xuyên ngang → cánh lá bay chậm
+    haze(ctx, x, y, R, k, t, v, pal) {
+      const sp = v.src && v._cam ? v._cam.toScreen(v.src.x, v.src.y - 14) : { x: x - R, y: y - 10 };
+      if (k < 0.4) { // tàn ảnh sương
+        for (let i = 0; i < 5; i++) {
+          const u = i / 4, ax = sp.x + (x - sp.x) * u * ease(k / 0.3), ay = sp.y + (y - 14 - sp.y) * u * ease(k / 0.3);
+          ctx.save(); ctx.globalAlpha *= (1 - k / 0.4) * (0.15 + u * 0.25);
+          ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.ellipse(ax, ay, 9, 17, 0, 0, TAU); ctx.fill(); ctx.restore();
+        }
+      }
+      const c = clamp01((k - 0.3) / 0.05), cf = 1 - clamp01((k - 0.42) / 0.3);
+      if (c > 0 && cf > 0) {
+        const a = -0.12, L = R * 2.2 * ease(c);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= cf; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(203,213,225,0.45)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * L, y - 14 - Math.sin(a) * L); ctx.lineTo(x + Math.cos(a) * L, y - 14 + Math.sin(a) * L); ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; ctx.stroke(); // đường cắt bạc siêu mảnh
+        ctx.restore();
+        if (k < 0.5) crossFlare(ctx, x, y - 14, R * 0.7 * cf, '#E2E8F0', cf);
+      }
+      if (k > 0.35) { // cánh lá bay chậm
+        ctx.save(); ctx.fillStyle = pal.leaf || '#86EFAC';
+        for (let i = 0; i < 9; i++) {
+          const kk = k - 0.35, lx = x + (rnd(v.seed, i) - 0.5) * R * 1.6 + Math.sin(t * 2 + i) * 10, ly = y - R * 0.6 + rnd(v.seed, i + 9) * R * 0.4 + kk * 70;
+          ctx.globalAlpha = 1 - clamp01((k - 0.75) / 0.25);
+          ctx.save(); ctx.translate(lx, ly); ctx.rotate(t * 2 + i); ctx.beginPath(); ctx.ellipse(0, 0, 5, 1.8, 0, 0, TAU); ctx.fill(); ctx.restore();
+        }
+        ctx.restore();
+      }
+    },
+    // Shion — Đoạn Không Trảm: nhát bổ DỌC cực nặng tím đen viền đỏ sấm sét, xé nứt vệt sáng trên mặt đất
+    cleave(ctx, x, y, R, k, t, v, pal) {
+      const sw = clamp01(k / 0.18), f = 1 - clamp01((k - 0.25) / 0.5);
+      if (f > 0) { // lưỡi bổ dọc khổng lồ: đỉnh trên cao → cắm xuống mục tiêu, lộ dần từ trên xuống
+        const top = y - R * 1.5;
+        ctx.save(); ctx.globalAlpha *= f;
+        ctx.beginPath(); ctx.rect(x - R, top - 10, R * 2, (y - top + 20) * ease(sw)); ctx.clip();
+        ctx.beginPath(); ctx.moveTo(x + R * 0.12, top);
+        ctx.quadraticCurveTo(x + R * 0.5, y - R * 0.7, x, y + 4);
+        ctx.quadraticCurveTo(x + R * 0.16, y - R * 0.7, x + R * 0.12, top);
+        neon(ctx, '#1A0628', '#A855F7', '#FF2D55', 3);
+        ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(x + R * 0.13, top + 6); ctx.quadraticCurveTo(x + R * 0.36, y - R * 0.7, x + 2, y); ctx.stroke();
+        ctx.restore();
+      }
+      if (k > 0.15) { // vết nứt sáng trên mặt đất lan về phía trước
+        const kc = clamp01((k - 0.15) / 0.25), g = 1 - clamp01((k - 0.6) / 0.4);
+        ctx.save(); ctx.globalAlpha *= g;
+        boltPath(ctx, x - R * 0.9 * kc, y + 2, x + R * 0.9 * kc, y - 2, v.seed, 12, 0.06);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = '#A855F7'; ctx.lineWidth = 7; ctx.stroke();
+        ctx.strokeStyle = '#FF2D55'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.restore();
+        const fl = Math.floor(t * 30);
+        for (let i = 0; i < 4; i++) if (rnd(fl, i) > 0.35) bolt(ctx, x + (rnd(v.seed, i) - 0.5) * R, y - R * 0.9, x + (rnd(v.seed, i + 4) - 0.5) * R * 0.8, y, fl * 3 + i, 1.6, ['#FF2D55', '#A855F7', '#1A0628'], 7);
+        if (k < 0.35) crossFlare(ctx, x, y, R * 1.1 * (1 - (k - 0.15) / 0.2), '#FF2D55', 1);
+        shock(ctx, x, y, R * (0.3 + kc * 0.9), 5, '#A855F7', g);
+      }
+    },
+    // Diablo — Despair Time (wiki: hiện thực hoá Thế Giới Cám Dỗ thành thực tại, giam & gây sát thương thật):
+    //   vòng ma trận ác quỷ đỏ máu–đen nở dưới chân → 5 vệt vuốt đỏ–đen xé không gian → bóng tối sụp nổ
+    despair(ctx, x, y, R, k, t, v, pal) {
+      const open = ease(k / 0.25), g = 1 - clamp01((k - 0.85) / 0.15);
+      ctx.save(); ctx.globalAlpha *= g;
+      ctx.fillStyle = 'rgba(5,2,3,0.65)'; ctx.beginPath(); ctx.ellipse(x, y, R * 0.95 * open, R * 0.42 * open, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+      circle(ctx, x, y, R * 0.95 * open, t * 1.5, '#DC2626', g);
+      ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.44); ctx.globalAlpha *= g; ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + (i * 2 * TAU) / 5 - t * 0.6; const px = Math.cos(a) * R * 0.8 * open, py = Math.sin(a) * R * 0.8 * open; ctx[i ? 'lineTo' : 'moveTo'](px, py); } ctx.stroke(); // ngũ giác tinh ác quỷ
+      ctx.restore();
+      for (let i = 0; i < 5; i++) { // 5 vệt vuốt xé không gian, lần lượt
+        const kk = clamp01((k - 0.25 - i * 0.05) / 0.12), ff = 1 - clamp01((k - 0.55 - i * 0.03) / 0.25);
+        if (kk <= 0 || ff <= 0) continue;
+        const a = 0.75, ca = Math.cos(a), sa = Math.sin(a), off = (i - 2) * R * 0.16;
+        const L = R * 1.7 * ease(kk), x0 = x - ca * R * 0.85 - sa * off, y0 = y - R * 0.45 - sa * R * 0.85 + ca * off;
+        ctx.save(); ctx.globalAlpha *= ff;
+        clawPath(ctx, x0, y0, a, L, R * 0.07, 0.12, v.seed + i);
+        neon(ctx, '#050203', '#DC2626', '#FCA5A5', 2);
+        ctx.restore();
+      }
+      const imp = clamp01((k - 0.62) / 0.25);
+      if (imp > 0) { // bóng tối sụp → nổ
+        const rr = R * 0.6 * (1 - ease(imp));
+        if (rr > 1) { ctx.save(); ctx.globalAlpha *= g; blobPath(ctx, x, y - R * 0.3, rr, v.seed, t, 14, 0.3); neon(ctx, '#050203', '#7F1D1D', '#DC2626', 2.5); ctx.restore(); }
+        shock(ctx, x, y, R * (0.2 + imp * 1.2), 6, '#DC2626', (1 - imp) * g);
+        if (imp > 0.85) crossFlare(ctx, x, y - R * 0.3, R * 1.3, '#DC2626', g);
+      }
     },
     // Thánh Quang (Shuna): vòng hoa anh đào + cột sáng hồng–vàng thanh tẩy
     holy(ctx, x, y, R, k, t, v, pal) {
@@ -681,11 +858,11 @@
   const ULT_OF = {
     ult_rimuru_beelzebuth: 'beelzebuth', ult_rimuru_megiddo: 'megiddo',
     ult_benimaru_hell_flare: 'hell_flare', ult_shizue_flare_circle: 'flare_circle',
-    ult_shion_chaotic_cleave: ['giant_slash', 'bolt'], ult_souei_steel_thread: 'steel_thread',
-    ult_shuna_disintegration: 'holy', ult_hakurou_haze_slash: ['giant_slash', 'thin'],
-    ult_ranga_death_storm: 'black_lightning', ult_geld_chaos_eater: 'chaos', ult_gabiru_vortex_crash: 'water_vortex',
+    ult_shion_chaotic_cleave: 'cleave', ult_souei_steel_thread: 'steel_thread',
+    ult_shuna_disintegration: 'holy', ult_hakurou_haze_slash: 'haze',
+    ult_ranga_death_storm: ['black_lightning', 'storm'], ult_geld_chaos_eater: 'chaos', ult_gabiru_vortex_crash: 'water_vortex',
     ult_gobta_shadow_tempest: ['giant_slash', 'crescent'], ult_veldora_storm_blast: 'black_lightning',
-    ult_diablo_end_of_world: ['giant_slash', 'claws'], ult_milim_drago_nova: 'drago_nova',
+    ult_diablo_end_of_world: 'despair', ult_milim_drago_nova: 'drago_nova',
   };
   ULTS.chaos = (ctx, x, y, R, k, t, v, pal) => { // Bạo Thực Geld: xoáy ăn mòn vàng–lục
     const g = k < 0.15 ? ease(k / 0.15) : 1 - clamp01((k - 0.75) / 0.25);
@@ -698,6 +875,8 @@
   };
 
   const DUR = { slash: 0.3, ult: 1.45 };
+  // Bước 22: thời lượng riêng (3 pha theo nguyên tác) — đã cộng 0.25s tụ lực
+  const ULT_DUR = { ult_rimuru_beelzebuth: 1.4, ult_benimaru_hell_flare: 2.05, ult_rimuru_megiddo: 1.85, ult_veldora_storm_blast: 1.85, ult_ranga_death_storm: 1.85, ult_milim_drago_nova: 1.85, ult_souei_steel_thread: 1.6, ult_hakurou_haze_slash: 1.5, ult_diablo_end_of_world: 1.85 };
   const EXTRA_IDS = ['ult_rimuru_megiddo'];
 
   const Sakuga = {
@@ -705,7 +884,7 @@
     has(id) { return /^slash_/.test(id) ? !!PAL[id.slice(6)] : !!ULT_OF[id]; },
     ids() { return [...Object.keys(PAL).map((c) => 'slash_' + c), ...Object.keys(ULT_OF)]; },
     extraIds: EXTRA_IDS,
-    dur(id) { return id === 'ult_rimuru_beelzebuth' ? 1.4 : /^ult_/.test(id) ? DUR.ult : DUR.slash; },
+    dur(id) { return ULT_DUR[id] || (/^ult_/.test(id) ? DUR.ult : DUR.slash); },
     /** Khoảnh khắc bùng nổ (hit-stop + rung + chớp sáng 3D). */
     burstAt(id) { return id === 'ult_rimuru_beelzebuth' ? 0.15 : CHARGE; },
     /** Chiêu phóng từ người tung (chùm tia) — còn lại nổ tại mục tiêu. */
@@ -789,19 +968,21 @@
   };
   // Tia nước vỡ tung khi Thủy Nhận trúng quái
   D.fx_water_splash = {
-    layer: 'top', dur: 0.32,
+    layer: 'top', dur: 0.38,
+    // Bước 22: tia nước vỡ thành MÀN SƯƠNG bọt trắng mảnh (hạt li ti + vệt bắn mảnh + sương mờ lan)
     draw(ctx, o, k, S, p) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      const a0 = (o.ang || 0);
-      for (let i = 0; i < 9; i++) {
-        const a = a0 + (rnd(o.seed * 10, i) - 0.5) * 2.4, d = (6 + 22 * ease(k)) * S * (0.5 + rnd(o.seed * 10, i + 9) * 0.6);
-        const x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d * 0.7 + k * k * 10 * S;
-        ctx.globalAlpha = 1 - k;
-        ctx.fillStyle = i % 3 ? '#7DD3FC' : '#FFFFFF';
-        ctx.beginPath(); ctx.ellipse(x, y, 2.4 * S * (1 - k * 0.5), 1.1 * S, a, 0, TAU); ctx.fill();
+      ctx.globalAlpha = 0.35 * (1 - k); ctx.fillStyle = '#E0F7FA';
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, (4 + k * 16) * S, (2 + k * 7) * S, 0, 0, TAU); ctx.fill();
+      const a0 = o.ang || 0;
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; ctx.lineCap = 'round';
+      for (let i = 0; i < 16; i++) {
+        const a = a0 + (rnd(o.seed * 10, i) - 0.5) * 2.8, d = (3 + 20 * ease(k)) * S * (0.4 + rnd(o.seed * 10, i + 9) * 0.8);
+        const x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d * 0.6 + k * k * 6 * S;
+        ctx.globalAlpha = 0.9 * (1 - k);
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - Math.cos(a) * 3 * S, y - Math.sin(a) * 2 * S); ctx.stroke();
+        ctx.fillStyle = i % 3 ? '#A5F3FC' : '#FFFFFF'; ctx.fillRect(x + 2, y - 1, 1.2, 1.2);
       }
-      ctx.globalAlpha = 1 - k; star4(ctx, p.x, p.y, 9 * S * (1 - k * 0.6), '#E0F2FE', k);
-      shock(ctx, p.x, p.y + 6, (4 + k * 14) * S, 2, '#FFFFFF', 1 - k, 0.45);
       ctx.restore();
     },
   };
@@ -810,23 +991,19 @@
   const origProj = V.drawProjectile;
   V.drawProjectile = function (ctx, pj, p, S) {
     if (pj.vfx === 'vfx_water_blade') {
-      const ang = Math.atan2(pj.vy, pj.vx);
-      // dải bọt trắng phía sau (vị trí cũ lưu trong pj._tr — toạ độ thế giới)
-      if (pj._tr && pj._cam) {
-        ctx.save(); ctx.globalCompositeOperation = 'lighter';
-        for (let i = 0; i < pj._tr.length; i++) {
-          const q = pj._cam.toScreen(pj._tr[i].x, pj._tr[i].y), a = (i + 1) / (pj._tr.length + 1);
-          ctx.globalAlpha = a * 0.7; ctx.fillStyle = i % 2 ? '#E0F2FE' : '#7DD3FC';
-          ctx.beginPath(); ctx.ellipse(q.x, q.y, 3.2 * S * a, 1.4 * S * a, ang, 0, TAU); ctx.fill();
-        }
-        ctx.restore();
-      }
+      // Bước 22 — Thủy Nhận (wiki: nước xoáy được phun ở vận tốc cao thành lưỡi mảnh có tính cắt): tia nước SIÊU MẢNH
+      // áp suất cao trong suốt viền xanh ngọc–trắng, thẳng sắc như lưỡi laze (không vẽ cục nước tròn)
+      const ang = Math.atan2(pj.vy, pj.vx), L = 30 * S, w = 1.6 * S;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang);
       ctx.globalCompositeOperation = 'lighter';
-      const pal = { glow: '#38BDF8', edge: '#A5F3FC', core: '#FFFFFF', body: '#0C4A6E' };
-      ctx.fillStyle = pal.glow; crescent(ctx, -4 * S, 0, 8 * S, -1.15, 1.15, 3.2 * S); ctx.fill();
-      ctx.fillStyle = pal.edge; crescent(ctx, -4 * S, 0, 8 * S, -1.05, 1.05, 1.8 * S); ctx.fill();
-      ctx.fillStyle = pal.core; crescent(ctx, -4 * S, 0, 8.2 * S, -0.9, 0.9, 0.7 * S); ctx.fill(); // mép gương sắc lẹm
+      ctx.fillStyle = 'rgba(34,211,238,0.35)';
+      ctx.beginPath(); ctx.moveTo(4 * S, 0); ctx.lineTo(-L * 0.2, -w * 1.5); ctx.lineTo(-L, -w * 0.4); ctx.lineTo(-L, w * 0.4); ctx.lineTo(-L * 0.2, w * 1.5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(165,243,252,0.85)';
+      ctx.beginPath(); ctx.moveTo(4 * S, 0); ctx.lineTo(-L * 0.15, -w * 0.7); ctx.lineTo(-L * 0.85, -w * 0.2); ctx.lineTo(-L * 0.85, w * 0.2); ctx.lineTo(-L * 0.15, w * 0.7); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(-L * 0.7, -0.5, L * 0.72, 1); // lõi trắng sắc
+      // vệt xoáy sáng chạy dọc tia (nước được xoay)
+      const ph = ((pj.t || 0) * 18) % 1;
+      for (let i = 0; i < 3; i++) { const u = (ph + i / 3) % 1; ctx.fillRect(-L * u, (i % 2 ? -1 : 1) * w * 0.5, 3 * S, 0.8); }
       ctx.restore();
       return;
     }
@@ -836,21 +1013,39 @@
       ctx.restore();
       return;
     }
+    if (pj.B && pj.B.color === '#c8d4e8') { // Tơ Thép của Rimuru: sợi tơ bạc siêu mảnh kéo dài theo đường bay
+      const ang = Math.atan2(pj.vy, pj.vx), L = 34 * S;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-L, 0); ctx.lineTo(2 * S, 0); ctx.stroke();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; ctx.stroke();
+      ctx.restore();
+      star4(ctx, p.x, p.y, 5 * S, '#E2E8F0', (pj.t || 0) * 8);
+      return;
+    }
     return origProj(ctx, pj, p, S);
   };
   // Vùng kỹ năng: Megiddo laser trắng–vàng siêu mảnh · Hắc Lôi sét răng cưa lõi đen viền vàng–cyan
   Sakuga.zone = function (ctx, z, p, S) {
     const k = z.t / z.dur;
     if (z.type === 'beam') {
-      const top = p.y - 300, a = 1 - k;
-      ctx.save(); ctx.beginPath(); ctx.ellipse(p.x, top, 7, 4, 0, 0, TAU); neon(ctx, '#7DD3FC', '#38BDF8', '#FFFFFF', 1.4); ctx.restore(); // thấu kính
-      crossFlare(ctx, p.x, top, 26 * a + 6, '#FFFFFF', a);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(p.x - 4 * a - 1.5, top, 8 * a + 3, p.y - top); // laser trắng thẳng đứng
-      ctx.fillStyle = '#FDE047'; ctx.fillRect(p.x - 1.2, top, 2.4, p.y - top); // lõi vàng
-      ctx.fillStyle = '#FFFBEB'; ctx.globalAlpha = a * 0.85; ctx.beginPath(); ctx.ellipse(p.x, p.y, 26 * a + 6, 10 * a + 3, 0, 0, TAU); ctx.fill(); // cột chớp xuyên sàn
+      // Bước 22: tia laser trắng–vàng SIÊU MẢNH từ giọt nước thấu kính phía trên, tức thời → chớp trắng + khói bốc
+      const top = p.y - 300, lx = p.x + (rnd(z.x, 3) - 0.5) * 40, a = 1 - k;
+      ctx.save(); ctx.fillStyle = 'rgba(186,230,253,0.3)'; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(lx, top, 6, 5, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
+      if (k < 0.3) {
+        const b = 1 - k / 0.3;
+        crossFlare(ctx, lx, top, 18 * b + 4, '#FFFFFF', b);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = b; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(lx, top); ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.strokeStyle = '#FFFBEB'; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 0.6; ctx.stroke();
+        ctx.restore();
+        crossFlare(ctx, p.x, p.y, 26 * b, '#FFFFFF', b);
+      }
+      ctx.save(); ctx.globalAlpha = a * 0.7; ctx.fillStyle = k < 0.15 ? '#FFFFFF' : 'rgba(148,148,160,0.6)';
+      for (let q = 0; q < 3; q++) { ctx.beginPath(); ctx.arc(p.x + (q - 1) * 4, p.y - k * 24 - q * 4, 3 + k * 7, 0, TAU); ctx.fill(); }
       ctx.restore();
-      crossFlare(ctx, p.x, p.y, 40 * a, '#FDE047', a);
       return true;
     }
     if (z.type === 'lightning') {
