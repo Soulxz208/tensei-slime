@@ -269,7 +269,21 @@
       if (!inst) return null;
       const R = T.R3D && T.R3D.on() ? T.R3D : null;
       if (!ult) { if (R && o.x !== undefined) R.flash(o.x, o.y, this.lightColor(id), 0.3, 1.2); return inst; }
-      inst.burstAt = T.Sakuga.CHARGE;
+      inst.burstAt = T.Sakuga.burstAt(id);
+      // Beelzebuth: kéo quái trong vùng vào tâm quả cầu (nhịp bủa vây + siết, 0.15–0.95s)
+      if (/beelzebuth/.test(id) && o.st) {
+        const st = o.st, cx = inst.x, cy = inst.y + 10, Rw = (inst.size || 250) / T.Config.WORLD_SCALE * 0.42;
+        inst.onTick = (dt) => {
+          if (inst.t < 0.15 || inst.t > 0.95 || !st.actors) return;
+          for (const a of st.actors) {
+            if (a.kind !== 'monster' || a.dead || a.hidden) continue;
+            const dx = cx - a.x, dy = cy - a.y, d = Math.hypot(dx, dy);
+            if (d < 4 || d > Rw * 1.6) continue;
+            const sp = Math.min(d, (a.boss ? 30 : 120) * dt);
+            a.moveBy((dx / d) * sp, (dy / d) * sp, st.map);
+          }
+        };
+      }
       const cb = o.combat;
       inst.onBurst = () => {
         if (cb && o.burst !== false) { cb.shake(5, 0.22); cb.hitstop = Math.max(cb.hitstop || 0, 0.04); }
@@ -311,6 +325,13 @@
       // Bước 9: tụ lực + bùng nổ, và giọng hô Ultimate (ưu tiên 100%, hạ nhạc nền 40% trong 1.5s)
       if (T.Audio && o.sound !== false) T.Audio.sfx('ultimate_cast', { gap: 0.25 });
       if (T.Voice && o.voice !== false) T.Voice.ult(d.character || ch, o.variant);
+      // Bước 21: Sakuga — chiêu xuất phát từ CHÍNH người tung (src = caster); thân chiêu nổ tại mục tiêu,
+      // riêng chùm tia (Drago Nova) đặt ở caster và bắn về mục tiêu.
+      if (T.Sakuga && T.Sakuga.has(id)) {
+        const cy = caster.y - 10, ang = Math.atan2(ty - cy, tx - caster.x);
+        const at = T.Sakuga.fromCaster(id) ? { x: caster.x + Math.cos(ang) * 8, y: cy + Math.sin(ang) * 5 } : (o.pos || { x: tx, y: ty });
+        return this.spawn(st.vfx, id, { x: at.x, y: at.y, ang, size: o.size, combat: st.combat, burst: o.burst, src: caster, st });
+      }
       if (d.directional) {
         const cx = caster.x, cy = caster.y - 10;
         const ang = Math.atan2(ty - cy, tx - cx);

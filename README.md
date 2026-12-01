@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 20)
+# Tempest Chronicles — Tensura Action-RPG (Bước 21)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,26 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 21 — VFX chuẩn clip anime (khối đặc + viền neon + Cross-Flare) & môi trường ải 3D
+
+**VFX (2D & 3D)** — chất liệu mới trong `SakugaVFX.js`: khối năng lượng ĐẶC, mép răng cưa sắc, viền neon 2 lớp,
+sao chữ thập 4 cánh (`crossFlare`), bỏ hẳn kiểu xoáy nét dây mảnh.
+- **Beelzebuth** 4 nhịp theo clip nguyên tác: (A 0.15s) điểm đen + Cross-Flare tím–hồng + vòng nén trước tay Rimuru →
+  (B 0.45s) cầu sáng trắng–hồng vân tinh thể bị mây đen `#06020D` viền `#D946EF`→`#FF2E93` trùm kín, 7 móng vuốt răng cưa
+  ôm quanh, quái trong vùng bị kéo vào tâm → (C 0.35s) cầu hắc ám nứt hồng → xoáy 7 nhánh sắc nhọn co rút, khung cảnh
+  tối 30% → (D) dải bóng tối viền neon chảy ngược về tay Rimuru + Cross-Flare + chớp sáng tím 3D.
+- Thôn Phệ (kỹ năng): mây đen viền neon + móng vuốt → xoáy 7 nhánh. Hắc Viêm / Hắc Viêm Ngục: khối lửa đen đặc viền
+  đỏ–cam–tím + Cross-Flare đỏ. Megiddo: thấu kính loé chữ thập trắng → laser trắng lõi vàng THẲNG ĐỨNG + cột chớp.
+  Drago Nova: Cross-Flare cực lớn + chùm tia + 2 vòng xung kích nằm ngang. Hắc Lôi: sét lõi đen viền vàng–cyan + chớp trắng cả phòng.
+- **Chiêu của ai xuất phát từ người đó**: Vòng Ma Trận + Cross-Flare tụ lực dưới chân NGƯỜI TUNG; Hợp Kích của đồng đội
+  nhắm quái gần chính đồng đội đó (trước đây dùng vị trí Rimuru nên các chiêu nổ chồng một chỗ).
+
+**Môi trường ải 3D** (`src/props3d.js`, chỉ chế độ 3D) — mỗi loại vật thể = InstancedMesh:
+thùng gỗ / chum gốm / rương (mở nắp), gốc cây, đá rêu, thạch nhũ (Cone), Đá Ma Thạch xanh/tím (cụm 3 tinh thể emissive),
+quặng Ma Thạch, cỏ / hoa / Hipokute (2 mặt phẳng chéo chữ X đung đưa, Hipokute có quầng xanh ngọc).
+Vỡ / đào → mảnh 3D văng ra, rơi và nảy trên sàn (pool 72 mảnh). Ải Rừng Jura / Rừng Cháy: vách bụi rậm thấp 3D
++ cây 3D thưa (~45% số cây cũ, chỉ dọc rìa vách) — Rừng Cháy dùng tán lửa và thân cháy sém.
 
 ## Bước 20 — HD Anime Sakuga VFX vẽ trực tiếp + Thị Trấn Tempest 3D khối thật
 

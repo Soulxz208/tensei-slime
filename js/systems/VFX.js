@@ -306,6 +306,7 @@
         if (v.follow) { v.x = v.follow.x; v.y = v.follow.y - (v.followOffY || 0); }
         // Bước 8.5: khoảnh khắc bùng nổ của Ultimate HD (rung camera + hit-stop)
         if (v.onBurst && !v._burst && v.t >= v.burstAt) { v._burst = true; v.onBurst(); }
+        if (v.onTick) v.onTick(dt); // Bước 21: hiệu ứng tác động theo thời gian (vd Beelzebuth kéo quái vào tâm)
       }
       // nén mảng tại chỗ (không tạo mảng mới mỗi frame) + trả instance hết hạn về pool
       let j = 0;
@@ -323,6 +324,7 @@
       for (const v of this.list) {
         if ((v.layer || v.def.layer) !== layer) continue;
         const p = cam.toScreen(v.x, v.y);
+        v._cam = cam; // Bước 21: VFX cần chiếu vị trí người tung (chiêu xuất phát từ caster)
         const spr = SPRITES[v.name];
         if (spr) drawSprite(ctx, spr, v, S, p);
         else v.def.draw(ctx, v, Math.min(1, v.t / v.dur), S, p);

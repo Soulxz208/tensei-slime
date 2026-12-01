@@ -69,6 +69,16 @@
     leafTop: (g) => leaves(g, ['#B8EA62', '#A6E05A', '#D2F58A']),
     leafBody: (g) => leaves(g, ['#5CC249', '#4FAE45', '#7BD453']),
     leafUnder: (g) => leaves(g, ['#246941', '#2F7A3A', '#1E5634']),
+    // Bước 21: Rừng Cháy (tán lửa) + vật thể ải
+    fireTop: (g) => leaves(g, ['#FFD166', '#FBBF24', '#FFE7A0']),
+    fireBody: (g) => leaves(g, ['#F08A3C', '#E2702A', '#FFA45B']),
+    fireUnder: (g) => leaves(g, ['#B23A2A', '#8E2A22', '#C9472E']),
+    barkBurnt: (g) => { for (let x = 0; x < 64; x++) { g.fillStyle = x % 5 === 0 ? '#1A0F14' : x % 5 < 2 ? '#4A2E2E' : '#33201F'; g.fillRect(x, 0, 1, 64); } for (let i = 0; i < 30; i++) px(g, rnd(i, 31) * 64 | 0, rnd(i, 32) * 64 | 0, '#FB923C'); },
+    clay: (g) => { g.fillStyle = '#B5653A'; g.fillRect(0, 0, 64, 64); for (let y = 0; y < 64; y += 6) { g.fillStyle = '#9A522E'; g.fillRect(0, y, 64, 1); } for (let i = 0; i < 80; i++) px(g, rnd(i, 33) * 64 | 0, rnd(i, 34) * 64 | 0, '#CC7A4A'); },
+    rock: (g) => { g.fillStyle = '#6B7280'; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 260; i++) px(g, rnd(i, 35) * 64 | 0, rnd(i, 36) * 64 | 0, rnd(i, 37) < 0.5 ? '#8B93A1' : '#4B5563'); },
+    caveRock: (g) => { g.fillStyle = '#3F4A86'; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 260; i++) px(g, rnd(i, 38) * 64 | 0, rnd(i, 39) * 64 | 0, rnd(i, 40) < 0.5 ? '#5F6BB0' : '#2B3263'); },
+    moss: (g) => leaves(g, ['#4F8F3A', '#3E7A2E', '#6BAE4E']),
+    ring: (g) => { g.fillStyle = '#C89A62'; g.fillRect(0, 0, 64, 64); g.strokeStyle = '#8E6238'; for (let r = 4; r < 32; r += 5) { g.beginPath(); g.arc(32, 32, r, 0, 6.29); g.stroke(); } },
   };
   function roofTiles(g, [a, b, hi, lo]) { // ngói vảy cá: hàng bán nguyệt so le
     g.fillStyle = lo; g.fillRect(0, 0, 64, 64);
@@ -373,11 +383,13 @@
   const CLUSTERS = [ // [tex, bán kính, dx, dy, dz]
     ['leafUnder', 11, 0, 15, 4], ['leafBody', 13, 0, 23, 0], ['leafBody', 9, -9, 20, 1], ['leafBody', 9, 9, 19, 2], ['leafTop', 8, -3, 31, -2],
   ];
-  function forest(group, trees) {
+  const FIRE = { leafTop: 'fireTop', leafBody: 'fireBody', leafUnder: 'fireUnder' };
+  function forest(group, trees, pal) {
     if (!trees.length) return;
     const trunkG = cylGeo(2.4, 3.4, 16, 6); trunkG.translate(0, 8, 0);
-    const trunk = new THREE.InstancedMesh(trunkG, mat('bark'), trees.length);
-    const parts = CLUSTERS.map(([tx, r]) => { const g = new THREE.IcosahedronGeometry(r, 0); g.computeVertexNormals(); /* pháp tuyến mặt → khối đa diện sắc cạnh */ return new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ map: tex(tx) }), trees.length); });
+    const trunk = new THREE.InstancedMesh(trunkG, mat(pal === 'fire' ? 'barkBurnt' : 'bark'), trees.length);
+    const parts = CLUSTERS.map(([tx0, r]) => {
+      const tx = pal === 'fire' ? FIRE[tx0] : tx0; const g = new THREE.IcosahedronGeometry(r, 0); g.computeVertexNormals(); /* pháp tuyến mặt → khối đa diện sắc cạnh */ return new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ map: tex(tx) }), trees.length); });
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), p = new THREE.Vector3();
     trees.forEach((t, i) => {
       const sc = t.s || 1, ry = t.r || 0;
@@ -434,7 +446,9 @@
       };
     },
     /** Rừng 3D cho Làng: cây bức tường rừng + cây trong làng. trees: [{ x, y, s, r }] */
-    forest(group, trees) { THREE = window.THREE; forest(group, trees); },
+    forest(group, trees, pal) { THREE = window.THREE; forest(group, trees, pal); },
+    /** Bước 21: bộ dụng cụ dùng chung cho props3d.js (texture pixel + hình khối có UV theo kích thước thật). */
+    kit() { THREE = window.THREE; return { tex, mat, glowMat, boxGeo, cylGeo }; },
   };
   T.Buildings3D = Buildings3D;
 })();

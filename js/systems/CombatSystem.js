@@ -534,9 +534,11 @@
         if (!ch) return;
         const fire = () => {
           if (!this.st) return;
-          const tx = tgt && !tgt.dead ? tgt.x : p.x + (p.aim ? p.aim.x : 0) * 80;
-          const ty = tgt && !tgt.dead ? tgt.y - 8 : p.y - 8 + (p.aim ? p.aim.y : 1) * 60;
-          HD.ultAt(this.st, ch, c, tx, ty, { size: i ? HD.SIZE.ultSmall : HD.SIZE.ultBig, pos: { x: p.x, y: p.y - 8 }, burst: i === 0, voice: i === 0 }); // chỉ đồng hành dẫn đầu hô chiêu
+          // Bước 21: chiêu của ai xuất phát từ người đó — nhắm quái gần đồng đội đó nhất (không dùng vị trí Rimuru)
+          const own = this.nearestMonster(c.x, c.y, R * 1.6) || (tgt && !tgt.dead ? tgt : null);
+          const tx = own ? own.x : c.x + (p.aim ? p.aim.x : 0) * 70;
+          const ty = own ? own.y - 8 : c.y - 8 + (p.aim ? p.aim.y : 1) * 50;
+          HD.ultAt(this.st, ch, c, tx, ty, { size: i ? HD.SIZE.ultSmall : HD.SIZE.ultBig, burst: i === 0, voice: i === 0 }); // chỉ đồng hành dẫn đầu hô chiêu
         };
         if (i) this.after(0.18 * i, fire); else fire();
       });

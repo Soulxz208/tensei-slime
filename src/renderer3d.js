@@ -235,8 +235,21 @@
         for (const p of map.props) if (p.sprite === 'village_tree') trees.push({ x: p.x, y: p.y, s: 1.15, r: p.tx * 0.9 });
         T.Buildings3D.forest(group, trees);
         w.forest3d = true;
+      } else if ((w.style === 'jura' || w.style === 'burning') && T.Buildings3D && T.SunnyArt) {
+        // Bước 21: ải Rừng Jura / Rừng Cháy — vách bụi rậm thấp (khối 3D) + cây 3D THƯA (~45% số cây 2D) dọc rìa
+        this._buildRockWalls(map, w, 14, 6);
+        const trees = [];
+        T.SunnyArt.forestTrees(map).forEach((t, i) => {
+          if (t.crown) return;
+          const h = Math.sin(t.x * 12.9898 + t.y * 78.233) * 43758.5453;
+          if (h - Math.floor(h) > 0.55) return;
+          trees.push({ x: t.x, y: t.y, s: 0.9 + ((i * 37) % 10) / 33, r: i * 1.7 });
+        });
+        T.Buildings3D.forest(group, trees, w.style === 'burning' ? 'fire' : 'sunny');
       } else if (FOREST.has(w.style) && T.SunnyArt) this._buildForest(map, w);
       else this._buildRockWalls(map, w);
+      // Bước 21: vật thể môi trường ải 3D thật (InstancedMesh)
+      if (T.Props3D && T.Buildings3D) w.props3d = T.Props3D.build(map, group);
 
       // Cửa chặn phòng (song chắn ma pháp)
       for (const d of map.doors || []) {
@@ -277,7 +290,7 @@
     },
 
     /** Hang / Mỏ / Mê Cung: đùn ô vách gần sàn thành khối 3D (gộp 1 BufferGeometry), dán texture vách + đỉnh. */
-    _buildRockWalls(map, w) {
+    _buildRockWalls(map, w, FULL = 26, LOW = 7) {
       const THREE = window.THREE;
       const W = map.w, H = map.h, TS = 16;
       // texture tổng hợp L0 + L1 (đỉnh vách đã vẽ trong wallCache)
@@ -291,7 +304,6 @@
       w.textures.push(tex);
       const solid = (x, y) => x < 0 || y < 0 || x >= W || y >= H || map.cell[y * W + x] === 0;
       const floorNear = (x, y, r) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (!solid(x + dx, y + dy)) return true; return false; };
-      const FULL = 26, LOW = 7;
       const hgt = new Float32Array(W * H);
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         if (!solid(x, y) || !floorNear(x, y, 2)) continue;
@@ -411,6 +423,7 @@
       const seen = new Set();
       for (const p of map.props) {
         if (this.world.forest3d && p.sprite === 'village_tree') continue; // đã là cây 3D
+        if (this.world.props3d && this.world.props3d.handles(p)) continue; // Bước 21: vật thể 3D instanced
         seen.add(p);
         const src = p.sprite === 'village_tree' && T.SunnyArt ? T.SunnyArt.tree((p.tx * 7 + p.ty * 3) % 3) : T.TileArt.get(p.sprite);
         let e = this.propMeshes.get(p);
@@ -583,6 +596,7 @@
         this.camera.updateMatrixWorld();
         this._syncBuildings(sc, t, dt);
         this._syncProps(map);
+        if (this.world.props3d) this.world.props3d.update(t, dt);
         this._syncActors(sc.actors || []);
         for (const e of this.world.doors) { e.d.anim = Math.max(0, Math.min(1, e.d.anim + (e.d.closed ? 0.12 : -0.12))); e.m.visible = e.d.anim > 0; e.m.scale.y = Math.max(0.01, e.d.anim); e.m.position.y = 11 * e.d.anim; }
         this._syncLights(sc, t, dt, cx, cz);
