@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-12-01T08:58:59.604Z",
+ "generatedAt": "2026-12-01T09:33:48.190Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -658,7 +658,8 @@ window.TENSURA_DATA_BUNDLE = {
     "portraitId": "ID trong pack portrait (assets/packs/portraits_lite/master_manifest.json). Ưu tiên hơn 'portrait'. WebP có sẵn nhịp thở → game không chồng thêm CSS breathe",
     "companion": "Chỉ số AI đồng hành (Bước 4): atk, range melee|ranged, cd (giây/đòn), speed, passive (cộng vào chỉ số Rimuru khi ở trong đội), unison (Hợp Kích khi dẫn đầu đội)",
     "unnamedModelId": "Model trước khi Đặt Tên (đặt tên → đổi sang modelId / namedModelId)",
-    "assets_ch3_4": "Bước 8.2: model từ assets/packs/chapter3_4_characters — *_ogre = trước Đặt Tên; geld_unnamed → geld_armored; gabiru_unnamed_green → gabiru_named_purple"
+    "assets_ch3_4": "Bước 8.2: model từ assets/packs/chapter3_4_characters — *_ogre = trước Đặt Tên; geld_unnamed → geld_armored; gabiru_unnamed_green → gabiru_named_purple",
+    "namedModelId": "model sau khi Đặt Tên / khi làm đồng hành (Veldora: dạng người \"veldora\")"
    },
    "version": 1,
    "entries": {
@@ -697,7 +698,8 @@ window.TENSURA_DATA_BUNDLE = {
        "color": "#d9b13b",
        "lightning": true
       }
-     }
+     },
+     "namedModelId": "veldora"
     },
     "shizue": {
      "name": "Shizue Izawa",

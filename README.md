@@ -76,6 +76,14 @@ js/scenes/
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
 
+## Bước 26 — Tỉ lệ & hướng vũ khí · Veldora dạng người · tối ưu hiệu năng
+
+- Vũ khí vẽ ở 0.6–0.78× (trước 1× khung 24px — quá to so với thân 32px); tư thế nghỉ nghiêng xuống. Móng vuốt / găng
+  (Diablo, Veldora, Milim) 0.5× và chĩa XUỐNG ra ngoài khi đứng / đi → không che mặt; khi đánh vẫn vung theo góc gốc.
+- Veldora làm đồng hành / NPC / đồng minh dùng model dạng người `veldora` (models_final) thay vì rồng (`namedModelId`).
+- Hiệu năng 3D: điện thoại bắt đầu độ phân giải ×1.0 (máy tính ×1.5); bóng đổ cập nhật cách khung ở mức vừa;
+  tự điều chỉnh chất lượng theo fps đo thật mỗi 2s (cao ×1.5 · vừa ×1.0 · thấp ×0.75 + tắt bóng), nâng lại khi mượt ổn định.
+
 ## Bước 25 — Thuộc hạ tự tung Ultimate · Hắc Viêm Ngục to bằng vòm · nút dịch vào giữa
 
 - Mỗi thuộc hạ có **Nộ riêng** (thanh vàng trên đầu): +9 mỗi đòn đánh, +3/giây khi đang giao chiến. Đầy 100 + có quái

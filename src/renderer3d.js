@@ -104,9 +104,14 @@
         this.ok = false;
         return false;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      // Bước 26: điện thoại (cảm ứng) bắt đầu ở ×1.0 — máy tính ×1.5; chất lượng tự điều chỉnh theo fps (_adapt)
+      this._mobile = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+      this.quality = this._mobile ? 1 : 2; // 0 thấp · 1 vừa · 2 cao
+      this._prList = [0.75, 1, 1.5];
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this._prList[this.quality]));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.shadowMap.autoUpdate = false; // Bước 26: bóng đổ cập nhật cách khung (_frameNo)
       this.canvas = cv;
       this.renderer = renderer;
       this.scene = new THREE.Scene();
@@ -586,6 +591,28 @@
       w.flies.material.opacity = k * (0.75 + 0.25 * Math.sin(t * 3));
     },
 
+    /**
+     * Bước 26: tự điều chỉnh chất lượng theo thời gian khung hình thực (trung bình 2s):
+     * chậm (< ~45fps) → hạ 1 bậc (độ phân giải ×1.5 → ×1 → ×0.75 + tắt bóng); rất mượt lâu → nâng lại.
+     */
+    _adapt(dt) {
+      if (!(dt > 0) || dt > 0.25) return; // bỏ khung bị dừng (chuyển tab, tải cảnh)
+      this._aT = (this._aT || 0) + dt; this._aN = (this._aN || 0) + 1;
+      if (this._aT < 2) return;
+      const avg = this._aT / this._aN;
+      this._aT = 0; this._aN = 0;
+      const prev = this.quality;
+      if (avg > 1 / 45 && this.quality > 0) this.quality--;
+      else if (avg < 1 / 58 && this.quality < (this._mobile ? 1 : 2)) { this._good = (this._good || 0) + 1; if (this._good >= 3) { this.quality++; this._good = 0; } }
+      else this._good = 0;
+      if (this.quality !== prev) {
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this._prList[this.quality]));
+        this._w = 0; this._resize();
+        if (this.quality === 0 || prev === 0) this.scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.needsUpdate = true; }); });
+        console.info('[R3D] chất lượng →', ['thấp', 'vừa', 'cao'][this.quality], `(${Math.round(1 / avg)} fps)`);
+      }
+    },
+
     // ---------------------------------------------------------------- chiếu toạ độ
     /** (x, y) thế giới 2D + độ cao h → toạ độ màn hình logic (VIEW_W × VIEW_H). */
     project(x, y, h = 0) {
@@ -631,7 +658,12 @@
         if (T.VFX3D) T.VFX3D.update(sc, dt, t); // Bước 23: VFX kỹ năng 3D thật
         if (this.world.style === 'village') this._fireflies(t, cx, cz);
         this._syncLights(sc, t, dt, cx, cz);
+        // Bước 26: bóng đổ — cao: mỗi khung · vừa: cách 1 khung · thấp: tắt
+        this._frameNo = (this._frameNo || 0) + 1;
+        this.renderer.shadowMap.enabled = this.quality > 0;
+        this.renderer.shadowMap.needsUpdate = this.quality === 2 || this._frameNo % 2 === 0;
         this.renderer.render(this.scene, this.camera);
+        this._adapt(dt);
         const info = this.renderer.info.render;
         this.stats.calls = info.calls; this.stats.tris = info.triangles;
         this.used = true;

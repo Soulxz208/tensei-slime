@@ -29,6 +29,7 @@
   const { Config } = T;
   const DEG = Math.PI / 180;
   const NATIVE_DIR = -45 * DEG; // ảnh vũ khí hướng lên-phải 45°
+  const WEAPON_SCALE = { greatsword: 0.78, odachi: 0.76, katana: 0.7, sword: 0.7, ninjato: 0.66, staff: 0.72, hammer: 0.66, axe: 0.66, club: 0.66, spear: 0.74, dagger: 0.6, bow: 0.66, potion: 0.6 };
 
   function angleAt(list, frame, count) {
     if (!list || !list.length) return 0;
@@ -149,8 +150,13 @@
       const ax = ox + hand[0] + hs / 2 + weapon.offset[0];
       const ay = oy + hand[1] + hs / 2 + weapon.offset[1];
       let deg = 0;
-      if (state === 'attack') deg = angleAt(weapon.anglesDeg, frame, info.frameCount);
-      else if (state === 'walk') deg = frame % 2 ? 4 : -2;
+      // Bước 26: tỉ lệ vũ khí cân thân 32px (trước vẽ nguyên 24×24 — quá to) + tư thế nghỉ
+      const fist = weapon.category === 'claws' || weapon.category === 'gauntlet';
+      const ws = fist ? 0.5 : WEAPON_SCALE[weapon.category] || 0.7;
+      // móng vuốt / găng: lúc đứng / đi chĩa XUỐNG ra ngoài (không che mặt); vũ khí dài: hạ nghiêng nhẹ
+      const rest = fist ? 115 : 18;
+      if (state === 'attack') deg = angleAt(weapon.anglesDeg, frame, info.frameCount) + (fist ? 40 : 0);
+      else deg = rest + (state === 'walk' ? (frame % 2 ? 4 : -2) : 0);
       if (which === 'left') deg = -deg;
       const img = which === 'left' ? weapon.leftImg : which === 'right' ? weapon.rightImg || weapon.img : weapon.img;
       const grip = which === 'left' && weapon.left ? weapon.left.grip : which === 'right' && weapon.right ? weapon.right.grip : weapon.grip;
@@ -158,7 +164,7 @@
       ctx.save();
       ctx.translate(ax, ay);
       ctx.rotate(deg * DEG);
-      if (weapon.category === 'magic_orbit') ctx.scale(0.75, 0.75); // vũ khí phép bay quanh Slime: thu nhỏ cho cân thân 32px
+      ctx.scale(ws, ws);
       if (img) {
         ctx.drawImage(img, -grip[0], -grip[1], weapon.w, weapon.h);
       } else {
@@ -182,7 +188,7 @@
             c.globalAlpha = 0.75;
             c.strokeStyle = weapon.slashColor;
             c.lineCap = 'round';
-            const r = Math.hypot(weapon.w - grip[0], grip[1]) * 0.85;
+            const r = Math.hypot(weapon.w - grip[0], grip[1]) * 0.85 * ws;
             for (let k = 0; k < 3; k++) {
               c.lineWidth = 3 - k;
               c.globalAlpha = 0.7 - k * 0.2;
