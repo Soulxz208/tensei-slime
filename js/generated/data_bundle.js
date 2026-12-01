@@ -1,6 +1,6 @@
 /* AUTO-GENERATED bởi tools/build_bundles.js — KHÔNG sửa tay. Nguồn: data/*.json */
 window.TENSURA_DATA_BUNDLE = {
- "generatedAt": "2026-12-01T14:18:02.141Z",
+ "generatedAt": "2026-12-01T14:32:48.823Z",
  "tables": {
   "chapters": {
    "_schema": {
@@ -1233,7 +1233,7 @@ window.TENSURA_DATA_BUNDLE = {
      "name": "Dagruel",
      "title": "Ma Vương Cự Nhân",
      "named": false,
-     "modelId": null,
+     "modelId": "dagruel",
      "portrait": null,
      "color": "#8a5a2a"
     },
@@ -5288,7 +5288,7 @@ window.TENSURA_DATA_BUNDLE = {
     "dagruel": {
      "name": "Ma Vương Dagruel",
      "kind": "boss",
-     "spriteId": null,
+     "spriteId": "dagruel",
      "spriteSize": 64,
      "greyboxColor": "#8a5a2a",
      "stats": {
@@ -5314,9 +5314,9 @@ window.TENSURA_DATA_BUNDLE = {
       "charge"
      ],
      "patternNames": {
-      "quake": "Đại Địa Chấn Thiên",
-      "slam": "Cự Nhân Quyền",
-      "charge": "Cự Nhân Xung"
+      "quake": "Tidal Wave",
+      "slam": "Hardening — Thiết Quyền",
+      "charge": "Cự Nhân Xung Phong"
      },
      "phase2": {
       "at": 0.5,
@@ -5326,10 +5326,11 @@ window.TENSURA_DATA_BUNDLE = {
        "slam",
        "charge"
       ],
-      "announce": "Dagruel nổi giận — mặt đất rung chuyển!",
+      "announce": "Dagruel nổi giận — All Things Destruction! (càng giận càng mạnh)",
       "speed": 1.3
      },
-     "raid": true
+     "raid": true,
+     "vfxChar": "dagruel"
     },
     "dino": {
      "name": "Ma Vương Dino",

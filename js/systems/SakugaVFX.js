@@ -58,6 +58,7 @@
     razen: { glow: '#818CF8', edge: '#E0E7FF', core: '#FFFFFF', body: '#1E1B4B' }, // Ma Pháp Không Gian / Triệu Hồi
     apito: { glow: '#FACC15', edge: '#FEF9C3', core: '#FFFFFF', body: '#422006' }, // Độc Châm — Lethal Attack
     zegion: { glow: '#2DD4BF', edge: '#CCFBF1', core: '#FFFFFF', body: '#042F2E' }, // Dimension Ray — Thủy & Lôi
+    dagruel: { glow: '#F59E0B', edge: '#FEF3C7', core: '#FFFFFF', body: '#451A03' }, // Đấu khí quyền cước — Tidal Wave
     ramiris: { glow: '#A7F3D0', edge: '#FDF4FF', core: '#FFFFFF', body: '#064E3B', leaf: '#F0ABFC' }, // Tiểu Thế Giới — tinh linh
   });
   const PAL_KEYS = () => Object.keys(PAL).sort((a, b) => b.length - a.length);
@@ -393,7 +394,7 @@
     }
     ctx.restore();
   }
-  const SLASH_STYLE = { guy_crimson: 'claws', luminous: 'thin', leon: 'thin', dino: 'crescent', hinata: 'thin', clayman: 'thin', razen: 'bolt', apito: 'thrust', zegion: 'bolt', ramiris: 'crescent', benimaru: 'black', diablo: 'claws', hakurou: 'thin', milim: 'punch', gabiru: 'thrust', shion: 'bolt', souei: 'thin', veldora: 'bolt', ranga: 'bolt' };
+  const SLASH_STYLE = { dagruel: 'punch', guy_crimson: 'claws', luminous: 'thin', leon: 'thin', dino: 'crescent', hinata: 'thin', clayman: 'thin', razen: 'bolt', apito: 'thrust', zegion: 'bolt', ramiris: 'crescent', benimaru: 'black', diablo: 'claws', hakurou: 'thin', milim: 'punch', gabiru: 'thrust', shion: 'bolt', souei: 'thin', veldora: 'bolt', ranga: 'bolt' };
 
   // ===================================================================== ULTIMATE
   /** Khung chung: tụ lực (Vòng Ma Trận) → Impact Frame → thân chiêu (k: 0..1 sau tụ lực). */
@@ -894,6 +895,25 @@
       crossFlare(ctx, x + ca * L, y + sa * L, R * 0.8 * (1 - bm), pal.edge, 1 - bm);
     }
   };
+  /** Bước 27 — Tidal Wave (Dagruel): sóng thần năng lượng trên mặt đất rung chuyển mọi hướng + đá vỡ bật lên. */
+  ULTS.tidal = (ctx, x, y, R, k, t, v, pal) => {
+    const fl = Math.floor(t * 30);
+    if (k < 0.18) crossFlare(ctx, x, y - 6, R * 1.4 * (1 - k / 0.18), pal.glow, 1 - k / 0.18, 0.05);
+    for (let w = 0; w < 3; w++) {
+      const kk = clamp01((k - w * 0.12) / 0.7);
+      if (kk <= 0 || kk >= 1) continue;
+      const r = R * (0.3 + kk * 1.6);
+      ctx.save(); ctx.globalAlpha *= 1 - kk;
+      ctx.beginPath();
+      for (let i = 0; i <= 40; i++) { const a = (i / 40) * TAU, rr = r * (1 + 0.08 * Math.sin(a * 7 + t * 20 + w)), hh = (8 + 10 * (1 - kk)) * (0.6 + 0.4 * rnd(fl + w, i)); const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr * 0.45 - hh; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); }
+      neon(ctx, null, pal.glow, pal.edge, 3);
+      ctx.restore();
+      shock(ctx, x, y, r, 5, pal.body, (1 - kk) * 0.8, 0.45);
+    }
+    ctx.save(); ctx.fillStyle = '#6B4F2A';
+    for (let i = 0; i < 14; i++) { const a = rnd(v.seed, i) * TAU, d = R * (0.3 + k * 1.2) * rnd(v.seed, i + 3), up = Math.sin(clamp01(k * 1.6 - rnd(v.seed, i + 6) * 0.4) * Math.PI) * 26; ctx.globalAlpha = 1 - k; ctx.fillRect(x + Math.cos(a) * d - 2, y + Math.sin(a) * d * 0.45 - up - 2, 4, 4); }
+    ctx.restore();
+  };
   ULTS.chaos = (ctx, x, y, R, k, t, v, pal) => { // Bạo Thực Geld: xoáy ăn mòn vàng–lục
     const g = k < 0.15 ? ease(k / 0.15) : 1 - clamp01((k - 0.75) / 0.25);
     ctx.save(); ctx.globalAlpha *= g; vortex(ctx, x, y, R * 0.75, t, v.seed, ['#0A1402', '#A3E635', '#FDE047'], 0.55, 7); ctx.restore();
@@ -911,7 +931,7 @@
     ult_guy_crimson_death_streak: 'darkbeam', ult_luminous_sanctuary: 'holy', ult_leon_hundred_prison: ['giant_slash', 'thin'],
     ult_dino_deep_bullet: 'darkbeam', ult_hinata_melt_slash: 'haze', ult_clayman_marionette: 'steel_thread',
     ult_razen_magic_circle: 'flare_circle', ult_apito_lethal_attack: ['giant_slash', 'thrust'], ult_zegion_dimension_ray: 'darkbeam',
-    ult_ramiris_small_world: 'holy',
+    ult_ramiris_small_world: 'holy', ult_dagruel_tidal_wave: 'tidal',
   };
   Object.assign(ULT_OF, NEW_ULTS);
   const EXTRA_IDS = ['ult_rimuru_megiddo', ...Object.keys(PAL).filter((c) => !['rimuru', 'benimaru', 'shizue', 'shion', 'souei', 'shuna', 'hakurou', 'ranga', 'geld', 'gabiru', 'gobta', 'veldora', 'diablo', 'milim'].includes(c)).map((c) => 'slash_' + c), ...Object.keys(NEW_ULTS)];

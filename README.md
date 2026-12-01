@@ -88,6 +88,10 @@ js/scenes/
   Dino (Caliburn · Mana Bullet · Deep Bullet · Astaroth), Hinata (Melt Slash · Holy Field · Disintegration), Clayman
   (Demon Marionette — tơ rối tím), Razen (ma pháp không gian / triệu hồi), Apito (Độc Châm · Lethal Attack · Proserpina ·
   Ultraspeed Action), Zegion (Crumbling Wings · Dimension Ray · Multidimensional Barrier), Ramiris (Small World).
+- **Dagruel** (tự dựng 32×32 từ khung Kurobe — giữ dáng / hướng / hoạt ảnh / vị trí tay, vẽ lại theo artwork: tóc xanh dựng,
+  da rám + vạch xăm xanh, ngực trần quấn vải trắng, đai đá vàng nâu, quần tối, giày trắng, bao tay xám; script
+  tái tạo được). Boss 64px; chiêu theo wiki: Hardening — Thiết Quyền · Tidal Wave (sóng năng lượng lan mọi hướng) ·
+  Cự Nhân Xung Phong · All Things Destruction (phase 2, càng giận càng mạnh).
 - Ifrit: Boss ải 2-3 có sẵn (dùng model Tinh Linh Lửa phóng 48px + VFX của Shizue) — chưa có sprite Ifrit riêng trong các gói.
 
 ## Bước 26 — Tỉ lệ & hướng vũ khí · Veldora dạng người · tối ưu hiệu năng

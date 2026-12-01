@@ -1791,7 +1791,7 @@
     "dagruel": {
       "name": "Ma Vương Dagruel",
       "kind": "boss",
-      "spriteId": null,
+      "spriteId": "dagruel",
       "spriteSize": 64,
       "greyboxColor": "#8a5a2a",
       "stats": {
@@ -1817,9 +1817,9 @@
         "charge"
       ],
       "patternNames": {
-        "quake": "Đại Địa Chấn Thiên",
-        "slam": "Cự Nhân Quyền",
-        "charge": "Cự Nhân Xung"
+        "quake": "Tidal Wave",
+        "slam": "Hardening — Thiết Quyền",
+        "charge": "Cự Nhân Xung Phong"
       },
       "phase2": {
         "at": 0.5,
@@ -1829,10 +1829,11 @@
           "slam",
           "charge"
         ],
-        "announce": "Dagruel nổi giận — mặt đất rung chuyển!",
+        "announce": "Dagruel nổi giận — All Things Destruction! (càng giận càng mạnh)",
         "speed": 1.3
       },
-      "raid": true
+      "raid": true,
+      "vfxChar": "dagruel"
     },
     "dino": {
       "name": "Ma Vương Dino",

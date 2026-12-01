@@ -1,6 +1,6 @@
 {
  "project": "Tempest — Ma Vương & Bát Tinh, Falmuth, Con Rối Clayman (Bước 27)",
- "total_models": 13,
+ "total_models": 14,
  "models": [
   {
    "id": "hinata",
@@ -878,6 +878,74 @@
       "models/clayman_puppet/1x/clayman_puppet_attack_back_1.png",
       "models/clayman_puppet/1x/clayman_puppet_attack_back_2.png",
       "models/clayman_puppet/1x/clayman_puppet_attack_back_3.png"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dagruel",
+   "display_name": "Dagruel — Người Khổng Lồ",
+   "group": "Ma Vương",
+   "pack_folder": "models/dagruel",
+   "canvas_size_1x": [
+    32,
+    32
+   ],
+   "views": [
+    "front",
+    "back"
+   ],
+   "animations": {
+    "idle": {
+     "fps": 6,
+     "front_1x": [
+      "models/dagruel/1x/front/idle/frame_00.png",
+      "models/dagruel/1x/front/idle/frame_01.png",
+      "models/dagruel/1x/front/idle/frame_02.png",
+      "models/dagruel/1x/front/idle/frame_03.png"
+     ],
+     "frame_count": 4,
+     "back_1x": [
+      "models/dagruel/1x/back/idle/frame_00.png",
+      "models/dagruel/1x/back/idle/frame_01.png",
+      "models/dagruel/1x/back/idle/frame_02.png",
+      "models/dagruel/1x/back/idle/frame_03.png"
+     ]
+    },
+    "walk": {
+     "fps": 8,
+     "front_1x": [
+      "models/dagruel/1x/front/walk/frame_00.png",
+      "models/dagruel/1x/front/walk/frame_01.png",
+      "models/dagruel/1x/front/walk/frame_02.png",
+      "models/dagruel/1x/front/walk/frame_03.png"
+     ],
+     "frame_count": 4,
+     "back_1x": [
+      "models/dagruel/1x/back/walk/frame_00.png",
+      "models/dagruel/1x/back/walk/frame_01.png",
+      "models/dagruel/1x/back/walk/frame_02.png",
+      "models/dagruel/1x/back/walk/frame_03.png"
+     ]
+    },
+    "attack": {
+     "fps": 11,
+     "front_1x": [
+      "models/dagruel/1x/front/attack/frame_00.png",
+      "models/dagruel/1x/front/attack/frame_01.png",
+      "models/dagruel/1x/front/attack/frame_02.png",
+      "models/dagruel/1x/front/attack/frame_03.png",
+      "models/dagruel/1x/front/attack/frame_04.png",
+      "models/dagruel/1x/front/attack/frame_05.png"
+     ],
+     "frame_count": 6,
+     "back_1x": [
+      "models/dagruel/1x/back/attack/frame_00.png",
+      "models/dagruel/1x/back/attack/frame_01.png",
+      "models/dagruel/1x/back/attack/frame_02.png",
+      "models/dagruel/1x/back/attack/frame_03.png",
+      "models/dagruel/1x/back/attack/frame_04.png",
+      "models/dagruel/1x/back/attack/frame_05.png"
      ]
     }
    }

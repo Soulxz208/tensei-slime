@@ -582,7 +582,7 @@
       "name": "Dagruel",
       "title": "Ma Vương Cự Nhân",
       "named": false,
-      "modelId": null,
+      "modelId": "dagruel",
       "portrait": null,
       "color": "#8a5a2a"
     },
