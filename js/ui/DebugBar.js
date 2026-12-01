@@ -32,6 +32,7 @@
       } catch (e) { /* bỏ qua */ }
 
       const buttons = [
+        ['🧊 3D⇄2D', () => T.R3D && T.R3D.toggle()], // Bước 19: chế độ đồ hoạ 3D HD-2D
         ['🏘 Làng', () => this.jump('VILLAGE_HUB', {})],
         ['🐉 1-0 Hang', () => this.jump('DUNGEON_RUN', { stageId: '1-0', floor: 1 })],
         ['🌲 1-4 Làng', () => this.jump('DUNGEON_RUN', { stageId: '1-4', floor: 1 })],

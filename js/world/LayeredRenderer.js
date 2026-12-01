@@ -110,6 +110,9 @@
     },
 
     render(ctx, sc) {
+      // Bước 19: chế độ 3D HD-2D — thế giới vẽ bằng WebGL (src/renderer3d.js), lớp 2D chỉ còn overlay
+      if (T.R3D && T.R3D.on() && T.R3D.renderScene(ctx, sc, this)) return;
+      if (sc.camera && sc.camera._r3d) { delete sc.camera.toScreen; delete sc.camera._r3d; } // về 2D: bỏ phép chiếu 3D
       const cam = sc.camera;
       const map = sc.map;
       const t = sc.time || performance.now() / 1000;

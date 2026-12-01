@@ -76,6 +76,7 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
 
     T.Input.init(canvas);
+    if (T.R3D) T.R3D.init(); // Bước 19: 3D HD-2D (mặc định bật, tự về 2D nếu không có WebGL)
     T.PortraitLayer.init();
 
     await T.DataTables.load();
@@ -121,11 +122,13 @@
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.imageSmoothingEnabled = false;
+      if (T.R3D) T.R3D.beginFrame();
       try {
         T.SceneManager.render(ctx);
       } catch (err) {
         console.error('[Loop] Lỗi render:', err);
       }
+      if (T.R3D) T.R3D.endFrame(); // cảnh không có thế giới (Title, cutscene) → ẩn canvas 3D
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

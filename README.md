@@ -1,4 +1,4 @@
-# Tempest Chronicles — Tensura Action-RPG (Bước 18)
+# Tempest Chronicles — Tensura Action-RPG (Bước 19)
 
 Game 2D Action-RPG kiểu *Soul Knight Prequel*. Viết bằng HTML5 Canvas và JavaScript thuần, không cần build tool.
 
@@ -75,6 +75,26 @@ js/scenes/
 - ID trùng giữa 2 pack được xử lý qua `ID_OVERRIDES` trong `AssetRegistry.js`: `sprites_master/veldora` đổi thành `veldora_dragon`, còn `veldora` là dạng người 32×32.
 
 **Thêm model mới:** chép thư mục pack (có `manifest.json`) vào `assets/packs/<tên>/`, chạy `node tools/build_bundles.js`, rồi khai báo `spriteId`/`modelId` trong `data/*.json`.
+
+## Bước 19 — Chế độ đồ hoạ 3D HD-2D (Three.js r128) song song bản 2D
+
+`src/renderer3d.js` (`T.R3D`) — chỉ ĐỌC dữ liệu cảnh, không đụng di chuyển / va chạm / AI / chiến đấu.
+- **Bật/tắt**: Bảng Cài Đặt (nút loa) → "Chế độ 3D (HD-2D)", hoặc nút `🧊 3D⇄2D` trên thanh Debug, hoặc `?mode=2d|3d`.
+  Mặc định BẬT, lưu `localStorage['tensura_render_mode']`; không có WebGL / Three.js / gặp lỗi → tự về 2D.
+- **Three.js**: cdnjs r128; mất mạng hoặc mở bằng file:// → bản cục bộ `vendor/three.min.js` (MIT).
+- **Ghép lớp**: canvas WebGL `#game3d` nằm dưới canvas 2D. Thế giới (nền, vách, cây, nhà, nhân vật, vật thể, cửa phòng)
+  vẽ bằng WebGL; canvas 2D trong suốt giữ HUD, Joystick, Modal, Hộp thoại, HD VFX, hạt, chữ nổi, biển tên…
+  `camera.toScreen()` được chiếu qua camera 3D nên mọi hệ 2D cũ tự bám đúng vị trí 3D.
+- **Camera**: PerspectiveCamera FOV 40°, nghiêng 40°, bám tâm camera 2D (lerp + rung camera sẵn có).
+- **Thế giới**: mặt đất = PlaneGeometry dán lớp nền L0 (NearestFilter); vách hang / mỏ / mê cung = khối 3D thật
+  (gộp 1 BufferGeometry, vách phía Nam để thấp để không che nhân vật); Làng / Rừng Jura / Rừng Cháy = tường cây
+  standee (InstancedMesh); 8 công trình: phần đứng dựng tại mép trước hitbox + bậc thềm nằm phẳng + L3 glow cộng sáng.
+- **Nhân vật**: standee đứng, vẽ `SpriteRenderer.drawActor` 1x vào canvas nhỏ (giữ vũ khí động theo tay) → texture
+  (chỉ cập nhật khi đổi frame), alphaTest 0.45, bóng đổ thật. Z-buffer che Rimuru khi đi sau nhà / cây.
+- **Ánh sáng**: DirectionalLight có bóng + Ambient + FogExp2 theo vùng; 6 PointLight dùng chung cho Tượng Slime,
+  Lò Rèn, Cổng, Phòng Pha Chế, đèn / đá Ma Thạch của cảnh và chớp sáng HD VFX 0.4s đúng màu kỹ năng.
+  Cảm Nhận Ma Lực ở 3D: giảm đèn thế giới, nhân vật (vật liệu không chịu sáng) vẫn sáng.
+- **Hiệu năng**: pixelRatio ≤ 1.5, shadow map 1024, gộp hình khối, InstancedMesh, ~20–55 draw call / frame.
 
 ## Bước 18 — Map ải mới, điều khiển cảm ứng, khoá ngang, Cảm Nhận Ma Lực
 

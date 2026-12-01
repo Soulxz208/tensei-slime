@@ -184,3 +184,9 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 /* Bước 18: khoá ngang — máy dọc thì xoay khung game 90° (thanh debug ẩn) */
 body.rotated #stage { position: fixed; left: 50%; top: 50%; margin: 0 !important; transform: translate(-50%, -50%) rotate(90deg); }
 body.rotated #debug-bar { display: none; }
+
+/* Bước 19: chế độ 3D HD-2D — canvas WebGL nằm dưới canvas 2D (HUD / Modal / VFX overlay) */
+#game3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; image-rendering: auto; }
+#game { position: relative; z-index: 1; }
+#stage.r3d #game { background: transparent; }
+#portrait-layer, #toast-layer { z-index: 2; }

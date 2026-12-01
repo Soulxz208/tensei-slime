@@ -231,12 +231,26 @@
         ...o, hd: id, dur, layer: ult ? 'ult' : 'top',
         size: o.size || (ult ? SIZE.ult : SIZE.slash),
       });
+      // Bước 19: chế độ 3D — chớp PointLight 0.4s đúng màu kỹ năng hắt lên đất & vách
+      if (inst && T.R3D && T.R3D.on() && o.x !== undefined) T.R3D.flash(o.x, o.y, this.lightColor(id), ult ? 0.6 : 0.4, ult ? 3.2 : 1.6);
       if (inst && ult && o.combat && o.burst !== false) {
         const cb = o.combat;
         inst.burstAt = dur * BURST_AT;
         inst.onBurst = () => { cb.shake(4, 0.18); cb.hitstop = Math.max(cb.hitstop || 0, 0.04); };
       }
       return inst;
+    },
+    /** Bước 19: màu chớp sáng 3D theo kỹ năng. */
+    lightColor(id) {
+      const s = String(id);
+      if (/beelzebuth|gluttony|chaos_eater|end_of_world/.test(s)) return 0x9b5cff; // xanh–tím
+      if (/hell_flare|flare|benimaru|shizue|black_flame/.test(s)) return 0xff5a1f; // đỏ–cam Hắc Viêm
+      if (/drago_nova|milim/.test(s)) return 0xff8ad8; // hồng–vàng
+      if (/storm|veldora|ranga|vortex|gabiru/.test(s)) return 0x67e8f9;
+      if (/shion|chaotic/.test(s)) return 0xc084fc;
+      if (/souei|steel_thread|shadow|gobta/.test(s)) return 0x60a5fa;
+      if (/shuna|disintegration/.test(s)) return 0xfde68a;
+      return 0x7dd3fc;
     },
     /** Vệt chém của actor (đồng hành / Boss) hướng tới (tx, ty). */
     slashFrom(st, a, tx, ty, o = {}) {

@@ -41,13 +41,17 @@
     },
     render(ctx, sc) {
       const now = this._update();
+      const r3d = T.R3D && T.R3D.used; // Bước 19: 3D → tối ánh sáng thế giới, standee nhân vật (unlit) vẫn sáng
+      if (r3d) T.R3D.senseK = this.k;
       if (this.k <= 0) return;
       const { Config } = T;
       const W = Config.VIEW_W, H = Config.VIEW_H, cam = sc.camera;
       ctx.save();
-      // 1) khung cảnh tối nhẹ
-      ctx.fillStyle = `rgba(6,10,30,${DIM * this.k})`;
-      ctx.fillRect(0, 0, W, H);
+      // 1) khung cảnh tối nhẹ (2D: phủ màn; 3D: giảm đèn trong renderer3d)
+      if (!r3d) {
+        ctx.fillStyle = `rgba(6,10,30,${DIM * this.k})`;
+        ctx.fillRect(0, 0, W, H);
+      }
       // 2) sóng cảm nhận lan ra từ Rimuru
       const p = sc.actors.find((a) => a.kind === 'player');
       const age = now - this.pulseAt;
@@ -61,6 +65,7 @@
         ctx.beginPath(); ctx.ellipse(sp.x, sp.y, r * 0.92, r * 0.92 * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.restore();
+      if (r3d) return;
       // 3) model vẽ lại trên lớp tối (giữ sáng) — theo thứ tự Y, viền sáng ma lực mảnh phía sau
       const list = sc.actors.filter((a) => !a.hidden && !a.dead).sort((a, b) => a.y - b.y);
       const dummy = [];

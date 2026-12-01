@@ -101,6 +101,10 @@
   <script src="js/scenes/EndgameScenes.js"></script>
   <script src="js/scenes/AssetGalleryScene.js"></script>
   <!-- [HOOK BƯỚC 4] thêm js/systems/*.js mới TRƯỚC main.js -->
+  <!-- Bước 19: Chế độ 3D HD-2D (Three.js r128 · cdnjs; mất mạng / file:// → bản cục bộ vendor/) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+  <script>window.THREE || document.write('<script src="vendor/three.min.js"><\/script>');</script>
+  <script src="src/renderer3d.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
